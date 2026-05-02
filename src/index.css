@@ -196,9 +196,22 @@
     transition: opacity 0.8s ease, transform 0.8s ease;
   }
 
+  .scroll-reveal-left {
+    transform: translateX(-60px);
+  }
+
+  .scroll-reveal-right {
+    transform: translateX(60px);
+  }
+
   .scroll-reveal.revealed {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  .scroll-reveal-left.revealed,
+  .scroll-reveal-right.revealed {
+    transform: translateX(0);
   }
 }
 
@@ -214,6 +227,62 @@
   .shadow-blue {
     box-shadow: var(--shadow-blue);
   }
+}
+
+@keyframes phone-ring {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  8% {
+    transform: rotate(16deg);
+  }
+  16% {
+    transform: rotate(-14deg);
+  }
+  24% {
+    transform: rotate(12deg);
+  }
+  32% {
+    transform: rotate(-10deg);
+  }
+  40% {
+    transform: rotate(8deg);
+  }
+  48% {
+    transform: rotate(-6deg);
+  }
+  56% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes phone-ring-wave {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.phone-ring-icon {
+  transform-origin: 50% 85%;
+  animation: phone-ring 1.4s ease-in-out infinite;
+}
+
+.phone-ring-wave {
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid rgba(31, 74, 168, 0.35);
+  animation: phone-ring-wave 1.6s ease-out infinite;
+  pointer-events: none;
+}
+
+.phone-ring-wave-delay {
+  animation-delay: 0.8s;
 }
 
 @keyframes float {

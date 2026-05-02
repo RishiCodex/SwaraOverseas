@@ -1,13 +1,11 @@
-import { Link } from 'react-router-dom';
-import { Phone, MessageCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+
 import heroStudent from '@/assets/hero-student.png';
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[90vh] flex items-center bg-background overflow-hidden">
-      <div className="container-custom relative z-10 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+    <section className="relative bg-background overflow-hidden max-md:min-h-[100vh] max-md:flex max-md:flex-col max-md:justify-center">
+      <div className="container-custom relative z-10 w-full max-md:py-10">
+        <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-12 items-center">
           {/* Left Content */}
           <div>
             <p className="text-muted-foreground text-lg mb-4 animate-fade-in">
@@ -20,45 +18,20 @@ export default function HeroSection() {
               to <span className="text-gold">STUDY ABROAD</span> at your dream destination
             </h1>
 
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+            <p className="text-lg text-muted-foreground mb-2 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
               We are available to Consult on taking your Higher Education to
               the next level <span className="text-gold font-medium">wherever, whenever & however</span> it helps.
             </p>
-
-            <div className="flex items-center gap-4 mb-8 animate-fade-in" style={{ animationDelay: '0.3s' }}>
-              <a
-                href="tel:+919099073700"
-                className="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-primary-foreground shadow-blue hover:opacity-90 transition-opacity"
-              >
-                <Phone className="h-6 w-6" />
-              </a>
-
-              <Button size="lg" className="uppercase tracking-wider font-semibold" asChild>
-                <Link to="/book-counseling">
-                  Book Free Consultation
-                </Link>
-              </Button>
-            </div>
-
-            <a
-              href="https://wa.me/919099073700"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-14 h-14 bg-emerald-500 rounded-full items-center justify-center text-primary-foreground shadow-lg hover:bg-emerald-600 transition-colors animate-fade-in"
-              style={{ animationDelay: '0.4s' }}
-            >
-              <MessageCircle className="h-6 w-6" />
-            </a>
           </div>
 
           {/* Right Side - Student Image with Floating Cards */}
-          <div className="relative hidden lg:block">
+          <div className="relative hidden lg:block lg:-translate-y-6 xl:-translate-y-8">
             <img
               src={heroStudent}
               alt="Student holding books"
-              className="w-full max-w-lg mx-auto relative z-10"
-              width={800}
-              height={1024}
+              className="block w-full max-w-3xl lg:max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto relative z-10 lg:-mb-8 xl:-mb-10"
+              width={1300}
+              height={1664}
             />
 
 

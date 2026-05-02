@@ -12,31 +12,31 @@ type StatItem = {
 const stats: StatItem[] = [
   {
     icon: Globe,
-    value: 7,
+    value: 22,
     suffix: '+',
     label: 'Countries',
   },
   {
     icon: School,
-    value: 282,
+    value: 800,
     suffix: '+',
     label: 'Universities',
   },
   {
     icon: Laptop,
-    value: 1043,
+    value: 3000,
     suffix: '+',
     label: 'Courses',
   },
   {
     icon: GraduationCap,
-    value: 2200,
+    value: 5248,
     suffix: '+',
     label: 'Happy Students',
   },
   {
     icon: Trophy,
-    value: 33.71,
+    value: 98.67,
     suffix: '%',
     label: 'Visa Success Ratio',
     isDecimal: true,

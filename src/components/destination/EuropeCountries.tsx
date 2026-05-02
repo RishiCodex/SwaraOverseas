@@ -1,24 +1,45 @@
-import { Globe, CheckCircle } from 'lucide-react';
-import australiaImg from '@/assets/countries/australia.jpg';
-import canadaImg from '@/assets/countries/canada.jpg';
+import { Link } from 'react-router-dom';
+import { Globe, CheckCircle, ChevronRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import dubaiImg from '@/assets/countries/dubai.jpg';
 import europeImg from '@/assets/countries/europe.jpg';
 import germanyImg from '@/assets/countries/germany.jpg';
-import singaporeImg from '@/assets/countries/singapore.jpg';
-import ukImg from '@/assets/countries/uk.jpg';
-import usaImg from '@/assets/countries/usa.jpg';
+import netherlandsImg from '@/assets/countries/netherlands.jpg';
+import swedenImg from '@/assets/countries/sweden.jpg';
+import austriaImg from '@/assets/countries/austria.jpg';
+import denmarkImg from '@/assets/countries/denmark-new.jpg';
+import finlandImg from '@/assets/countries/finland.jpg';
+import italyImg from '@/assets/countries/italy.jpg';
+import hungaryImg from '@/assets/countries/hungary.jpg';
+import switzerlandImg from '@/assets/countries/switzerland.jpg';
+import spainImg from '@/assets/countries/spain.jpg';
+import lithuaniaImg from '@/assets/countries/lithuania.jpg';
+import cyprusImg from '@/assets/countries/cyprus.jpg';
+import maltaImg from '@/assets/countries/malta.jpg';
+import russiaImg from '@/assets/countries/russia.jpg';
+import belgiumImg from '@/assets/countries/belgium.jpg';
+import georgiaImg from '@/assets/countries/georgia.jpg';
+import monacoImg from '@/assets/countries/monaco.jpg';
+import croatiaImg from '@/assets/countries/croatia.jpg';
+import latviaImg from '@/assets/countries/latvia.jpg';
+import luxembourgImg from '@/assets/countries/luxembourg.jpg';
+import greeceImg from '@/assets/countries/greece.jpg';
+import turkeyImg from '@/assets/countries/turkey.jpg';
 
 export interface EuropeCountry {
   name: string;
   flag: string;
   description: string;
   quickFacts: string[];
+  /** Route slug for full destination page (`/destinations/:slug`). */
+  detailSlug: string;
 }
 
 export const europeCountries: EuropeCountry[] = [
   {
     name: 'France',
     flag: '🇫🇷',
+    detailSlug: 'france',
     description: 'France is home to one of the most prestigious educational systems in the world. No matter what subjects or degrees you wish to pursue, there are plenty of universities and institutions that are a perfect match to your academic pursuits in France.',
     quickFacts: [
       '64 Nobel Laureates and 15 Fields Medals',
@@ -31,6 +52,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Germany',
     flag: '🇩🇪',
+    detailSlug: 'germany',
     description: 'Germany is fast becoming one of the most favoured choices for international education with hundreds of thousands of students seeking an entry in German universities. This country offers an unparalleled learning ecosystem known for producing high quality graduates who achieve high employability and better salaries in the global job market.',
     quickFacts: [
       'More than 400 state-recognised institutions of higher education',
@@ -43,10 +65,11 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Netherlands',
     flag: '🇳🇱',
+    detailSlug: 'netherlands',
     description: 'With Netherlands hosting students from as many as 160 countries, you can experience an excellent international culture in Dutch universities, which is complemented by an education ecosystem that is student centered and industry oriented at the same time.',
     quickFacts: [
       '9 universities among top 200 in the world (QS World Rankings 2022)',
-      'Multicultural country - One in every 10 university students is an international student',
+      'Multicultural country -One in every 10 university students is an international student',
       'Post Study Work Visa up to 1 Year',
       'Amsterdam, the capital city, is among the best student cities worldwide',
       'Over 2000 English taught programs to choose from',
@@ -55,6 +78,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Sweden',
     flag: '🇸🇪',
+    detailSlug: 'sweden',
     description: 'With an education system that fosters creativity and emphasizes more on academic pursuits than just achieving higher grades and home to universities that instil ambition, innovation and critical thinking, Sweden is among the most innovative study destinations in the world.',
     quickFacts: [
       'Around 40 universities to study from',
@@ -67,13 +91,15 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Austria',
     flag: '🇦🇹',
-    description: 'Austria lies in the centre of Europe with easy access to its neighbouring countries by air, road, or rail.',
+    detailSlug: 'austria',
+    description:
+      'Our Austria pathway focuses on Vienna-based partners—Modul University, IBS, Webster Vienna Private University and University of Sustainability (Charlotte Fresenius)—for English-friendly private degrees in the Alpine capital.',
     quickFacts: [
-      'The universities and higher education facilities are well respected throughout the world',
+      'Partner institutions (Vienna-focused): Modul, IBS, Webster Vienna & Charlotte Fresenius (see destination URLs)',
       'With a thriving industry base and high employment ratio, the opportunities for graduates are many and varied',
       'Austria is widely recognized as one of the most livable countries in the world',
-      'In 2018, seven Austrian universities were included in the QS World University Rankings, with five institutions making it into the top 500',
-      'Various scholarship opportunities and financial assistance programs for international students',
+      'English-medium options across private universities; German improves local employability',
+      'There are various scholarship opportunities and financial assistance programs for international students',
       'Austria also has one of the lowest crime rates in Europe',
       'Post study work visa of upto 12 months to search for a job',
     ],
@@ -81,6 +107,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Denmark',
     flag: '🇩🇰',
+    detailSlug: 'denmark',
     description: 'Denmark regularly ranks on lists of most pleasant, safest and happiest places on earth thanks to its high quality of life and per capita income, as well as its advanced education, health care and civil rights. Undertaking an education in Denmark places you right in the centre of this socially developed nation. Denmark is consistently featured on the list of top 10 countries in Europe to study abroad, especially when it comes to the personal development opportunities and the access to higher quality teaching.',
     quickFacts: [
       'The Danes are known to consistently be ranked as the happiest people on the planet',
@@ -94,6 +121,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Finland',
     flag: '🇫🇮',
+    detailSlug: 'finland',
     description: 'A country with pristine natural beauty and landscapes, Finland is among Europe\'s most modern and innovative countries. With an education system that is at par with global standards, it is also a popular choice of international students due to the academic reputation of Finnish Universities.',
     quickFacts: [
       '7 universities among top 500 in the world (QS World Rankings 2022)',
@@ -106,6 +134,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Italy',
     flag: '🇮🇹',
+    detailSlug: 'italy',
     description: 'Italy is widely known for being an education hub of Europe and is home to an impressive 40 universities which feature in the QS World University Rankings 2021. But there\'s more to Italy than exceptional education - delicious food to beautiful museums and most importantly the career opportunities.',
     quickFacts: [
       'Home to some of the oldest universities in the world',
@@ -118,6 +147,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Hungary',
     flag: '🇭🇺',
+    detailSlug: 'hungary',
     description: 'Hungarian higher education has been representing academic excellence for more than 650 years with its first university founded in 1367. Now, there are 65 higher education institutions in Hungary. Hungarian institutions offer more than 500 courses in English, German, French and other languages. The foreign language programmes are of a high standard and tuition fees are very favourable when compared to its competitors.',
     quickFacts: [
       'Students can earn double degrees at many universities through joint degree programmes',
@@ -131,6 +161,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Switzerland',
     flag: '🇨🇭',
+    detailSlug: 'switzerland',
     description: 'Switzerland has a very innovative educational system. Swiss universities are among the best, not only in Europe but in the entire world. Each year, Switzerland accepts a large influx of international students from all over the world, all aiming to add Swiss higher education degree to their academic careers.',
     quickFacts: [
       'Home of most global sport world bodies, global business corporations and international UN organisations, World Trade Offices, and Hotel and Tourism bodies (IATA etc)',
@@ -142,6 +173,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Spain',
     flag: '🇪🇸',
+    detailSlug: 'spain',
     description: 'A major economic power in Europe, Spain has rapidly become a hub for young, creative talent, with hundreds of start-ups, entrepreneurs boarding on new ventures and growing business industries. With an economical cost of living and unending opportunities to play sports and socialize, Spain is the perfect location for international education.',
     quickFacts: [
       'The Spanish offer of graduates and postgraduates is broad and of very high level. Résumé will earn points with an educational experience in Spain',
@@ -153,6 +185,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Lithuania',
     flag: '🇱🇹',
+    detailSlug: 'lithuania',
     description: 'Lithuania is a modern northern European country and a member of the European Union. Foreigners are welcome and English is a widely spoken language in Lithuania. Lithuania is a country of the fastest and cheapest internet connection in the European Union. Lithuanian institutions offer over 500 study programmes taught in English or Russian which are Internationally recognized.',
     quickFacts: [
       'International students are eligible to apply for Lithuanian state scholarships',
@@ -163,8 +196,23 @@ export const europeCountries: EuropeCountry[] = [
     ],
   },
   {
+    name: 'Poland',
+    flag: '🇵🇱',
+    detailSlug: 'poland',
+    description:
+      'Poland combines respected universities with affordable living in historic cities. Degrees follow the Bologna process for recognition across Europe, and English-taught programmes in business, engineering, IT and logistics continue to grow—ideal for students who want EU credentials without Western European price tags.',
+    quickFacts: [
+      'ECTS-aligned degrees recognised throughout the European Higher Education Area',
+      'Growing portfolio of English-medium bachelor and master programmes',
+      'Lower living costs than many Western EU countries',
+      'Strong logistics, manufacturing and tech sectors for internships and graduates',
+      'Schengen mobility for travel across much of Europe during your studies',
+    ],
+  },
+  {
     name: 'Cyprus',
     flag: '🇨🇾',
+    detailSlug: 'cyprus',
     description: 'Cyprus is an island divided into northern and southern parts. Cyprus is one of the largest islands in the Mediterranean Sea, located in the south of Turkey. Studying in Cyprus may be interesting for many students, as in addition to the well-ranked universities in the country, the cost of studying in Cyprus is also very affordable. Cyprus provides a great opportunity for students to study in different fields such as medical, paramedical, finance, art, and music fields.',
     quickFacts: [
       'More than 25,000 students to choose study in Cyprus',
@@ -177,6 +225,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Malta',
     flag: '🇲🇹',
+    detailSlug: 'malta',
     description: 'Malta has a rich history that dates to prehistory, it has a modern outlook and has stepped up to the times and kept pace with the world, not just in terms of overall outlook. International students who choose to study abroad in Malta are guaranteed of quality education through self-awareness, combined with world recognition.',
     quickFacts: [
       'Top-notch quality of education at a reasonable cost',
@@ -189,9 +238,11 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Russia',
     flag: '🇷🇺',
-    description: 'According to publicly available information from the Russian Federation\'s Ministry of Science and Higher Education, there are currently about 4 million students in the nation. 315,000 of them are foreign nationals. Candidates pick prestigious universities in Russia. The traditional hot fields for training are IT, engineering specialities, and medicine. Foreigners prioritise economics, finance, and the natural sciences among other fields of study. Students in Russia not only receive a high calibre of education but also the chance to pursue their scientific endeavours and find fulfilling employment.',
+    detailSlug: 'russia',
+    description:
+      'Our Russia pathway lists National Research Nuclear University (MEPhI) and Synergy University in Moscow — nuclear/engineering prestige alongside a large private multidisciplinary network for internationally minded students.',
     quickFacts: [
-      'Numerous educational programmes are available',
+      'Partner campuses: MEPhI (mephi.ru) and Synergy University (synergyuniversity.com), both Moscow-based',
       'Courses for education in English',
       'Campuses and labs with a focus on technology',
       'International students\' adaptation programmes',
@@ -201,9 +252,11 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Belgium',
     flag: '🇧🇪',
-    description: 'International students claim that Belgium offers some of Europe\'s best higher education. A recognition for the happiness of overseas students was given to seven universities in Belgium. The majority of student evaluations of studying in Belgium centre on the vibrant cities and welcoming culture of the nation, which is regarded as a major plus. Compared to many other European countries, international students in Belgium are more appreciative of the quality of city life. In terms of student satisfaction, the social life and global environment provided by the three national languages (French, Dutch, and German) as well as English play a critical influence.',
+    detailSlug: 'belgium',
+    description:
+      'Our Belgium pathway features University of Antwerp, Thomas More (Antwerp), UCLL (Leuven), UBI Business School (Brussels) and Brussels College (Zaventem)—covering research, universities of applied sciences and specialised management training across Flanders and the capital region.',
     quickFacts: [
-      'Quality of Education',
+      'Partner institutions: UA, Thomas More, UCLL, UBI and Brussels College (see destination page for URLs)',
       'Multiple instruction languages',
       'A favourable environment for international students',
       'The price of living and attending school in Belgium',
@@ -212,48 +265,52 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Georgia',
     flag: '🇬🇪',
+    detailSlug: 'georgia',
     description: 'Georgia, despite its relatively small size, offers a unique and enriching environment for studying. It is emerging in the limelight of the academic sphere as a promising place of interest for impressions of international students intent on fulfilling their aspiration for acquiring knowledge and higher learning.',
     quickFacts: [
+      'Partner campuses include DTMU (Rustavi), Caucasus University, TMA, IBSU, Batumi Medical, GRUNI, SEU Georgian National University, Alte and Webster Georgia',
       'Low tuition fees and a lower cost of living',
       'Programs taught in English',
       'Emerging destination for higher education',
       'Straightforward visa procedures',
-      'Networking opportunities',
     ],
   },
   {
     name: 'Monaco',
     flag: '🇲🇨',
-    description: 'A sovereign state that is neutral and independent. It is a dynamic and multi-business economic hub. International Trade, Service Sector, Tourism, Real Estate, Construction and Engineering, The Banking and Finance sectors are the pillars of the Principality of Monaco\'s economy. Monaco is a small sovereign city-state located on the French Riviera in Western Europe. It is known for its luxurious lifestyle, picturesque landscapes, and prestigious events such as the Monaco Grand Prix and the Monte Carlo Casino. Monaco is home to a diverse population and a thriving economy, particularly in sectors such as finance, tourism, and luxury goods.',
+    detailSlug: 'monaco',
+    description:
+      'Our Monaco pathway features the International University of Monaco (monaco.edu)—an English-medium business school specialising in finance, luxury, marketing and management on the French Riviera, within a global hub for banking, events and premium sectors.',
     quickFacts: [
-      'Monaco is the second-smallest country in the world, after Vatican City',
-      'Affordable tuition fees and living expenses',
-      'Programs fully taught in English',
-      'Small class size with Experiential learning',
-      'It has one of the highest population densities globally, with approximately 38,000 residents',
-      'Monaco is known for its favorable tax policies, making it an attractive destination for businesses and wealthy individuals',
-      'The official language of Monaco is French, but English and Italian are also widely spoken',
+      'Partner pathway: International University of Monaco — www.monaco.edu',
+      'English-taught bachelor and graduate programmes with small cohort sizes',
+      'French Riviera base with strong finance, luxury hospitality and international business links',
+      'Visa and residence steps typically coordinated with French/Monaco authorities via the institution',
+      'French is the official language of the Principality; English and Italian widely used',
     ],
   },
   {
     name: 'Croatia',
     flag: '🇭🇷',
-    description: 'Croatia is a perfect destination for students interested in studying in a nation that boasts a centuries-long tradition of teaching and studying, and one famous for its stunning coastline, its blend of Mediterranean and Central European atmosphere, and for the wealth of its history and culture. The Croatian system of higher education boasts a rich educational heritage retained largely by its public universities. The Croatian system of higher education is organised in three cycles (undergraduate, graduate and postgraduate) and higher education studies in Croatia are organised based on the system of transferable credits (ECTS), hence facilitating international students (from Europe and abroad) to study in Croatia and have their studies accredited in their home countries.',
+    detailSlug: 'croatia',
+    description:
+      'Our Croatia pathway highlights the University of Dubrovnik (unidu.hr)—a public Adriatic institution offering ECTS-aligned degrees in nautical science, maritime business, economics, ICT and tourism-related fields against a UNESCO World Heritage coastline.',
     quickFacts: [
-      'Croatia has 133 higher education institutions',
-      'More than 1600 English Taught study programs to choose from',
+      'Partner pathway: University of Dubrovnik — www.unidu.hr',
+      'English-taught and Croatian-language options (program dependent)',
       'Post Study Work Visa up to 1 Year',
-      'Most of the universities and polytechnics are public institutions, and most colleges of applied sciences are private institutions',
+      'University of Dubrovnik is a public institution; visas and enrolment coordinated through admissions',
       'Part-time work opportunities available for international students',
     ],
   },
   {
     name: 'Latvia',
     flag: '🇱🇻',
+    detailSlug: 'latvia',
     description: 'Nestled on the shores of the Baltic Sea, Latvia is a country of lush green forests, vibrant cities, and a welcoming spirit, making it an exceptional destination for international students. Latvia is a captivating country that serves as a cultural crossroads between Eastern and Western Europe. As a member of the European Union (EU) and the Schengen Area, it offers students a gateway to explore the continent with ease. Its capital, Riga, is a UNESCO World Heritage site celebrated for its breathtaking Art Nouveau architecture and a lively, safe urban environment perfect for student life.',
     quickFacts: [
       'The higher education system is aligned with the European Credit Transfer and Accumulation System (ECTS)',
-      'Study programs are available in English in popular fields like medicine, IT, and business',
+      'Partner pathways include Turiba University and Baltic International Academy (Riga).',
       'The academic year runs from September to June, divided into two semesters. Most universities have a primary intake in the autumn and a secondary one in the spring',
       'International students are permitted to work part-time up to 20 hours per week',
     ],
@@ -261,6 +318,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Luxembourg',
     flag: '🇱🇺',
+    detailSlug: 'luxembourg',
     description: 'Luxembourg is an exceptional study destination for students seeking high-quality education in an international and multicultural environment. Known as one of Europe\'s most cosmopolitan countries, Luxembourg offers a unique blend of languages, cultures, and global opportunities, making it an ideal place for international students. Despite its small size, Luxembourg is home to a dynamic higher education system that emphasizes research, innovation, and industry collaboration—particularly in finance, technology, and European governance. The country\'s universities and specialized institutions offer programs aligned with international standards and are often taught in English, French, or German. Luxembourg\'s strategic location at the heart of Europe allows students to easily travel across neighbouring countries like France, Germany, and Belgium, enriching their academic and cultural experiences.',
     quickFacts: [
       'Luxembourg is a major global financial services hub, particularly for investment funds and private banking',
@@ -274,6 +332,7 @@ export const europeCountries: EuropeCountry[] = [
   {
     name: 'Greece',
     flag: '🇬🇷',
+    detailSlug: 'greece',
     description: 'Greece is an increasingly popular European study destination offering a mix of quality education and affordable costs for international students. With ancient history, vibrant modern cities, and a growing number of English taught programs, it appeals to students from a wide range of academic backgrounds. Greece offers recognised bachelor\'s and master\'s degrees across public universities and private institutions in fields such as humanities, tourism, shipping, business, engineering, and health sciences. Many institutions provide programs in English specifically designed for international students, especially in areas like archaeology, history, and medicine.',
     quickFacts: [
       'Comparatively low tuition fees and living costs',
@@ -285,8 +344,9 @@ export const europeCountries: EuropeCountry[] = [
     ],
   },
   {
-    name: 'Türkiye',
+    name: 'Turkey',
     flag: '🇹🇷',
+    detailSlug: 'turkiye',
     description: 'Türkiye is an emerging global study destination known for its quality education, affordability, and rich cultural heritage. Located between Europe and Asia, it offers students a unique blend of international exposure and traditional values. With over 200 universities and a wide range of English-taught programs, students have diverse academic options to choose from. The country provides modern campuses, a vibrant student lifestyle, and a safe, welcoming environment. Additionally, the cost of living is relatively low compared to many Western countries.',
     quickFacts: [
       'Over 208 state-recognized universities',
@@ -301,49 +361,63 @@ export const europeCountries: EuropeCountry[] = [
   },
 ];
 
+const europeCountryImages: Record<string, string> = {
+  France: europeImg,
+  Germany: germanyImg,
+  Netherlands: netherlandsImg,
+  Sweden: swedenImg,
+  Austria: austriaImg,
+  Denmark: denmarkImg,
+  Finland: finlandImg,
+  Italy: italyImg,
+  Hungary: hungaryImg,
+  Switzerland: switzerlandImg,
+  Spain: spainImg,
+  Lithuania: lithuaniaImg,
+  Poland: europeImg,
+  Cyprus: cyprusImg,
+  Malta: maltaImg,
+  Russia: russiaImg,
+  Belgium: belgiumImg,
+  Georgia: georgiaImg,
+  Monaco: monacoImg,
+  Croatia: croatiaImg,
+  Latvia: latviaImg,
+  Luxembourg: luxembourgImg,
+  Greece: greeceImg,
+  Turkey: turkeyImg,
+};
+
+const defaultEuropeImage = europeImg;
+const hideKnowMoreFor = new Set([
+  'Italy',
+  'Hungary',
+  'Spain',
+  'Lithuania',
+  'Russia',
+  'Belgium',
+  'Croatia',
+  'Latvia',
+  'Luxembourg',
+  'Poland',
+]);
+
 export default function EuropeCountries() {
   const getCountryId = (name: string) =>
     `europe-country-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
-  const defaultGallery = [europeImg, germanyImg, ukImg, canadaImg];
-  const countryGallery: Record<string, string[]> = {
-    France: [europeImg, ukImg, canadaImg, singaporeImg],
-    Germany: [germanyImg, europeImg, ukImg, usaImg],
-    Netherlands: [europeImg, ukImg, singaporeImg, canadaImg],
-    Sweden: [europeImg, germanyImg, canadaImg, usaImg],
-    Austria: [europeImg, germanyImg, ukImg, australiaImg],
-    Denmark: [europeImg, ukImg, germanyImg, singaporeImg],
-    Finland: [europeImg, ukImg, canadaImg, australiaImg],
-    Italy: [europeImg, dubaiImg, germanyImg, ukImg],
-    Hungary: [europeImg, germanyImg, ukImg, canadaImg],
-    Switzerland: [europeImg, germanyImg, ukImg, singaporeImg],
-    Spain: [europeImg, dubaiImg, ukImg, canadaImg],
-    Lithuania: [europeImg, germanyImg, ukImg, singaporeImg],
-    Cyprus: [europeImg, dubaiImg, ukImg, australiaImg],
-    Malta: [europeImg, dubaiImg, ukImg, singaporeImg],
-    Russia: [europeImg, germanyImg, usaImg, canadaImg],
-    Belgium: [europeImg, germanyImg, ukImg, canadaImg],
-    Georgia: [europeImg, dubaiImg, ukImg, australiaImg],
-    Monaco: [europeImg, dubaiImg, ukImg, singaporeImg],
-    Croatia: [europeImg, germanyImg, ukImg, canadaImg],
-    Latvia: [europeImg, germanyImg, ukImg, canadaImg],
-    Luxembourg: [europeImg, germanyImg, ukImg, singaporeImg],
-    Greece: [europeImg, dubaiImg, ukImg, canadaImg],
-    Türkiye: [europeImg, dubaiImg, germanyImg, ukImg],
-  };
-
   return (
-    <section className="section-padding bg-background">
+    <section className="section-padding bg-background" id="europe-countries">
       <div className="container-custom">
         <div className="text-center mb-12">
           <span className="inline-block text-accent font-semibold mb-4 tracking-wider uppercase">
             Explore European Countries
           </span>
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Reasons to Study Abroad
+            Study Opportunities Across Europe
           </h2>
           <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-            Discover everything you need to know as a citizen from in or outside Europe to plan and complete studies on the continent.
+            Discover top study destinations in Europe with globally recognised universities, English-taught programmes, and strong career pathways—whether you are from the continent or applying from abroad.
           </p>
         </div>
 
@@ -352,22 +426,17 @@ export default function EuropeCountries() {
             <div
               key={country.name}
               id={getCountryId(country.name)}
-              className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 items-start p-6 md:p-8 rounded-2xl bg-card border border-border scroll-reveal`}
+              className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 items-start p-6 md:p-8 rounded-2xl bg-card border border-border scroll-reveal scroll-mt-32`}
             >
-              {/* Image Collage */}
-              <div className="w-full lg:w-[36%] grid grid-cols-2 gap-3">
-                {(countryGallery[country.name] || defaultGallery).map((imageUrl, imgIndex) => (
-                  <img
-                    key={`${country.name}-${imgIndex}`}
-                    src={imageUrl}
-                    alt={`${country.name} study destination ${imgIndex + 1}`}
-                    loading="lazy"
-                    className="w-full h-28 md:h-36 rounded-xl object-cover"
-                  />
-                ))}
+              <div className="w-full lg:w-[36%] rounded-2xl overflow-hidden border border-border">
+                <img
+                  src={europeCountryImages[country.name] ?? defaultEuropeImage}
+                  alt={`${country.name} study destination`}
+                  className="w-full h-56 md:h-64 object-cover"
+                  loading="lazy"
+                />
               </div>
 
-              {/* Country Header & Description */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-3 mb-4">
                   <span className="text-4xl">{country.flag}</span>
@@ -378,10 +447,6 @@ export default function EuropeCountries() {
                 <p className="text-muted-foreground leading-relaxed mb-6">
                   {country.description}
                 </p>
-              </div>
-
-              {/* Quick Facts */}
-              <div className="flex-1 min-w-0">
                 <h4 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                   <Globe className="h-5 w-5 text-primary" />
                   Quick Facts
@@ -394,6 +459,19 @@ export default function EuropeCountries() {
                     </li>
                   ))}
                 </ul>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <Button variant="outline" size="sm" asChild>
+                    <Link to="/book-counseling">Enquire Now</Link>
+                  </Button>
+                  {!hideKnowMoreFor.has(country.name) && (
+                    <Button variant="ghost" size="sm" className="text-primary hover:text-primary/90 gap-0.5 px-2 h-9" asChild>
+                      <Link to={`/destinations/${country.detailSlug}`} className="inline-flex items-center font-medium">
+                        Know More
+                        <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
+                      </Link>
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
           ))}

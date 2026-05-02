@@ -18,6 +18,7 @@ import {
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
+import emailjs from '@emailjs/browser';
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters').max(100, 'Name too long'),
@@ -31,6 +32,9 @@ type FormErrors = Partial<Record<keyof z.infer<typeof contactSchema>, string>>;
 
 export default function Contact() {
   const { toast } = useToast();
+  const emailJsPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string | undefined;
+  const emailJsServiceId = 'service_1cawtvq';
+  const emailJsTemplateId = 'template_ut8gt2e';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -67,21 +71,41 @@ export default function Contact() {
     });
 
     try {
+      if (!emailJsPublicKey) {
+        throw new Error('Missing VITE_EMAILJS_PUBLIC_KEY');
+      }
+
+      await emailjs.send(
+        emailJsServiceId,
+        emailJsTemplateId,
+        {
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim() || 'Not provided',
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
+          from_name: formData.name.trim(),
+          reply_to: formData.email.trim(),
+        },
+        { publicKey: emailJsPublicKey }
+      );
+
       await fetch(googleFormURL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: body.toString(),
       });
+
       toast({
         title: "Message Sent!",
-        description: "Thank you for contacting us. We'll get back to you within 24 hours.",
+        description: "Your message has been sent successfully.",
       });
       setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
     } catch {
       toast({
         title: "Something went wrong",
-        description: "Please try again or contact us via WhatsApp.",
+        description: "Please check EmailJS configuration and try again.",
         variant: "destructive",
       });
     } finally {
@@ -139,8 +163,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground">Email</h3>
-                      <a href="mailto:info@swaraoverseas.com" className="text-muted-foreground hover:text-primary transition-colors">
-                        info@swaraoverseas.com
+                      <a href="mailto:info@swaraoverseas.in" className="text-muted-foreground hover:text-primary transition-colors">
+                        info@swaraoverseas.in
                       </a>
                     </div>
                   </div>

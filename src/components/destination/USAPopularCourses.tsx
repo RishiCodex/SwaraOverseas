@@ -1,47 +1,73 @@
-import { GraduationCap } from 'lucide-react';
-import coursesImg from '@/assets/usa-popular-courses.jpg';
+import { Star } from 'lucide-react';
 
 const courses = [
-  'Artificial Intelligence',
-  'Business & Management',
-  'Computer Science & Information Technology',
-  'Engineering & Technology',
-  'Public Health & Healthcare Management',
-  'Data Science & Analytics',
+  {
+    name: 'Applied Sciences',
+    detail: 'Strong practical pathways across lab, industry, and innovation-driven roles',
+    tag: 'Top Choice',
+  },
+  {
+    name: 'Business & Management',
+    detail: 'High employability across global sectors and leadership positions',
+    tag: 'In Demand',
+  },
+  {
+    name: 'Computer Science & Information Technology',
+    detail: 'Future-focused programs in software, data, AI, and digital systems',
+    tag: 'Future Ready',
+  },
+  {
+    name: 'Engineering & Technology',
+    detail: 'Industry-aligned training with strong internship and research opportunities',
+    tag: 'Career Path',
+  },
+  {
+    name: 'Public Health & Healthcare Administration',
+    detail: 'Programs built for healthcare systems, policy, and community impact',
+    tag: 'Growth',
+  },
+  {
+    name: 'Architecture & Construction Management',
+    detail: 'Career-focused programs in design, planning, and built environments',
+    tag: 'Specialized',
+  },
 ];
 
 export default function USAPopularCourses() {
   return (
-    <section className="section-padding bg-background">
+    <section className="bg-background pt-0 pb-16 md:pb-24">
       <div className="container-custom scroll-reveal">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Image */}
-          <div className="order-2 lg:order-1">
-            <div className="rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src={coursesImg}
-                alt="Popular Courses in USA"
-                className="w-full h-80 object-cover"
-                loading="lazy"
-              />
+        <div className="max-w-3xl mx-auto">
+          <div>
+            <div className="mb-5 text-center">
+              <h2 className="font-serif text-3xl font-bold text-foreground md:text-4xl">
+                Popular Courses in USA
+              </h2>
+              <p className="text-muted-foreground mt-2">
+                Industry-aligned programs with strong career outcomes
+              </p>
             </div>
-          </div>
-
-          {/* Content */}
-          <div className="order-1 lg:order-2">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-8">
-              Popular Courses in USA
-            </h2>
-            <ul className="space-y-4">
+            <div className="space-y-3">
               {courses.map((course) => (
-                <li key={course} className="flex items-center gap-4">
-                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <GraduationCap className="h-4 w-4 text-primary" />
+                <div
+                  key={course.name}
+                  className="rounded-xl border border-border bg-card px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm hover:border-accent/40"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-3">
+                      <Star className="h-4 w-4 text-accent fill-accent/90 shrink-0 mt-1" />
+                      <div>
+                        <p className="text-foreground font-semibold leading-tight">{course.name}</p>
+                        <p className="text-sm text-muted-foreground mt-1">{course.detail}</p>
+                      </div>
+                    </div>
+                    <span className="text-[11px] font-semibold rounded-full px-2.5 py-1 bg-accent/15 text-accent border border-accent/30 shrink-0">
+                      {course.tag}
+                    </span>
                   </div>
-                  <span className="text-foreground font-medium">{course}</span>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </div>

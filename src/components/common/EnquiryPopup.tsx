@@ -170,10 +170,10 @@ export default function EnquiryPopup({ open, onOpenChange }: EnquiryPopupProps) 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-6xl p-0 overflow-hidden">
+      <DialogContent className="max-w-6xl w-[calc(100vw-1rem)] sm:w-full max-h-[calc(100dvh-1rem)] overflow-y-auto overscroll-contain p-0 gap-0">
         <DialogTitle className="sr-only">Study Abroad Enquiry Form</DialogTitle>
         <div className="grid md:grid-cols-[42%_58%] md:min-h-[620px]">
-          <div className="relative h-full min-h-[320px]">
+          <div className="relative h-[min(280px,32vh)] shrink-0 md:h-full md:min-h-[320px]">
             <img
               src={activeSlide.image}
               alt="Study abroad promotion"

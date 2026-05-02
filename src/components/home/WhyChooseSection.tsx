@@ -35,7 +35,7 @@ export default function WhyChooseSection() {
       <div className="container-custom">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
-          <div>
+          <div className="scroll-reveal scroll-reveal-left">
             <span className="inline-block text-gold font-semibold mb-4 tracking-wider uppercase">
               Why Choose Us
             </span>
@@ -79,7 +79,7 @@ export default function WhyChooseSection() {
           </div>
 
           {/* Image/Visual */}
-          <div className="relative">
+          <div className="relative scroll-reveal scroll-reveal-right">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               <img 
                 src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&h=500&fit=crop" 

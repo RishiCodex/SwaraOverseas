@@ -7,29 +7,78 @@ import usaImg from '@/assets/countries/usa.jpg';
 import ukImg from '@/assets/countries/uk.jpg';
 import canadaImg from '@/assets/countries/canada.jpg';
 import australiaImg from '@/assets/countries/australia.jpg';
+import newZealandImg from '@/assets/countries/new-zealand.png';
 import germanyImg from '@/assets/countries/germany.jpg';
 import europeImg from '@/assets/countries/europe.jpg';
 import dubaiImg from '@/assets/countries/dubai.jpg';
 import singaporeImg from '@/assets/countries/singapore.jpg';
-import { destinations } from '@/data/destinations';
+import malaysiaImg from '@/assets/countries/malaysia.png';
+import vietnamImg from '@/assets/countries/vietnam.png';
+import southKoreaImg from '@/assets/countries/south-korea.png';
+import chinaImg from '@/assets/countries/china.png';
+import mauritiusImg from '@/assets/countries/mauritius.png';
+import thailandImg from '@/assets/countries/thailand.png';
+import saudiArabiaImg from '@/assets/countries/saudi-arabia.png';
+import japanImg from '@/assets/countries/japan.png';
+import indonesiaImg from '@/assets/countries/indonesia.png';
+import kazakhstanImg from '@/assets/countries/kazakhstan.png';
+import sriLankaImg from '@/assets/countries/sri-lanka.png';
+import { destinations, ASIA_COUNTRY_DETAIL_SLUGS, EUROPE_COUNTRY_DETAIL_SLUGS } from '@/data/destinations';
 
 const countryImages: Record<string, string> = {
   usa: usaImg,
   uk: ukImg,
   canada: canadaImg,
   australia: australiaImg,
-  'new-zealand': australiaImg,
+  'new-zealand': newZealandImg,
   germany: germanyImg,
   asia: singaporeImg,
   europe: europeImg,
   dubai: dubaiImg,
   singapore: singaporeImg,
+  malaysia: malaysiaImg,
+  japan: japanImg,
+  mauritius: mauritiusImg,
+  vietnam: vietnamImg,
+  china: chinaImg,
+  'south-korea': southKoreaImg,
+  indonesia: indonesiaImg,
+  'sri-lanka': sriLankaImg,
+  'saudi-arabia': saudiArabiaImg,
+  kazakhstan: kazakhstanImg,
+  thailand: thailandImg,
+  france: europeImg,
+  netherlands: europeImg,
+  sweden: europeImg,
+  austria: germanyImg,
+  denmark: europeImg,
+  finland: europeImg,
+  italy: europeImg,
+  hungary: europeImg,
+  switzerland: europeImg,
+  spain: europeImg,
+  lithuania: europeImg,
+  cyprus: dubaiImg,
+  malta: dubaiImg,
+  russia: europeImg,
+  belgium: europeImg,
+  georgia: europeImg,
+  monaco: dubaiImg,
+  croatia: europeImg,
+  latvia: europeImg,
+  luxembourg: europeImg,
+  greece: dubaiImg,
+  turkiye: dubaiImg,
 };
 
 export default function Destinations() {
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, []);
+
+  const visibleDestinations = destinations.filter(
+    (dest) => !ASIA_COUNTRY_DETAIL_SLUGS.has(dest.slug) && !EUROPE_COUNTRY_DETAIL_SLUGS.has(dest.slug)
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -54,7 +103,7 @@ export default function Destinations() {
         <section className="section-padding">
           <div className="container-custom">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-              {destinations.map((dest) => (
+              {visibleDestinations.map((dest) => (
                 <Link
                   key={dest.slug}
                   to={`/destinations/${dest.slug}`}

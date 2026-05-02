@@ -5,8 +5,8 @@ import usaImg from '@/assets/countries/usa.jpg';
 import ukImg from '@/assets/countries/uk.jpg';
 import canadaImg from '@/assets/countries/canada.jpg';
 import australiaImg from '@/assets/countries/australia.jpg';
+import newZealandImg from '@/assets/countries/new-zealand.png';
 import europeImg from '@/assets/countries/europe.jpg';
-import dubaiImg from '@/assets/countries/dubai.jpg';
 import singaporeImg from '@/assets/countries/singapore.jpg';
 
 const countries = [
@@ -53,7 +53,7 @@ const countries = [
     students: '120K+',
     popular: ['Auckland', 'Otago', 'Victoria'],
     path: '/destinations/new-zealand',
-    image: australiaImg,
+    image: newZealandImg,
   },
   {
     name: 'Asia',
@@ -73,24 +73,6 @@ const countries = [
     popular: ['France', 'Netherlands', 'Ireland'],
     path: '/destinations/europe',
     image: europeImg,
-  },
-  {
-    name: 'Dubai',
-    flag: '🇦🇪',
-    universities: '60+',
-    students: '80K+',
-    popular: ['UOWD', 'Heriot-Watt', 'Amity'],
-    path: '/destinations/dubai',
-    image: dubaiImg,
-  },
-  {
-    name: 'Singapore',
-    flag: '🇸🇬',
-    universities: '30+',
-    students: '85K+',
-    popular: ['NUS', 'NTU', 'SMU'],
-    path: '/destinations/singapore',
-    image: singaporeImg,
   },
 ];
 
@@ -131,9 +113,8 @@ export default function CountriesSection() {
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                  <span className="text-3xl">{country.flag}</span>
-                  <h3 className="font-serif text-xl font-bold text-white">
+                <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
+                  <h3 className="font-serif text-2xl font-bold text-white drop-shadow-md">
                     {country.name}
                   </h3>
                 </div>

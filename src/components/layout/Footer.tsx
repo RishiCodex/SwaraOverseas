@@ -15,7 +15,6 @@ import swaraLogo from '@/assets/swara-logo-new.webp';
 const quickLinks = [
   { name: 'About Us', path: '/about' },
   { name: 'Our Services', path: '/services' },
-  { name: 'Success Stories', path: '/testimonials' },
   { name: 'Apply Online', path: '/apply' },
   { name: 'Book Counseling', path: '/book-counseling' },
   { name: 'Contact Us', path: '/contact' },
@@ -26,7 +25,7 @@ const destinations = [
   { name: 'Study in UK', path: '/destinations/uk' },
   { name: 'Study in Canada', path: '/destinations/canada' },
   { name: 'Study in Australia', path: '/destinations/australia' },
-  { name: 'Study in Germany', path: '/destinations/germany' },
+  { name: 'Study in New Zealand', path: '/destinations/new-zealand' },
   { name: 'Study in Europe', path: '/destinations/europe' },
 ];
 
@@ -49,17 +48,14 @@ export default function Footer() {
             <Link to="/" className="inline-flex items-center mb-6">
               <img src={swaraLogo} alt="Swara Overseas Logo" className="h-20 w-auto" />
             </Link>
-            <p className="text-white/70 mb-6 leading-relaxed">
-              Swara Overseas is a leading overseas education consultancy helping students achieve their dreams of studying abroad. With years of experience and a dedicated team, we provide comprehensive guidance for your international education journey.
-            </p>
             <div className="space-y-3">
               <a href="tel:+919099073700" className="flex items-center gap-3 text-white/70 hover:text-gold transition-colors">
                 <Phone className="h-5 w-5" />
                 +91 90990 73700
               </a>
-              <a href="mailto:info@swaraoverseas.com" className="flex items-center gap-3 text-white/70 hover:text-gold transition-colors">
+              <a href="mailto:info@swaraoverseas.in" className="flex items-center gap-3 text-white/70 hover:text-gold transition-colors">
                 <Mail className="h-5 w-5" />
-                info@swaraoverseas.com
+                info@swaraoverseas.in
               </a>
               <div className="flex items-start gap-3 text-white/70">
                 <MapPin className="h-5 w-5 shrink-0 mt-1" />

@@ -29,21 +29,28 @@ import accommodationImg from '@/assets/services/accommodation.jpg';
 import airTicketImg from '@/assets/services/air-ticket.jpg';
 import bankForexImg from '@/assets/services/bank-forex.jpg';
 import interviewImg from '@/assets/services/interview-prep.jpg';
+import sopCvLorImg from '@/assets/services/sop-cv-lor.jpg';
+import educationLoanImg from '@/assets/services/education-loan.jpg';
+import discoverPossibilityImg from '@/assets/services/discover-possibility.png';
 
 const services = [
   {
     id: 'counseling',
     icon: GraduationCap,
-    title: 'Counseling',
-    highlightWord: 'Counseling',
+    title: 'Coaching',
+    highlightWord: 'Coaching',
     image: counselingImg,
     description:
-      'We provide free study abroad counseling for higher education overseas. Our visa consultants guide you through the complete process — from choosing the right country and university to understanding admission requirements and timelines.',
+      'Why Visa zone is the best place for Coaching ? The most important step for any one hoping to go to another country for further studies is appearing for the IELTS or PTE.',
     features: [
-      'One-on-one personalized counseling sessions',
-      'Profile evaluation and gap analysis',
-      'Country-specific guidance based on your goals',
-      'Application timeline and budget planning',
+      'NODE partner of IDP, British Council and Pearson',
+      'Certified Faculties with more than 10 years of experience',
+      'Limited Students: only 15 to 20 Students in 1 batch for personal attention to each student',
+      'Tailor made materials, software and library to achieve required score',
+      'Flexible batch Timings and 1 year of validity',
+      'Mock Test on every Saturday',
+      'Specially designed Mock Tests for final exam',
+      'Special tutors for the everyday speaking',
     ],
   },
   {
@@ -53,12 +60,14 @@ const services = [
     highlightWord: 'Counselling',
     image: careerImg,
     description:
-      'Starting out or making a career change? Our career counselors help you identify the right course and career path aligned with your interests, skills, and market demand across global destinations.',
+      'Everything is available on Google but still you need the Expert for your future so, here we are. Studying abroad is not just an indicator of prestige & quality, it\'s an investment. It allows you to not only broaden your horizon and develop integral skills but also helps you become a good citizen.',
     features: [
-      'Psychometric and aptitude testing',
-      'Industry-aligned course recommendations',
-      'Career path mapping and mentoring',
-      'ROI analysis of study programs',
+      'We understand your career goal',
+      'In-depth analyse your entire profile',
+      'Understand your budget',
+      'Review the admission and visa possibilities',
+      'Expert opinion with the multiple options',
+      'But at same time, we guide you what would be the best option for your future',
     ],
   },
   {
@@ -68,12 +77,17 @@ const services = [
     highlightWord: 'Selection',
     image: universityImg,
     description:
-      'Confused about where to study? We help you shortlist the best countries and universities that match your profile, preferences, and budget. Access our database of 500+ partner universities worldwide.',
+      'After understanding your career goal and analysing your profile, our counsellors provide you with their expert opinion and advise. University and country guidance refers to the process of helping students and professionals choose the best universities and countries to pursue their education or career goals.',
     features: [
-      'Analysis of top universities by ranking and location',
-      'Course matching based on your interests',
-      'Admission requirements and eligibility check',
-      'Comparative analysis of study destinations',
+      'Researching the political, economic and social stability of the country',
+      'Assessing the availability and quality of education and research opportunities',
+      'Investigating the cost of living and potential earning opportunities',
+      'Evaluating the level of English proficiency in the country',
+      'Considering cultural and social compatibility with one\'s own values and lifestyle',
+      'Reviewing the safety and security situation in the country',
+      'Exploring the potential for personal and professional growth',
+      'Checking the ease of obtaining work permit post-graduation',
+      'Investigating the healthcare system and accessibility of medical facilities in the country',
     ],
   },
   {
@@ -92,18 +106,64 @@ const services = [
     ],
   },
   {
+    id: 'sop-cv-lor',
+    icon: FileCheck,
+    title: 'SOP CV LOR Assistance',
+    highlightWord: 'Assistance',
+    image: sopCvLorImg,
+    description:
+      'Our professional content writers create first-class artefacts that place you high in the candidate pool.',
+    features: [
+      'Reviewing and editing the Statement of Purpose (SOP)',
+      'Assessing the CV and providing advice on how to make it more relevant and comprehensive',
+      'Helping to identify and approach potential referees for letters of recommendation',
+      'Reviewing and editing the letters of recommendation',
+      'Advising on how to tailor the SOP, CV and LOR to the specific university and program',
+      'Providing guidance on how to highlight relevant skills, experiences, and achievements',
+      'Offering feedback on the overall coherence and flow of the application materials',
+      'Helping to ensure that all application materials meet the standard requirements and guidelines',
+    ],
+  },
+  {
+    id: 'education-loan',
+    icon: CreditCard,
+    title: 'Education Loan',
+    highlightWord: 'Loan',
+    image: educationLoanImg,
+    description:
+      'We are here to help bridge the financial gap for students, by providing assistance in obtaining education loans. Availing an education loan to study in your dream university has never been easier! Let our experts take care of your loan process while your focus remains on enrolling in your dream university.',
+    features: [
+      'Explaining the different types of education loans available',
+      'Assessing the student\'s financial need and creditworthiness',
+      'Identifying and researching potential loan options that align with the student\'s needs and goals',
+      'Providing guidance on how to complete and submit loan applications',
+      'Reviewing and editing loan application materials, such as financial statements and personal statements',
+      'Advising on required documentation and deadlines',
+      'Helping with preparation for loan interviews or counselling sessions, if required',
+      'Following up on the status of loan applications',
+      'Providing guidance on loan acceptance and denial letters',
+      'Advising on next steps, such as loan disbursement and repayment plans',
+      'Helping with loan consolidation and refinance options',
+      'Advising on loan forgiveness and discharge programs',
+    ],
+  },
+  {
     id: 'scholarship',
     icon: Award,
-    title: 'Scholarship Guidance',
-    highlightWord: 'Guidance',
+    title: 'Scholarship',
+    highlightWord: 'Scholarship',
     image: scholarshipImg,
     description:
-      'Maximize your chances of securing scholarships worth thousands of dollars. We help identify scholarships you qualify for and assist in preparing winning applications.',
+      'Get assistance on extra funds and professional guidance on various scholarships offered by international universities',
     features: [
-      'Scholarship database access and eligibility matching',
-      'Application essay and interview coaching',
-      'Merit-based and need-based scholarship hunting',
-      'Financial aid counseling and budget planning',
+      "Assessing the student's qualifications and eligibility for scholarships",
+      "Identifying and researching potential scholarships that align with the student's interests and goals",
+      'Providing guidance on how to complete and submit scholarship applications',
+      'Reviewing and editing scholarship application materials, such as essays and personal statements',
+      'Advising on required documentation and deadlines',
+      'Helping with preparation for interviews, if required',
+      'Following up on the status of scholarship applications',
+      'Helping with the maintenance of scholarship requirements, such as maintaining a certain GPA.',
     ],
   },
   {
@@ -158,12 +218,18 @@ const services = [
     highlightWord: 'Accommodation',
     image: accommodationImg,
     description:
-      'Finding the right place to stay is crucial. We assist you with on-campus and off-campus accommodation options so you can settle comfortably at your destination.',
+      'Find your home, away from home. Visa zone help to find your dream student home within your budget with world-class facilities',
     features: [
-      'University hostel and dormitory booking',
-      'Off-campus housing recommendations',
-      'Roommate matching assistance',
-      'Safety and locality guidance',
+      'Assisting students in identifying suitable housing options such as university-provided housing, private apartments, or homestay.',
+      'Providing information on the cost of living and housing in the destination country.',
+      'Helping students arrange viewing appointments for potential housing options.',
+      'Assisting with the negotiation of rental agreements and lease contracts.',
+      'Providing information on local housing regulations and laws.',
+      'Connecting students with local resources such as utility companies and internet providers.',
+      'Helping students with move-in logistics such as arranging for furniture rental or purchasing household items.',
+      'Offering ongoing support and communication to help students settle into their new accommodation.',
+      'Provide assistance in connecting students with other students from their home country who have already settled in the destination country.',
+      'Provide assistance in finding short-term accommodation for students arriving before the start of their academic program.',
     ],
   },
   {
@@ -173,27 +239,31 @@ const services = [
     highlightWord: 'Insurance',
     image: airTicketImg,
     description:
-      'We help you book the best flight deals and secure comprehensive travel and health insurance for your journey abroad. Travel stress-free with everything arranged.',
+      "Get the best deals on your flight tickets and overseas student insurance after cross checking with multiple services providers",
     features: [
-      'Best airfare deals and group booking discounts',
-      'Travel insurance coverage guidance',
-      'Health insurance as per university/country requirements',
-      'Excess baggage and travel tips',
+      'Network: We have an extensive network of reliable partners that allow us to provide you with competitive rates for Airticket & Insurance when available. With us, you can save good money on your travel and Insurance when compared with other student travel agencies.',
+      'Travel Advisory: we will ensure that you are well prepared for your journey, especially if there are any travel restrictions or concerns.',
+      'Travel Rescheduling: we provides relief in the event of flight delay, cancellation, rescheduling or any other travel disruptions. We can assist you in putting into motion the necessary procedures to ensure your safety and security.',
+      'Evacuation & Repatriation: Should you encounter a medical emergency during your travel, Visa zone will provide the necessary assistance to ensure your safety and security.',
+      'Airport Pick up: We provide you a smooth journey from the airport to your destination campus with advance booking',
+      "Overseas Student Insurance: It's advisable to buy Overseas Student Insurance from India itself as it's very cheaper compare to medical insurance available in abroad. Again this insurance will not cover only your medical but it would cover your travel insurance like flight delay or cancellation; delay or missing baggage, life insurance, dentistry, family visit in emergency, cover of university's fees incase of lose of sponsor etc.",
     ],
   },
   {
     id: 'bank-forex',
     icon: CreditCard,
-    title: 'Bank & Forex',
+    title: 'Forex Services',
     highlightWord: 'Forex',
     image: bankForexImg,
     description:
-      'Navigate international banking and foreign exchange with ease. We guide you through opening bank accounts, transferring funds, and getting the best forex rates.',
+      'One stop solution for Fees transfer to University, Travel Currency Card, Foreign Currency, Flywire, Wester Union with the best possible rates',
     features: [
-      'International bank account opening assistance',
-      'Foreign exchange at competitive rates',
-      'Education loan guidance and documentation',
-      'Forex card and wire transfer support',
+      'Provide information and resources on currency exchange options for students, such as banks and foreign currency exchange bureaus with the best forex rates.',
+      'Offer assistance in obtaining a travel currency card, which can be used internationally and may offer favourable exchange rates.',
+      'Facilitate the process of transferring fees to the university by providing information on international wire transfer services and the necessary documentation.',
+      'Help students understand and comply with any regulations or requirements for obtaining and using foreign currency in their destination country.',
+      'Assist students in finding the best way to carry currency, including a debit card, credit card, travel currency card etc.',
+      'Suggesting students to check with the university regarding any restrictions on currency exchange.',
     ],
   },
   {
@@ -248,6 +318,42 @@ export default function Services() {
                   reversed={index % 2 === 1}
                 />
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Discover Possibility */}
+        <section className="pb-20">
+          <div className="container-custom">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div className="bg-card border border-border rounded-2xl p-6 md:p-8">
+                <h2 className="font-serif text-3xl font-bold text-foreground mb-2">Discover the possibility . . .</h2>
+                <p className="text-accent text-sm mb-6">Drop us a line &amp; one of our experts will get in touch with you shortly</p>
+
+                <form className="space-y-4">
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <input className="h-11 rounded-md border border-border bg-background px-3 text-sm" placeholder="Name*" />
+                    <input className="h-11 rounded-md border border-border bg-background px-3 text-sm" placeholder="Phone*" />
+                  </div>
+                  <input className="h-11 rounded-md border border-border bg-background px-3 text-sm w-full" placeholder="Email*" />
+                  <input className="h-11 rounded-md border border-border bg-background px-3 text-sm w-full" placeholder="Which coaching are you planning to attend?" />
+                  <input className="h-11 rounded-md border border-border bg-background px-3 text-sm w-full" placeholder="Which country are you planning to study in?" />
+                  <textarea className="min-h-[110px] rounded-md border border-border bg-background px-3 py-2 text-sm w-full resize-none" placeholder="Message*" />
+                  <Button variant="gold" size="lg" className="w-full" type="button">
+                    Submit
+                    <ArrowRight className="h-5 w-5" />
+                  </Button>
+                </form>
+              </div>
+
+              <div className="rounded-2xl overflow-hidden shadow-lg border border-border">
+                <img
+                  src={discoverPossibilityImg}
+                  alt="Discover the possibility form"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
         </section>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Phone, Mail } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone, Mail, Globe } from 'lucide-react';
 import swaraLogo from '@/assets/swara-logo-new.webp';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,17 +11,48 @@ import {
 '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import EnquiryPopup from '@/components/common/EnquiryPopup';
+import { destinations } from '@/data/destinations';
 
-const countries = [
-{ name: 'USA', flag: '🇺🇸', path: '/destinations/usa' },
-{ name: 'United Kingdom', flag: '🇬🇧', path: '/destinations/uk' },
-{ name: 'Canada', flag: '🇨🇦', path: '/destinations/canada' },
-{ name: 'Australia', flag: '🇦🇺', path: '/destinations/australia' },
-{ name: 'New Zealand', flag: '🇳🇿', path: '/destinations/new-zealand' },
-{ name: 'Asia', flag: '🌏', path: '/destinations/asia' },
-{ name: 'Europe', flag: '🇪🇺', path: '/destinations/europe' },
-{ name: 'Dubai', flag: '🇦🇪', path: '/destinations/dubai' },
-{ name: 'Singapore', flag: '🇸🇬', path: '/destinations/singapore' }];
+/** All destination detail pages (excludes Asia/Europe hub-only entries), A–Z for the mobile menu. */
+const MOBILE_DESTINATION_LINKS = destinations
+  .filter((d) => d.slug !== 'asia' && d.slug !== 'europe' && d.universities.length > 0)
+  .map((d) => ({ name: d.name, slug: d.slug, flag: d.flag }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+type DestinationNavItem = {
+  name: string;
+  path: string;
+  /** ISO 3166-1 alpha-2 for flag images; null for multi-region entries */
+  flagCode: string | null;
+};
+
+const countries: DestinationNavItem[] = [
+  { name: 'USA', path: '/destinations/usa', flagCode: 'us' },
+  { name: 'United Kingdom', path: '/destinations/uk', flagCode: 'gb' },
+  { name: 'Canada', path: '/destinations/canada', flagCode: 'ca' },
+  { name: 'Australia', path: '/destinations/australia', flagCode: 'au' },
+  { name: 'New Zealand', path: '/destinations/new-zealand', flagCode: 'nz' },
+  { name: 'Asia', path: '/destinations/asia', flagCode: null },
+  { name: 'Europe', path: '/destinations/europe', flagCode: 'eu' },
+];
+
+function DestinationFlag({ flagCode, label }: { flagCode: string | null; label: string }) {
+  if (!flagCode) {
+    return <Globe className="h-[18px] w-[18px] shrink-0 text-primary" aria-hidden />;
+  }
+  return (
+    <img
+      src={`https://flagcdn.com/24x18/${flagCode}.png`}
+      srcSet={`https://flagcdn.com/48x36/${flagCode}.png 2x`}
+      alt={`${label} flag`}
+      width={24}
+      height={18}
+      className="shrink-0 rounded-sm object-cover shadow-sm ring-1 ring-black/10"
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
 
 
 
@@ -30,6 +61,7 @@ const countries = [
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mobileDestinationsOpen, setMobileDestinationsOpen] = useState(false);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const location = useLocation();
   const POPUP_FLAG = 'showEnquiryPopup';
@@ -49,6 +81,10 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) setMobileDestinationsOpen(false);
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     const shouldOpenFromNav = sessionStorage.getItem(POPUP_FLAG) === '1';
@@ -76,13 +112,29 @@ export default function Navbar() {
       <div className="bg-primary text-primary-foreground py-2 hidden md:block">
         <div className="container-custom flex justify-between items-center text-sm">
           <div className="flex items-center gap-6">
-            <a href="tel:+919099073700" className="flex items-center gap-2 hover:text-gold transition-colors">
-              <Phone className="h-4 w-4" />
-              +91 90990 73700
-            </a>
-            <a href="mailto:info@swaraoverseas.com" className="flex items-center gap-2 hover:text-gold transition-colors">
+            <div className="flex items-center gap-2">
+              <Phone className="h-4 w-4 shrink-0" />
+              <span className="flex items-center gap-2 flex-wrap text-sm font-medium font-sans tabular-nums leading-none text-primary-foreground">
+                <a
+                  href="tel:+919099073700"
+                  className="text-inherit no-underline hover:text-gold transition-colors"
+                >
+                  +91 90990 73700
+                </a>
+                <span className="text-inherit select-none opacity-90" aria-hidden>
+                  ·
+                </span>
+                <a
+                  href="tel:+919227027995"
+                  className="text-inherit no-underline hover:text-gold transition-colors"
+                >
+                  +91 92270 27995
+                </a>
+              </span>
+            </div>
+            <a href="mailto:info@swaraoverseas.in" className="flex items-center gap-2 hover:text-gold transition-colors">
               <Mail className="h-4 w-4" />
-              info@swaraoverseas.com
+              info@swaraoverseas.in
             </a>
           </div>
           <div className="flex items-center gap-4">
@@ -149,22 +201,13 @@ export default function Navbar() {
                   {countries.map((country) =>
                   <DropdownMenuItem key={country.name} asChild>
                       <Link to={country.path} className="cursor-pointer flex items-center gap-2" onClick={() => { handleNavInteraction(); scrollToTop(); }}>
-                        <span>{country.flag}</span> {country.name}
+                        <DestinationFlag flagCode={country.flagCode} label={country.name} />
+                        <span>{country.name}</span>
                       </Link>
                     </DropdownMenuItem>
                   )}
                 </DropdownMenuContent>
               </DropdownMenu>
-
-              
-
-
-
-
-
-
-
-
 
               <Link
                 to="/contact"
@@ -175,6 +218,14 @@ export default function Navbar() {
                 )}>
 
                 Contact
+              </Link>
+
+              <Link
+                to="/mbbs"
+                onClick={() => { handleNavInteraction(); scrollToTop(); }}
+                className="ml-2 px-4 py-2 rounded-lg font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+              >
+                MBBS
               </Link>
             </div>
 
@@ -227,20 +278,47 @@ export default function Navbar() {
 
                 Services
               </Link>
-              <div className="px-4 py-2">
-                <span className="text-sm font-semibold text-muted-foreground">Destinations</span>
-                <div className="mt-2 grid grid-cols-2 gap-2">
-                  {countries.map((country) =>
-                <Link
-                  key={country.name}
-                  to={country.path}
-                  className="px-3 py-2 rounded-lg text-sm hover:bg-primary/5 hover:text-primary transition-colors"
-                  onClick={() => { handleNavInteraction(); setIsMobileMenuOpen(false); scrollToTop(); }}>
-
-                      {country.name}
-                    </Link>
-                )}
-                </div>
+              <div className="px-4 py-1">
+                <button
+                  type="button"
+                  className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-left font-medium text-foreground transition-colors hover:bg-primary/5 hover:text-primary"
+                  onClick={() => setMobileDestinationsOpen((open) => !open)}
+                  aria-expanded={mobileDestinationsOpen}
+                  aria-controls="mobile-destinations-panel"
+                >
+                  <span>Destinations</span>
+                  <ChevronDown
+                    className={cn(
+                      'h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200',
+                      mobileDestinationsOpen && 'rotate-180'
+                    )}
+                  />
+                </button>
+                {mobileDestinationsOpen ? (
+                  <div
+                    id="mobile-destinations-panel"
+                    className="mt-1 max-h-[min(70vh,520px)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-secondary/25 px-1 py-1 shadow-inner"
+                  >
+                    {MOBILE_DESTINATION_LINKS.map((dest) => (
+                      <Link
+                        key={dest.slug}
+                        to={`/destinations/${dest.slug}`}
+                        className="flex items-start gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-primary/10 hover:text-primary"
+                        onClick={() => {
+                          handleNavInteraction();
+                          setIsMobileMenuOpen(false);
+                          setMobileDestinationsOpen(false);
+                          scrollToTop();
+                        }}
+                      >
+                        <span className="text-[1.35rem] leading-none" aria-hidden>
+                          {dest.flag}
+                        </span>
+                        <span className="min-w-0 flex-1 leading-snug">{dest.name}</span>
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
               </div>
               <Link
               to="/testimonials"
@@ -255,6 +333,13 @@ export default function Navbar() {
               onClick={() => { handleNavInteraction(); setIsMobileMenuOpen(false); scrollToTop(); }}>
 
                 Contact
+              </Link>
+              <Link
+              to="/mbbs"
+              className="block px-4 py-3 rounded-lg font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+              onClick={() => { handleNavInteraction(); setIsMobileMenuOpen(false); scrollToTop(); }}
+              >
+                MBBS
               </Link>
               <div className="pt-4 flex flex-col gap-3">
                 <Button variant="outline" className="w-full" asChild>
