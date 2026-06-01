@@ -2,7 +2,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import MbbsOurServicesSidebar from '@/components/mbbs/MbbsOurServicesSidebar';
 import georgiaEuropeanUniversityImg from '@/assets/countries/georgia-left.png';
-import georgiaBatumiImg from '@/assets/countries/georgia-right.png';
+import batumiShotaRustaveliImg from '@/assets/countries/batumi-shota-rustaveli-state-university.jpg';
 
 const georgiaUniversities = [
   {
@@ -12,7 +12,7 @@ const georgiaUniversities = [
   },
   {
     name: 'Batumi Shota Rustaveli State University',
-    image: georgiaBatumiImg,
+    image: batumiShotaRustaveliImg,
     alt: 'Batumi Shota Rustaveli State University main building',
   },
 ] as const;

@@ -95,14 +95,14 @@ export default function CountriesSection() {
           </p>
         </div>
 
-        {/* Countries Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Countries Grid / Horizontal Scroll Row on Mobile */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-4 scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0">
           {countries.map((country, index) => (
             <Link
               key={country.name}
               to={country.path}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="group relative overflow-hidden rounded-2xl bg-card border border-border/50 card-hover"
+              className="group relative overflow-hidden rounded-2xl bg-card border border-border/50 card-hover w-[280px] md:w-auto shrink-0 snap-center"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               {/* Country Image */}
@@ -123,21 +123,21 @@ export default function CountriesSection() {
               {/* Content */}
               <div className="p-5">
                 <div className="flex items-center gap-3 mb-3 text-sm">
-                  <span className="bg-secondary px-3 py-1 rounded-full text-muted-foreground">
+                  <span className="bg-secondary px-3 py-1 rounded-full text-muted-foreground text-xs font-medium">
                     {country.universities} Unis
                   </span>
-                  <span className="bg-secondary px-3 py-1 rounded-full text-muted-foreground">
+                  <span className="bg-secondary px-3 py-1 rounded-full text-muted-foreground text-xs font-medium">
                     {country.students} Students
                   </span>
                 </div>
 
                 <div className="mb-4">
-                  <p className="text-xs text-muted-foreground mb-2">Top Universities:</p>
+                  <p className="text-xs text-muted-foreground mb-2 font-semibold">Top Universities:</p>
                   <div className="flex flex-wrap gap-1.5">
                     {country.popular.map((uni) => (
                       <span 
                         key={uni} 
-                        className="bg-primary/10 text-primary text-xs px-2.5 py-0.5 rounded-full font-medium"
+                        className="bg-primary/10 text-primary text-[10px] px-2.5 py-0.5 rounded-full font-medium"
                       >
                         {uni}
                       </span>

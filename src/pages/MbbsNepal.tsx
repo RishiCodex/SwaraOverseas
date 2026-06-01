@@ -1,20 +1,21 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import MbbsOurServicesSidebar from '@/components/mbbs/MbbsOurServicesSidebar';
-import nepalMbbsImg from '@/assets/countries/nepal-mbbs.png';
+import tribhuvanUniversityImg from '@/assets/countries/tribhuvan-university.jpg';
+import kathmanduUniversityImg from '@/assets/countries/kathmandu-university.jpg';
 
 const nepalUniversities = [
   {
     name: 'Institute of Medicine, Tribhuvan University',
-    image: nepalMbbsImg,
+    image: tribhuvanUniversityImg,
     imageClass: 'object-cover object-center',
     alt: 'Institute of Medicine Tribhuvan University campus and Kathmandu surroundings',
   },
   {
     name: 'Kathmandu University School of Medical Sciences',
-    image: nepalMbbsImg,
-    imageClass: 'object-cover object-[center_25%]',
-    alt: 'Kathmandu University School of Medical Sciences and hill region',
+    image: kathmanduUniversityImg,
+    imageClass: 'object-cover object-center',
+    alt: 'Kathmandu University School of Medical Sciences campus building',
   },
 ] as const;
 

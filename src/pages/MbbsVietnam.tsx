@@ -1,19 +1,19 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import MbbsOurServicesSidebar from '@/components/mbbs/MbbsOurServicesSidebar';
-import vietnamScenicImg from '@/assets/countries/vietnam-scenic.png';
-import vietnamTempleImg from '@/assets/countries/vietnam-temple.png';
+import rmitUniversityImg from '@/assets/countries/rmit-university-vietnam.jpg';
+import buvCampusImg from '@/assets/countries/buv-vietnam-campus.jpg';
 
 const vietnamUniversities = [
   {
     name: 'RMIT University Vietnam',
-    image: vietnamScenicImg,
-    alt: 'RMIT University Vietnam campus and city view',
+    image: rmitUniversityImg,
+    alt: 'RMIT University Vietnam iconic campus building',
   },
   {
     name: 'British University Vietnam',
-    image: vietnamTempleImg,
-    alt: 'British University Vietnam',
+    image: buvCampusImg,
+    alt: 'British University Vietnam modern campus building',
   },
 ] as const;
 

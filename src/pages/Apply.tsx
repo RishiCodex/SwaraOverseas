@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/select';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { Upload, CheckCircle, ArrowRight } from 'lucide-react';
+import { CheckCircle, ArrowRight } from 'lucide-react';
 import { z } from 'zod';
 
 const step1Schema = z.object({
@@ -20,7 +20,7 @@ const step1Schema = z.object({
   lastName: z.string().trim().min(2, 'Last name must be at least 2 characters').max(100),
   email: z.string().trim().email('Invalid email address').max(255),
   phone: z.string().trim().regex(/^\+?[6-9]\d{9}$/, 'Enter a valid Indian phone number'),
-  dateOfBirth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Invalid date'),
+  dob: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Invalid date'),
 });
 
 const step2Schema = z.object({
@@ -28,7 +28,7 @@ const step2Schema = z.object({
   course: z.string().min(1, 'Please select a course'),
   intake: z.string().min(1, 'Please select an intake'),
   qualification: z.string().trim().min(2, 'Qualification is required').max(200),
-  percentage: z.string().trim().min(1, 'Percentage/CGPA is required').max(20),
+  cgpa: z.string().trim().min(1, 'Percentage/CGPA is required').max(20),
 });
 
 const step3Schema = z.object({
@@ -46,27 +46,31 @@ const courses = [
   'Sciences',
   'Other'
 ];
-const intakes = ['Fall 2024', 'Spring 2025', 'Fall 2025', 'Spring 2026'];
+const intakes = [
+  'Fall Intake (September)',
+  'Spring Intake (January)',
+  'Summer Intake (May)'
+];
 
 export default function Apply() {
   const { toast } = useToast();
   const [step, setStep] = useState(1);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
     email: '',
     phone: '',
-    dateOfBirth: '',
+    dob: '',
     country: '',
     course: '',
     intake: '',
     qualification: '',
-    percentage: '',
+    cgpa: '',
+    experience: '',
     englishTest: '',
-    englishScore: '',
-    workExperience: '',
-    budget: '',
+    score: '',
     additionalInfo: '',
   });
 
@@ -85,13 +89,53 @@ export default function Apply() {
     return true;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateStep(3)) return;
-    toast({
-      title: "Application Submitted!",
-      description: "Thank you for applying. Our counselor will contact you within 24 hours.",
-    });
+
+    setIsSubmitting(true);
+    try {
+      await fetch("https://script.google.com/macros/s/AKfycbw93enD_hyhpuwXmBWIMBfGpTdya5BsiPBsP2p2VnfX0kMT7WHmUHuxJZ4Ibki2XhLV/exec", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+        mode: "no-cors",
+      });
+
+      toast({
+        title: "Application Submitted!",
+        description: "Thank you for applying. Our counselor will contact you within 24 hours.",
+      });
+
+      // Reset form
+      setFormData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        dob: '',
+        country: '',
+        course: '',
+        intake: '',
+        qualification: '',
+        cgpa: '',
+        experience: '',
+        englishTest: '',
+        score: '',
+        additionalInfo: '',
+      });
+      setStep(1);
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Submission failed",
+        description: "There was an error submitting your application. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -177,8 +221,8 @@ export default function Apply() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">Date of Birth *</label>
-                      <Input type="date" value={formData.dateOfBirth} onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })} />
-                      {errors.dateOfBirth && <p className="text-destructive text-sm mt-1">{errors.dateOfBirth}</p>}
+                      <Input type="date" value={formData.dob} onChange={(e) => setFormData({ ...formData, dob: e.target.value })} />
+                      {errors.dob && <p className="text-destructive text-sm mt-1">{errors.dob}</p>}
                     </div>
                     <div className="flex justify-end">
                       <Button type="button" onClick={() => { if (validateStep(1)) setStep(2); }}>
@@ -237,12 +281,12 @@ export default function Apply() {
                     <div className="grid sm:grid-cols-2 gap-6">
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-2">Percentage/CGPA *</label>
-                        <Input value={formData.percentage} onChange={(e) => setFormData({ ...formData, percentage: e.target.value })} placeholder="85% or 8.5 CGPA" />
-                        {errors.percentage && <p className="text-destructive text-sm mt-1">{errors.percentage}</p>}
+                        <Input value={formData.cgpa} onChange={(e) => setFormData({ ...formData, cgpa: e.target.value })} placeholder="85% or 8.5 CGPA" />
+                        {errors.cgpa && <p className="text-destructive text-sm mt-1">{errors.cgpa}</p>}
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-2">Work Experience (Years)</label>
-                        <Input value={formData.workExperience} onChange={(e) => setFormData({ ...formData, workExperience: e.target.value })} placeholder="e.g., 2 years" />
+                        <Input value={formData.experience} onChange={(e) => setFormData({ ...formData, experience: e.target.value })} placeholder="e.g., 2 years" />
                       </div>
                     </div>
                     <div className="flex justify-between">
@@ -277,29 +321,10 @@ export default function Apply() {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-2">Score (if applicable)</label>
-                        <Input value={formData.englishScore} onChange={(e) => setFormData({ ...formData, englishScore: e.target.value })} placeholder="e.g., 7.5 bands" />
+                        <Input value={formData.score} onChange={(e) => setFormData({ ...formData, score: e.target.value })} placeholder="e.g., 7.5 bands" />
                       </div>
                     </div>
-                    <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">Budget Range (USD)</label>
-                      <Select value={formData.budget} onValueChange={(value) => setFormData({ ...formData, budget: value })}>
-                        <SelectTrigger><SelectValue placeholder="Select budget range" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="below-20k">Below $20,000</SelectItem>
-                          <SelectItem value="20k-40k">$20,000 - $40,000</SelectItem>
-                          <SelectItem value="40k-60k">$40,000 - $60,000</SelectItem>
-                          <SelectItem value="above-60k">Above $60,000</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">Upload Documents (Optional)</label>
-                      <div className="border-2 border-dashed border-border rounded-xl p-8 text-center hover:border-primary/50 transition-colors cursor-pointer">
-                        <Upload className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
-                        <p className="text-muted-foreground">Drag & drop files here or <span className="text-primary">browse</span></p>
-                        <p className="text-sm text-muted-foreground mt-1">PDF, DOC, JPEG (Max 5MB each)</p>
-                      </div>
-                    </div>
+
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">Anything else you'd like to share?</label>
                       <Textarea rows={4} value={formData.additionalInfo} onChange={(e) => setFormData({ ...formData, additionalInfo: e.target.value })} placeholder="Tell us about your goals, specific universities you're interested in, or any questions..." />
@@ -307,8 +332,8 @@ export default function Apply() {
                     </div>
                     <div className="flex justify-between">
                       <Button type="button" variant="outline" onClick={() => setStep(2)}>Previous</Button>
-                      <Button type="submit" variant="gold">
-                        Submit Application
+                      <Button type="submit" variant="gold" disabled={isSubmitting}>
+                        {isSubmitting ? "Submitting..." : "Submit Application"}
                         <CheckCircle className="h-5 w-5" />
                       </Button>
                     </div>

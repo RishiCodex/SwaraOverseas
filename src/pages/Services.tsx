@@ -6,7 +6,6 @@ import {
   GraduationCap,
   Globe,
   FileCheck,
-  BookOpen,
   Award,
   Briefcase,
   Building,
@@ -23,7 +22,6 @@ import universityImg from '@/assets/services/university.jpg';
 import applicationImg from '@/assets/services/application.jpg';
 import scholarshipImg from '@/assets/services/scholarship.jpg';
 import admissionImg from '@/assets/services/admission.jpg';
-import coachingImg from '@/assets/services/coaching.jpg';
 import visaImg from '@/assets/services/visa.jpg';
 import accommodationImg from '@/assets/services/accommodation.jpg';
 import airTicketImg from '@/assets/services/air-ticket.jpg';
@@ -31,26 +29,42 @@ import bankForexImg from '@/assets/services/bank-forex.jpg';
 import interviewImg from '@/assets/services/interview-prep.jpg';
 import sopCvLorImg from '@/assets/services/sop-cv-lor.jpg';
 import educationLoanImg from '@/assets/services/education-loan.jpg';
-import discoverPossibilityImg from '@/assets/services/discover-possibility.png';
+
 
 const services = [
   {
     id: 'counseling',
     icon: GraduationCap,
-    title: 'Coaching',
+    title: 'Online Coaching',
     highlightWord: 'Coaching',
     image: counselingImg,
     description:
-      'Why Visa zone is the best place for Coaching ? The most important step for any one hoping to go to another country for further studies is appearing for the IELTS or PTE.',
+      'Why Swara Overseas is the best place for Online Coaching? The most important step for anyone hoping to go to another country for further studies is preparing for the right exam with the right guidance.',
     features: [
-      'NODE partner of IDP, British Council and Pearson',
-      'Certified Faculties with more than 10 years of experience',
-      'Limited Students: only 15 to 20 Students in 1 batch for personal attention to each student',
-      'Tailor made materials, software and library to achieve required score',
-      'Flexible batch Timings and 1 year of validity',
-      'Mock Test on every Saturday',
+      '100% Online Classes – Learn from the comfort of your home',
+      'Experienced & Certified Faculties with more than 10 years of expertise',
+      'Small Batch Sizes: Limited to 15–20 students for personalized attention',
+      'Interactive Live Classes with real-time doubt solving',
+      'Comprehensive Study Materials and Resources',
+      'Flexible Batch Timings and 1 year of validity',
+      'Regular Mock Tests with detailed performance analysis',
       'Specially designed Mock Tests for final exam',
-      'Special tutors for the everyday speaking',
+      'Special focus on all modules: Listening, Reading, Writing & Speaking',
+      'Dedicated Support – We’re with you at every step',
+    ],
+    exams: [
+      { name: 'IELTS', colorClass: 'text-red-600 border-red-200' },
+      { name: 'GRE', colorClass: 'text-blue-800 border-blue-200' },
+      { name: 'GMAT', colorClass: 'text-neutral-900 border-neutral-200' },
+      { name: 'SAT', colorClass: 'text-sky-500 border-sky-200' },
+      { name: 'TOEFL', colorClass: 'text-teal-600 border-teal-200' },
+      { name: 'PTE', colorClass: 'text-orange-500 border-orange-200' },
+      { name: 'Duolingo English Test', colorClass: 'text-green-600 border-green-200 text-xs md:text-sm' },
+    ],
+    languages: [
+      { name: 'German A1', flagCode: 'de' },
+      { name: 'French A1', flagCode: 'fr' },
+      { name: 'Japanese N5 Level', flagCode: 'jp' },
     ],
   },
   {
@@ -97,12 +111,17 @@ const services = [
     highlightWord: 'Assistance',
     image: applicationImg,
     description:
-      'Our experts assist you with the entire application process — from filling out forms to writing compelling SOPs and LORs. We ensure your application stands out and meets all university requirements.',
+      'We ensure that your application is sent across after thorough review and aim to get you an offer letter from the university of your choice',
     features: [
-      'SOP, LOR, and essay writing support',
-      'Application form review and submission',
-      'Document checklist and verification',
-      'Follow-up with universities on your behalf',
+      'Assisting with the application process, including completing forms, essays and personal statements',
+      'Reviewing and editing application materials',
+      'Providing guidance on obtaining and submitting required documents, such as transcripts, test scores, and letters of recommendation',
+      'Advising on application deadlines and timelines',
+      'Helping with preparation for interviews and tests (if required)',
+      'Communicating with university or program representatives on behalf of the student',
+      'Following up on the status of the application',
+      'Providing guidance on enrollment and acceptance letters',
+      'Advising on next steps, such as visa application and pre-departure preparations.',
     ],
   },
   {
@@ -181,34 +200,28 @@ const services = [
       'Pre-CAS and CAS/COE assistance',
     ],
   },
-  {
-    id: 'coaching',
-    icon: BookOpen,
-    title: 'Value Addition',
-    highlightWord: 'Addition',
-    image: coachingImg,
-    description:
-      'Prepare for IELTS, TOEFL, PTE, and other language proficiency exams with our expert trainers. Our proven coaching strategies help you achieve the scores you need for your dream university.',
-    features: [
-      'Experienced and certified trainers',
-      'Comprehensive study materials and practice tests',
-      'Individual weakness analysis and improvement plan',
-      'Flexible batch timings and online options',
-    ],
-  },
+
   {
     id: 'visa',
     icon: FileCheck,
-    title: 'Visa Application',
-    highlightWord: 'Application',
+    title: 'Visa Guidance',
+    highlightWord: 'Guidance',
     image: visaImg,
     description:
-      'End-to-end visa documentation support with a 98% approval rate. We handle everything — from compiling documents to preparing you for the visa interview.',
+      'This is the most crucial step. Our experience and free support will help you to navigate through the complexities of visa requirements for the procedure increasing chance of success',
     features: [
-      'Complete documentation checklist and review',
-      'Financial documentation and funds guidance',
-      'Visa interview preparation and mock sessions',
-      'Real-time application tracking and updates',
+      'Providing detailed information and guidance on the visa application process and requirements.',
+      'Gathering the necessary documents and preparing them in the correct format',
+      'Especially expert guidance for SOP and Financial documents for successful visa process',
+      'Completing the visa application form accurately and completely',
+      'Helping students schedule the medical appointments and required documents',
+      'Helping students schedule and prepare for visa interviews',
+      'Providing ongoing support and communication with the university and embassy throughout the visa process',
+      'Understanding the processing time and checking the status of your application',
+      'Offering additional services such as visa fee payment and courier service for submitting the application',
+      'Tips for a successful application, including common mistakes to avoid',
+      'Troubleshooting common issues such as denied applications and how to appeal',
+      'Information on legal representation and where to seek help if needed.',
     ],
   },
   {
@@ -218,7 +231,7 @@ const services = [
     highlightWord: 'Accommodation',
     image: accommodationImg,
     description:
-      'Find your home, away from home. Visa zone help to find your dream student home within your budget with world-class facilities',
+      'Find your home, away from home. Swara Overseas helps to find your dream student home within your budget with world-class facilities',
     features: [
       'Assisting students in identifying suitable housing options such as university-provided housing, private apartments, or homestay.',
       'Providing information on the cost of living and housing in the destination country.',
@@ -244,7 +257,7 @@ const services = [
       'Network: We have an extensive network of reliable partners that allow us to provide you with competitive rates for Airticket & Insurance when available. With us, you can save good money on your travel and Insurance when compared with other student travel agencies.',
       'Travel Advisory: we will ensure that you are well prepared for your journey, especially if there are any travel restrictions or concerns.',
       'Travel Rescheduling: we provides relief in the event of flight delay, cancellation, rescheduling or any other travel disruptions. We can assist you in putting into motion the necessary procedures to ensure your safety and security.',
-      'Evacuation & Repatriation: Should you encounter a medical emergency during your travel, Visa zone will provide the necessary assistance to ensure your safety and security.',
+      'Evacuation & Repatriation: Should you encounter a medical emergency during your travel, Swara Overseas will provide the necessary assistance to ensure your safety and security.',
       'Airport Pick up: We provide you a smooth journey from the airport to your destination campus with advance booking',
       "Overseas Student Insurance: It's advisable to buy Overseas Student Insurance from India itself as it's very cheaper compare to medical insurance available in abroad. Again this insurance will not cover only your medical but it would cover your travel insurance like flight delay or cancellation; delay or missing baggage, life insurance, dentistry, family visit in emergency, cover of university's fees incase of lose of sponsor etc.",
     ],
@@ -269,8 +282,8 @@ const services = [
   {
     id: 'interview-prep',
     icon: UserCheck,
-    title: 'Interview Preparation & Visa Application',
-    highlightWord: 'Visa Application',
+    title: 'Interview Preparation & Visa Guidance',
+    highlightWord: 'Visa Guidance',
     image: interviewImg,
     description:
       'Be fully prepared for your visa interview with our expert mock sessions. We simulate real interview scenarios and coach you on the best responses to ensure confidence and success.',
@@ -322,41 +335,6 @@ export default function Services() {
           </div>
         </section>
 
-        {/* Discover Possibility */}
-        <section className="pb-20">
-          <div className="container-custom">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div className="bg-card border border-border rounded-2xl p-6 md:p-8">
-                <h2 className="font-serif text-3xl font-bold text-foreground mb-2">Discover the possibility . . .</h2>
-                <p className="text-accent text-sm mb-6">Drop us a line &amp; one of our experts will get in touch with you shortly</p>
-
-                <form className="space-y-4">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <input className="h-11 rounded-md border border-border bg-background px-3 text-sm" placeholder="Name*" />
-                    <input className="h-11 rounded-md border border-border bg-background px-3 text-sm" placeholder="Phone*" />
-                  </div>
-                  <input className="h-11 rounded-md border border-border bg-background px-3 text-sm w-full" placeholder="Email*" />
-                  <input className="h-11 rounded-md border border-border bg-background px-3 text-sm w-full" placeholder="Which coaching are you planning to attend?" />
-                  <input className="h-11 rounded-md border border-border bg-background px-3 text-sm w-full" placeholder="Which country are you planning to study in?" />
-                  <textarea className="min-h-[110px] rounded-md border border-border bg-background px-3 py-2 text-sm w-full resize-none" placeholder="Message*" />
-                  <Button variant="gold" size="lg" className="w-full" type="button">
-                    Submit
-                    <ArrowRight className="h-5 w-5" />
-                  </Button>
-                </form>
-              </div>
-
-              <div className="rounded-2xl overflow-hidden shadow-lg border border-border">
-                <img
-                  src={discoverPossibilityImg}
-                  alt="Discover the possibility form"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* CTA */}
         <section className="py-20 bg-hero-gradient text-white">

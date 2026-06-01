@@ -20,7 +20,7 @@ const services = [
   {
     icon: Globe,
     title: 'University Selection',
-    description: 'Access to 500+ partner universities worldwide with tailored recommendations for your profile.',
+    description: 'Access to 150+ partner universities worldwide with tailored recommendations for your profile.',
     link: '/services#university',
   },
   {
@@ -31,9 +31,9 @@ const services = [
   },
   {
     icon: BookOpen,
-    title: 'IELTS/TOEFL Coaching',
+    title: 'Online Coaching',
     description: 'Expert coaching for English proficiency tests with proven strategies for high scores.',
-    link: '/services#coaching',
+    link: '/services#counseling',
   },
   {
     icon: Users,
@@ -80,13 +80,13 @@ export default function ServicesSection() {
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Services Grid / Horizontal Scroll Row on Mobile */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-4 scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0">
           {services.map((service, index) => (
             <Link
               key={service.title}
               to={service.link}
-              className="group bg-card rounded-2xl p-6 shadow-md card-hover border border-border/50"
+              className="group bg-card rounded-2xl p-6 shadow-md card-hover border border-border/50 w-[260px] md:w-auto shrink-0 snap-center"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary transition-colors duration-300">

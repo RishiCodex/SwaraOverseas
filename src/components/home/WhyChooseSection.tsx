@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 
 const reasons = [
   {
-    title: '15+ Years of Excellence',
+    title: '8+ Years of Excellence',
     description: 'Trusted expertise in overseas education with a proven track record of success.',
   },
   {
@@ -12,7 +12,7 @@ const reasons = [
     description: 'One-on-one counseling tailored to your academic profile, budget, and career goals.',
   },
   {
-    title: '500+ University Partners',
+    title: '150+ University Partners',
     description: 'Direct partnerships with top-ranked universities worldwide for faster admissions.',
   },
   {
@@ -90,27 +90,27 @@ export default function WhyChooseSection() {
             </div>
             
             {/* Floating Card */}
-            <div className="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-xl p-6 max-w-xs">
-              <div className="flex items-center gap-4 mb-3">
-                <div className="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
-                  <span className="text-2xl font-bold text-gold">A+</span>
+            <div className="absolute bottom-4 left-4 sm:-bottom-6 sm:-left-6 bg-white rounded-xl shadow-xl p-4 sm:p-6 max-w-[240px] sm:max-w-xs">
+              <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-3">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gold/10 rounded-full flex items-center justify-center shrink-0">
+                  <span className="text-xl sm:text-2xl font-bold text-gold">A+</span>
                 </div>
                 <div>
-                  <p className="font-bold text-foreground">Rated Excellent</p>
-                  <p className="text-sm text-muted-foreground">by 5000+ students</p>
+                  <p className="font-bold text-foreground text-xs sm:text-base">Rated Excellent</p>
+                  <p className="text-[10px] sm:text-sm text-muted-foreground">by 2500+ students</p>
                 </div>
               </div>
-              <div className="flex gap-1">
+              <div className="flex gap-0.5 sm:gap-1">
                 {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-gold text-xl">★</span>
+                  <span key={i} className="text-gold text-base sm:text-xl">★</span>
                 ))}
               </div>
             </div>
 
             {/* Floating Badge */}
-            <div className="absolute -top-4 -right-4 bg-primary text-white rounded-full px-6 py-3 shadow-lg">
-              <span className="font-bold">10,000+</span>
-              <span className="text-sm ml-1">Success Stories</span>
+            <div className="absolute top-4 right-4 sm:-top-4 sm:-right-4 bg-primary text-white rounded-full px-4 py-2 sm:px-6 sm:py-3 shadow-lg">
+              <span className="font-bold text-xs sm:text-base">1,800+</span>
+              <span className="text-[10px] sm:text-sm ml-1">Success Stories</span>
             </div>
           </div>
         </div>

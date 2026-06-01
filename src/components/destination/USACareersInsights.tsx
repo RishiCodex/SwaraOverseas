@@ -1,6 +1,5 @@
-import usaImg from '@/assets/countries/usa.jpg';
-
-const usaCollageSecondImg = '/universities/usa-collage-secondary.png';
+import usaLeftImg from '@/assets/destination/usa-flag-left.png';
+import usaRightImg from '@/assets/destination/usa-right-nyc.png';
 
 export default function USACareersInsights() {
   return (
@@ -10,13 +9,13 @@ export default function USACareersInsights() {
           <div className="grid md:grid-cols-[420px,1fr] gap-8 items-start mt-8 md:mt-12">
             <div className="relative h-[310px] w-full">
               <img
-                src={usaImg}
+                src={usaLeftImg}
                 alt="USA university campus"
                 className="absolute left-0 top-0 h-[250px] w-[58%] rounded-2xl object-cover shadow-md"
                 loading="lazy"
               />
               <img
-                src={usaCollageSecondImg}
+                src={usaRightImg}
                 alt="Student in USA"
                 className="absolute right-0 top-12 h-[250px] w-[58%] rounded-2xl object-cover shadow-md"
                 loading="lazy"

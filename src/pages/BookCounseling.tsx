@@ -24,10 +24,19 @@ const bookingSchema = z.object({
   email: z.string().trim().email('Invalid email address').max(255),
   phone: z.string().trim().regex(/^\+?[6-9]\d{9}$/, 'Enter a valid Indian mobile number'),
   interest: z.string().min(1, 'Please select an interest'),
+  otherInterest: z.string().trim().optional(),
   message: z.string().trim().max(1000, 'Message too long').optional(),
+}).refine((data) => {
+  if (data.interest === 'other') {
+    return !!data.otherInterest && data.otherInterest.trim().length > 0;
+  }
+  return true;
+}, {
+  message: 'Please specify your interest',
+  path: ['otherInterest'],
 });
 
-type BookingErrors = Partial<Record<'name' | 'email' | 'phone' | 'interest' | 'message', string>>;
+type BookingErrors = Partial<Record<'name' | 'email' | 'phone' | 'interest' | 'otherInterest' | 'message', string>>;
 
 const timeSlots = [
   '10:00 AM', '11:00 AM', '12:00 PM',
@@ -44,11 +53,14 @@ export default function BookCounseling() {
     email: '',
     phone: '',
     interest: '',
+    otherInterest: '',
     message: '',
   });
   const [errors, setErrors] = useState<BookingErrors>({});
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!date || !time) {
       toast({
@@ -69,10 +81,58 @@ export default function BookCounseling() {
       return;
     }
     setErrors({});
-    toast({
-      title: "Booking Confirmed!",
-      description: `Your ${mode} counseling session is scheduled for ${format(date, 'PPP')} at ${time}. We'll send you a confirmation email shortly.`,
-    });
+    setIsSubmitting(true);
+
+    const payload = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      interest: formData.interest === 'other' ? formData.otherInterest : formData.interest,
+      specify: formData.interest === 'other' ? formData.otherInterest : '',
+      date: format(date, 'yyyy-MM-dd'),
+      time: time,
+      questions: formData.message || '',
+    };
+
+    try {
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbyNce538JptVVrPmsd-fL9vgnyjPQZqYQnTFsjIwsaAdqf4dOEUzOm7LP7Bcl5_nJlY/exec",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+          mode: 'no-cors',
+        }
+      );
+
+      toast({
+        title: "Booking Confirmed!",
+        description: `Your ${mode} counseling session is scheduled for ${format(date, 'PPP')} at ${time}.`,
+      });
+
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        interest: '',
+        otherInterest: '',
+        message: '',
+      });
+      setDate(undefined);
+      setTime('');
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      toast({
+        title: "Something went wrong",
+        description: "There was an error saving your booking. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -218,7 +278,19 @@ export default function BookCounseling() {
                     </label>
                     <Select 
                       value={formData.interest}
-                      onValueChange={(value) => setFormData({ ...formData, interest: value })}
+                      onValueChange={(value) => {
+                        setFormData({ 
+                          ...formData, 
+                          interest: value,
+                          otherInterest: value === 'other' ? formData.otherInterest : '' 
+                        });
+                        if (errors.interest) {
+                          setErrors(prev => ({ ...prev, interest: undefined }));
+                        }
+                        if (errors.otherInterest) {
+                          setErrors(prev => ({ ...prev, otherInterest: undefined }));
+                        }
+                      }}
                     >
                       <SelectTrigger>
                         <SelectValue placeholder="Select interest" />
@@ -226,12 +298,32 @@ export default function BookCounseling() {
                       <SelectContent>
                         <SelectItem value="study-abroad">Study Abroad</SelectItem>
                         <SelectItem value="visa">Visa Guidance</SelectItem>
-                        <SelectItem value="ielts">IELTS/TOEFL Coaching</SelectItem>
-                        <SelectItem value="immigration">Immigration/PR</SelectItem>
+                        <SelectItem value="ielts">Online Coaching</SelectItem>
+                        <SelectItem value="mbbs-abroad-india">MBBS Abroad/ India</SelectItem>
                         <SelectItem value="other">Other</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
+
+                  {formData.interest === 'other' && (
+                    <div className="animate-fade-in">
+                      <label className="block text-sm font-medium text-foreground mb-2">
+                        Please specify *
+                      </label>
+                      <Input 
+                        required
+                        value={formData.otherInterest}
+                        onChange={(e) => {
+                          setFormData({ ...formData, otherInterest: e.target.value });
+                          if (errors.otherInterest) {
+                            setErrors(prev => ({ ...prev, otherInterest: undefined }));
+                          }
+                        }}
+                        placeholder=""
+                      />
+                      {errors.otherInterest && <p className="text-destructive text-sm mt-1">{errors.otherInterest}</p>}
+                    </div>
+                  )}
                   
                   {/* Date Picker */}
                   <div>
@@ -300,9 +392,9 @@ export default function BookCounseling() {
                     />
                   </div>
 
-                  <Button type="submit" variant="gold" size="lg" className="w-full">
-                    Book Free Session
-                    <CheckCircle className="h-5 w-5" />
+                  <Button type="submit" variant="gold" size="lg" className="w-full" disabled={isSubmitting}>
+                    {isSubmitting ? "Booking..." : "Book Free Session"}
+                    {!isSubmitting && <CheckCircle className="h-5 w-5" />}
                   </Button>
                   <p className="text-center text-sm text-muted-foreground">
                     100% Free • No Obligations • Expert Guidance

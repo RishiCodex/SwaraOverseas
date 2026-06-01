@@ -1,18 +1,18 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import MbbsOurServicesSidebar from '@/components/mbbs/MbbsOurServicesSidebar';
-import europeImg from '@/assets/countries/europe.jpg';
-import dubaiImg from '@/assets/countries/dubai.jpg';
+import asfendiyarovUniversityImg from '@/assets/countries/asfendiyarov-kazakh-national-medical-university.png';
+import astanaUniversityImg from '@/assets/countries/astana-medical-university.png';
 
 const kazakhstanUniversities = [
   {
     name: 'Asfendiyarov Kazakh National Medical University',
-    image: europeImg,
+    image: asfendiyarovUniversityImg,
     alt: 'Asfendiyarov Kazakh National Medical University campus',
   },
   {
     name: 'Astana Medical University',
-    image: dubaiImg,
+    image: astanaUniversityImg,
     alt: 'Astana Medical University building',
   },
 ] as const;

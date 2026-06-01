@@ -1,14 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Phone, Mail, Globe } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone, Mail, Globe, Search } from 'lucide-react';
 import swaraLogo from '@/assets/swara-logo-new.webp';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger } from
-'@/components/ui/dropdown-menu';
+  DropdownMenuTrigger,
+  DropdownMenuSeparator
+} from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import EnquiryPopup from '@/components/common/EnquiryPopup';
 import { destinations } from '@/data/destinations';
@@ -63,15 +64,23 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileDestinationsOpen, setMobileDestinationsOpen] = useState(false);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
-  const location = useLocation();
-  const POPUP_FLAG = 'showEnquiryPopup';
+  const destinationsButtonRef = useRef<HTMLButtonElement>(null);
 
+  useEffect(() => {
+    if (destinationsButtonRef.current) {
+      destinationsButtonRef.current.setAttribute(
+        'aria-expanded',
+        mobileDestinationsOpen ? 'true' : 'false'
+      );
+    }
+  }, [mobileDestinationsOpen]);
+  const location = useLocation();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleNavInteraction = () => {
-    sessionStorage.setItem(POPUP_FLAG, '1');
+    // No-op: previously set sessionStorage flag for navigation popups
   };
 
   useEffect(() => {
@@ -87,20 +96,15 @@ export default function Navbar() {
   }, [isMobileMenuOpen]);
 
   useEffect(() => {
-    const shouldOpenFromNav = sessionStorage.getItem(POPUP_FLAG) === '1';
-    if (shouldOpenFromNav) {
-      const timer = window.setTimeout(() => {
-        setIsEnquiryOpen(true);
-      }, 3000);
-      sessionStorage.removeItem(POPUP_FLAG);
-      return () => window.clearTimeout(timer);
-    }
-
     if (location.pathname === '/') {
-      const timer = window.setTimeout(() => {
-        setIsEnquiryOpen(true);
-      }, 3000);
-      return () => window.clearTimeout(timer);
+      const hasShown = localStorage.getItem('enquiryPopupShown') === 'true';
+      if (!hasShown) {
+        const timer = window.setTimeout(() => {
+          setIsEnquiryOpen(true);
+          localStorage.setItem('enquiryPopupShown', 'true');
+        }, 3000);
+        return () => window.clearTimeout(timer);
+      }
     }
   }, [location.pathname]);
 
@@ -146,10 +150,10 @@ export default function Navbar() {
       {/* Main Navbar */}
       <nav
         className={cn(
-          'sticky top-0 z-50 transition-all duration-300',
+          'fixed left-0 right-0 z-50 transition-all duration-300',
           isScrolled ?
-          'bg-white/95 backdrop-blur-md shadow-lg' :
-          'bg-white'
+          'top-0 bg-white/95 backdrop-blur-md shadow-lg border-b border-border/10' :
+          'top-0 md:top-9 bg-white border-b border-border/40'
         )}>
 
         <div className="container-custom">
@@ -197,7 +201,7 @@ export default function Navbar() {
                 <DropdownMenuTrigger className="px-4 py-2 rounded-lg font-medium transition-colors text-foreground hover:text-primary hover:bg-primary/5 flex items-center gap-1">
                   Destinations <ChevronDown className="h-4 w-4" />
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-48 bg-white border shadow-lg z-[100]">
+                <DropdownMenuContent className="w-52 bg-white border shadow-lg z-[100]">
                   {countries.map((country) =>
                   <DropdownMenuItem key={country.name} asChild>
                       <Link to={country.path} className="cursor-pointer flex items-center gap-2" onClick={() => { handleNavInteraction(); scrollToTop(); }}>
@@ -206,6 +210,13 @@ export default function Navbar() {
                       </Link>
                     </DropdownMenuItem>
                   )}
+                  <DropdownMenuSeparator className="my-1 border-t border-border" />
+                  <DropdownMenuItem asChild>
+                    <Link to="/universities?country=all" className="cursor-pointer flex items-center gap-2 text-primary font-semibold hover:text-primary-hover" onClick={() => { handleNavInteraction(); scrollToTop(); }}>
+                      <Search className="h-4 w-4 shrink-0" />
+                      <span>Search Universities</span>
+                    </Link>
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
@@ -232,7 +243,7 @@ export default function Navbar() {
             {/* CTA Buttons */}
             <div className="hidden lg:flex items-center gap-3">
               <Button variant="outline" asChild>
-                <Link to="/book-counseling" onClick={() => { handleNavInteraction(); scrollToTop(); }}>Free Counseling</Link>
+                <Link to="/book-counseling" onClick={() => { handleNavInteraction(); scrollToTop(); }}>Book Free Counselling</Link>
               </Button>
               <Button variant="gold" asChild>
                 <Link to="/apply" onClick={() => { handleNavInteraction(); scrollToTop(); }}>Apply Now</Link>
@@ -255,7 +266,7 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen &&
-        <div className="lg:hidden bg-white border-t shadow-lg animate-fade-in">
+        <div className="lg:hidden bg-white border-t shadow-lg animate-fade-in max-h-[calc(100vh-80px)] overflow-y-auto">
             <div className="container-custom py-4 space-y-2">
               <Link
               to="/"
@@ -280,10 +291,10 @@ export default function Navbar() {
               </Link>
               <div className="px-4 py-1">
                 <button
+                  ref={destinationsButtonRef}
                   type="button"
                   className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-left font-medium text-foreground transition-colors hover:bg-primary/5 hover:text-primary"
                   onClick={() => setMobileDestinationsOpen((open) => !open)}
-                  aria-expanded={mobileDestinationsOpen}
                   aria-controls="mobile-destinations-panel"
                 >
                   <span>Destinations</span>
@@ -317,16 +328,23 @@ export default function Navbar() {
                         <span className="min-w-0 flex-1 leading-snug">{dest.name}</span>
                       </Link>
                     ))}
+                    <Link
+                      to="/universities?country=all"
+                      className="flex items-start gap-3 border-t border-border/50 rounded-lg px-3 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/10 hover:text-primary"
+                      onClick={() => {
+                        handleNavInteraction();
+                        setIsMobileMenuOpen(false);
+                        setMobileDestinationsOpen(false);
+                        scrollToTop();
+                      }}
+                    >
+                      <Search className="h-5 w-5 shrink-0 text-primary" />
+                      <span className="min-w-0 flex-1 leading-snug">Search Universities</span>
+                    </Link>
                   </div>
                 ) : null}
               </div>
-              <Link
-              to="/testimonials"
-              className="block px-4 py-3 rounded-lg font-medium hover:bg-primary/5 hover:text-primary transition-colors"
-              onClick={() => { handleNavInteraction(); setIsMobileMenuOpen(false); scrollToTop(); }}>
 
-                Success Stories
-              </Link>
               <Link
               to="/contact"
               className="block px-4 py-3 rounded-lg font-medium hover:bg-primary/5 hover:text-primary transition-colors"
@@ -344,7 +362,7 @@ export default function Navbar() {
               <div className="pt-4 flex flex-col gap-3">
                 <Button variant="outline" className="w-full" asChild>
                   <Link to="/book-counseling" onClick={() => { handleNavInteraction(); setIsMobileMenuOpen(false); scrollToTop(); }}>
-                    Free Counseling
+                    Book Free Counselling
                   </Link>
                 </Button>
                 <Button variant="gold" className="w-full" asChild>
@@ -357,6 +375,8 @@ export default function Navbar() {
           </div>
         }
       </nav>
+      {/* Spacer to prevent page jumping under fixed navbar */}
+      <div className="h-20 w-full" />
       <EnquiryPopup open={isEnquiryOpen} onOpenChange={setIsEnquiryOpen} />
     </>);
 

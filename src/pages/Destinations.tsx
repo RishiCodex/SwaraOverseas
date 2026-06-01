@@ -10,6 +10,7 @@ import australiaImg from '@/assets/countries/australia.jpg';
 import newZealandImg from '@/assets/countries/new-zealand.png';
 import germanyImg from '@/assets/countries/germany.jpg';
 import europeImg from '@/assets/countries/europe.jpg';
+import irelandImg from '@/assets/countries/ireland.jpg';
 import dubaiImg from '@/assets/countries/dubai.jpg';
 import singaporeImg from '@/assets/countries/singapore.jpg';
 import malaysiaImg from '@/assets/countries/malaysia.png';
@@ -50,6 +51,7 @@ const countryImages: Record<string, string> = {
   france: europeImg,
   netherlands: europeImg,
   sweden: europeImg,
+  ireland: irelandImg,
   austria: germanyImg,
   denmark: europeImg,
   finland: europeImg,
@@ -117,10 +119,9 @@ export default function Destinations() {
                       alt={dest.name}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                    <div className="absolute bottom-4 left-4 flex items-center gap-3">
-                      <span className="text-4xl">{dest.flag}</span>
-                      <h3 className="font-serif text-2xl font-bold text-white">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <div className="absolute inset-0 flex items-center justify-center p-4 text-center">
+                      <h3 className="font-serif text-2xl font-bold text-white drop-shadow-md">
                         {dest.name}
                       </h3>
                     </div>

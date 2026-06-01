@@ -1,18 +1,12 @@
-import harvardLogo from '@/assets/partners/harvard.png';
 import mitLogo from '@/assets/partners/mit.png';
 import stanfordLogo from '@/assets/partners/stanford.png';
-import oxfordLogo from '@/assets/partners/oxford.png';
-import cambridgeLogo from '@/assets/partners/cambridge.png';
 import torontoLogo from '@/assets/partners/toronto.png';
 import melbourneLogo from '@/assets/partners/melbourne.png';
 import imperialLogo from '@/assets/partners/imperial.png';
 
 const partners = [
-  { name: 'Harvard University', logo: harvardLogo },
   { name: 'MIT', logo: mitLogo },
   { name: 'Stanford University', logo: stanfordLogo },
-  { name: 'University of Oxford', logo: oxfordLogo },
-  { name: 'University of Cambridge', logo: cambridgeLogo },
   { name: 'University of Toronto', logo: torontoLogo },
   { name: 'University of Melbourne', logo: melbourneLogo },
   { name: 'Imperial College London', logo: imperialLogo },

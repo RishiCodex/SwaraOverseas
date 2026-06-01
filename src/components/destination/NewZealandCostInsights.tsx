@@ -1,5 +1,5 @@
-const newZealandCollagePrimaryImg = '/universities/new-zealand-collage-primary-v2.png';
-const newZealandCollageSecondaryImg = '/universities/new-zealand-collage-secondary-v3.png';
+import newZealandCollagePrimaryImg from '@/assets/destination/new-zealand-auckland-skyline.png';
+import newZealandRightImg from '@/assets/destination/new-zealand-right-station.png';
 
 const costRows = [
   { type: 'Tuition Fees for one-year (Indicative)', expense: '25000' },
@@ -46,12 +46,12 @@ export default function NewZealandCostInsights() {
             <div className="relative h-[310px] w-full">
               <img
                 src={newZealandCollagePrimaryImg}
-                alt="New Zealand travel"
+                alt="Auckland skyline at night across the harbour, New Zealand"
                 className="absolute left-0 top-0 h-[250px] w-[58%] rounded-2xl object-cover shadow-md"
                 loading="lazy"
               />
               <img
-                src={newZealandCollageSecondaryImg}
+                src={newZealandRightImg}
                 alt="New Zealand city"
                 className="absolute right-0 top-12 h-[250px] w-[58%] rounded-2xl object-cover shadow-md"
                 loading="lazy"

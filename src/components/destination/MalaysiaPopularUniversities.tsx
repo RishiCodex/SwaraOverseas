@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 type MalaysiaUniversity = {
   name: string;
   logo?: string;
@@ -7,17 +9,17 @@ type MalaysiaUniversity = {
 const universities: MalaysiaUniversity[] = [
   {
     name: 'Monash University, Malaysia Campus',
-    logo: '/universities/monash-university-malaysia-campus-logo.png',
+    logo: '/universities/monash-university-malaysia-logo.png',
     shortLabel: 'MONASH',
   },
   {
     name: 'University of Southampton, Malaysia Campus',
-    logo: '/universities/southampton-logo.png',
-    shortLabel: 'SOTON',
+    logo: '/universities/university-of-southampton-malaysia-logo.png',
+    shortLabel: 'SOUTHAMPTON',
   },
   {
     name: 'University of Nottingham, Malaysia Campus',
-    logo: '/universities/nottingham-logo.png',
+    logo: '/universities/university-of-nottingham-malaysia-logo.png',
     shortLabel: 'NOTTINGHAM',
   },
   {
@@ -27,13 +29,18 @@ const universities: MalaysiaUniversity[] = [
   },
   {
     name: 'University of Wollongong, Malaysia Campus',
-    logo: '/universities/wollongong-logo.png',
+    logo: '/universities/university-of-wollongong-malaysia-logo.png',
     shortLabel: 'UOW',
   },
   {
     name: "Taylor's University, Malaysia",
     logo: '/universities/taylors-university-malaysia-logo.png',
     shortLabel: 'TAYLOR',
+  },
+  {
+    name: 'University of Reading Malaysia, (Only UG)',
+    logo: '/universities/university-of-reading-malaysia-logo.png',
+    shortLabel: 'READING',
   },
   {
     name: 'UCSI University, Kuala Lumpur',
@@ -46,83 +53,35 @@ const universities: MalaysiaUniversity[] = [
     shortLabel: 'HERIOT',
   },
   {
-    name: 'Swinburne University of Technology, Sarawak Campus',
-    logo: '/universities/swinburne-university-of-technology-sarawak-campus-logo.png',
-    shortLabel: 'SWIN',
-  },
-  {
-    name: 'University of Kuala Lumpur',
-    logo: '/universities/university-of-kuala-lumpur-logo.png',
-    shortLabel: 'UniKL',
-  },
-  {
-    name: 'Sunway University, Petaling Jaya',
-    shortLabel: 'SUNWAY',
-  },
-  {
-    name: 'Asia Pacific University of Technology and Innovation (APU)',
-    shortLabel: 'APU',
-  },
-  {
-    name: 'Universiti Malaysia Pahang Al-Sultan Abdullah, Pekan',
-    shortLabel: 'UMP',
-  },
-  {
-    name: 'Universiti Tun Abdul Razak',
-    shortLabel: 'UNIRAZAK',
-  },
-  {
-    name: 'Tunku Abdul Rahman University of Management and Technology',
-    shortLabel: 'TAR UMT',
-  },
-  {
-    name: 'MILA University',
-    shortLabel: 'MILA',
-  },
-  {
-    name: 'Sunway Le Cordon Bleu, Malaysia',
-    shortLabel: 'LCB',
-  },
-  {
-    name: 'INTI International University',
-    shortLabel: 'INTI',
-  },
-  {
-    name: 'Raffles University, Malaysia Campus',
-    shortLabel: 'RAFFLES',
-  },
-  {
-    name: 'Raffles College of Higher Education, Malaysia',
-    shortLabel: 'RCHE',
-  },
-  {
-    name: 'MDIS Malaysia, Gelang Patah',
-    logo: '/universities/management-development-institute-of-singapore-mdis-logo.png',
-    shortLabel: 'MDIS',
-  },
-  {
-    name: 'Lincoln University College, Kota Bharu',
-    shortLabel: 'LUC',
-  },
-  {
-    name: 'Asia e University',
-    shortLabel: 'AeU',
-  },
-  {
-    name: 'Alfa University College, Subang Jaya',
-    shortLabel: 'ALFA',
-  },
-  {
-    name: 'XCL World Academy',
-    shortLabel: 'XCL',
+    name: 'Universiti Utara Malaysia',
+    logo: '/universities/universiti-utara-malaysia-logo.png',
+    shortLabel: 'UUM',
   },
 ];
+
+// Dynamically import all university logos from the assets folder
+const universityLogos = import.meta.glob('@/assets/universities/*.{png,jpg,jpeg,svg,webp}', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
+const getUniversityLogoImage = (logoPath: string) => {
+  if (!logoPath) return undefined;
+  const filename = logoPath.split('/').pop()?.toLowerCase();
+  if (!filename) return undefined;
+  
+  const assetKey = Object.keys(universityLogos).find(key => {
+    return key.toLowerCase().endsWith(filename);
+  });
+  
+  return assetKey ? universityLogos[assetKey] : undefined;
+};
 
 const cardShadow = 'shadow-[0_2px_4px_rgba(0,0,0,0.05)]';
 
 export default function MalaysiaPopularUniversities() {
   return (
-    <section className="section-padding bg-[#FAFAFA] dark:bg-background">
+    <section className="section-padding bg-background">
       <div className="container-custom scroll-reveal">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
@@ -141,9 +100,9 @@ export default function MalaysiaPopularUniversities() {
                 className={`flex items-center gap-4 rounded-[10px] bg-white dark:bg-card border border-[#E0E0E0] dark:border-border px-5 py-[15px] min-h-[88px] ${cardShadow}`}
               >
                 <div className="h-[50px] w-[50px] shrink-0 rounded-md bg-white dark:bg-background border border-[#E0E0E0] dark:border-border flex items-center justify-center overflow-hidden">
-                  {university.logo ? (
+                  {getUniversityLogoImage(university.logo || '') ? (
                     <img
-                      src={university.logo}
+                      src={getUniversityLogoImage(university.logo || '')!}
                       alt={`${university.name} logo`}
                       className="h-9 w-10 object-contain"
                       loading="lazy"
@@ -162,12 +121,12 @@ export default function MalaysiaPopularUniversities() {
           </div>
 
           <div className="mt-8 flex justify-center">
-            <button
-              type="button"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-white h-11 px-6 py-2 font-semibold"
+            <Link
+              to="/universities?country=malaysia"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-white h-11 px-6 py-2 font-semibold"
             >
               View More &gt;
-            </button>
+            </Link>
           </div>
         </div>
       </div>

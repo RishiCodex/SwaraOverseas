@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Globe, CheckCircle, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import dubaiImg from '@/assets/countries/dubai.jpg';
 import europeImg from '@/assets/countries/europe.jpg';
 import germanyImg from '@/assets/countries/germany.jpg';
 import netherlandsImg from '@/assets/countries/netherlands.jpg';
@@ -14,6 +13,7 @@ import hungaryImg from '@/assets/countries/hungary.jpg';
 import switzerlandImg from '@/assets/countries/switzerland.jpg';
 import spainImg from '@/assets/countries/spain.jpg';
 import lithuaniaImg from '@/assets/countries/lithuania.jpg';
+import irelandImg from '@/assets/countries/ireland.jpg';
 import cyprusImg from '@/assets/countries/cyprus.jpg';
 import maltaImg from '@/assets/countries/malta.jpg';
 import russiaImg from '@/assets/countries/russia.jpg';
@@ -25,6 +25,33 @@ import latviaImg from '@/assets/countries/latvia.jpg';
 import luxembourgImg from '@/assets/countries/luxembourg.jpg';
 import greeceImg from '@/assets/countries/greece.jpg';
 import turkeyImg from '@/assets/countries/turkey.jpg';
+
+const flagCodes: Record<string, string> = {
+  France: 'fr',
+  Germany: 'de',
+  Netherlands: 'nl',
+  Sweden: 'se',
+  Ireland: 'ie',
+  Austria: 'at',
+  Denmark: 'dk',
+  Finland: 'fi',
+  Italy: 'it',
+  Hungary: 'hu',
+  Switzerland: 'ch',
+  Spain: 'es',
+  Lithuania: 'lt',
+  Cyprus: 'cy',
+  Malta: 'mt',
+  Russia: 'ru',
+  Belgium: 'be',
+  Georgia: 'ge',
+  Monaco: 'mc',
+  Croatia: 'hr',
+  Latvia: 'lv',
+  Luxembourg: 'lu',
+  Greece: 'gr',
+  Turkey: 'tr',
+};
 
 export interface EuropeCountry {
   name: string;
@@ -86,6 +113,19 @@ export const europeCountries: EuropeCountry[] = [
       '6 Swedish universities among world\'s top 200 (QS World Rankings 2022)',
       'Post Study Work Visa up to 1 Year',
       'Capital city of Stockholm is among the best student cities',
+    ],
+  },
+  {
+    name: 'Ireland',
+    flag: '🇮🇪',
+    detailSlug: 'ireland',
+    description: 'Ireland is a dynamic, modern country with a young population and one of the fastest-growing economies in the world. Famous for its friendly people, high quality of life, and safety, Ireland is a premier destination for international students seeking world-class degrees taught in English.',
+    quickFacts: [
+      'Top-ranked universities with globally recognised qualifications',
+      'The only native English-speaking nation in the Eurozone',
+      'Post-study work visa (up to 2 years) for international graduates',
+      'European headquarters for major tech companies like Google, Apple, and Meta',
+      'Friendly, welcoming, and safe multicultural environment',
     ],
   },
   {
@@ -193,20 +233,6 @@ export const europeCountries: EuropeCountry[] = [
       'Lithuanian people are known for their welcoming, friendly attitudes and it is the easiest country in the Schengen Area to get a visa from',
       'Lithuanian grants students the right to work up to 20 hours a week with education',
       'Post study work visa of upto 15 months to search for a job',
-    ],
-  },
-  {
-    name: 'Poland',
-    flag: '🇵🇱',
-    detailSlug: 'poland',
-    description:
-      'Poland combines respected universities with affordable living in historic cities. Degrees follow the Bologna process for recognition across Europe, and English-taught programmes in business, engineering, IT and logistics continue to grow—ideal for students who want EU credentials without Western European price tags.',
-    quickFacts: [
-      'ECTS-aligned degrees recognised throughout the European Higher Education Area',
-      'Growing portfolio of English-medium bachelor and master programmes',
-      'Lower living costs than many Western EU countries',
-      'Strong logistics, manufacturing and tech sectors for internships and graduates',
-      'Schengen mobility for travel across much of Europe during your studies',
     ],
   },
   {
@@ -366,6 +392,7 @@ const europeCountryImages: Record<string, string> = {
   Germany: germanyImg,
   Netherlands: netherlandsImg,
   Sweden: swedenImg,
+  Ireland: irelandImg,
   Austria: austriaImg,
   Denmark: denmarkImg,
   Finland: finlandImg,
@@ -374,7 +401,6 @@ const europeCountryImages: Record<string, string> = {
   Switzerland: switzerlandImg,
   Spain: spainImg,
   Lithuania: lithuaniaImg,
-  Poland: europeImg,
   Cyprus: cyprusImg,
   Malta: maltaImg,
   Russia: russiaImg,
@@ -399,7 +425,6 @@ const hideKnowMoreFor = new Set([
   'Croatia',
   'Latvia',
   'Luxembourg',
-  'Poland',
 ]);
 
 export default function EuropeCountries() {
@@ -439,7 +464,15 @@ export default function EuropeCountries() {
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="text-4xl">{country.flag}</span>
+                  {flagCodes[country.name] ? (
+                    <img
+                      src={`https://flagcdn.com/w80/${flagCodes[country.name]}.png`}
+                      alt={`${country.name} flag`}
+                      className="w-10 h-7 object-cover rounded shadow-sm border border-border shrink-0"
+                    />
+                  ) : (
+                    <span className="text-4xl">{country.flag}</span>
+                  )}
                   <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground">
                     {country.name}
                   </h3>

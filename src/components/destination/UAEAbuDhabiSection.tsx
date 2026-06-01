@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CheckCircle, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import abuDhabiImg from '@/assets/countries/abu-dhabi.png';
+import abuDhabiImg from '@/assets/countries/abu-dhabi.jpg';
 
 const intro =
   'The capital city, Abu Dhabi, blends rich cultural heritage with modern education facilities. It is home to prestigious institutions offering diverse courses in sciences, humanities, and management, supported by strong government initiatives in education.';
@@ -22,9 +22,11 @@ export default function UAEAbuDhabiSection() {
           <div className="flex flex-col gap-8 items-start lg:flex-row">
             <div className="order-2 min-w-0 flex-1 lg:order-2">
               <div className="mb-4 flex items-center gap-3">
-                <span className="text-4xl" aria-hidden>
-                  AE
-                </span>
+                <img
+                  src="https://flagcdn.com/w80/ae.png"
+                  alt="UAE flag"
+                  className="w-10 h-7 object-cover rounded shadow-sm border border-border shrink-0"
+                />
                 <h3 className="font-serif text-2xl font-bold text-foreground md:text-3xl">Abu Dhabi</h3>
               </div>
               <p className="mb-6 text-sm leading-relaxed text-muted-foreground md:text-base">{intro}</p>

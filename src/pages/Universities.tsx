@@ -88,6 +88,865 @@ function formatWebsiteForCard(website: string): string {
   return website.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '');
 }
 
+// Dynamically import all university logos from the assets folder
+const universityLogos = import.meta.glob('@/assets/universities/*.{png,jpg,jpeg,svg,webp}', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
+/**
+ * Resolves a university name to its logo asset path dynamically.
+ */
+function getUniversityAssetByName(name: string): string | undefined {
+  // Common mapping for names that don't match filenames directly
+  const manualMapping: Record<string, string> = {
+    'University of Connecticut': 'uconn.png',
+    'Kyungdong University, Goseong': 'kyungdong-university-logo.png',
+    'Kyungdong University': 'kyungdong-university-logo.png',
+    'Catholic Kwandong University': 'catholic-kwandong-university-logo.png',
+    'Korean Bible University': 'korean-bible-university-logo.png',
+    'Kangwon National University': 'kangwon-national-university-logo.png',
+    'Hanil University, Wanju': 'hanil-university-logo.png',
+    'Hanil University': 'hanil-university-logo.png',
+    'Namseoul University': 'namseoul-university-logo.png',
+    'Daeshin University': 'daeshin-university-logo.png',
+    'Daegu University': 'daegu-university-logo.png',
+    'Kyongbuk Science University': 'kyongbuk-science-university-logo.png',
+    'Dhurakij Pundit University': 'dhurakij-pundit-university-logo.png',
+    'National University of Singapore (Summer Discovery)': 'nus-summer-discovery-logo.png',
+    'The University of British Columbia, Okanagan, British Columbia': 'ubc-can.png',
+    'The University of British Columbia, Okanagan': 'ubc-can.png',
+    'University of Alberta (Only UG)': 'alberta-can.png',
+    "Queen's University (Only UG)": 'queens-can.png',
+    "Queen's University": 'queens-can.png',
+    'Northeastern University': 'northeastern.png',
+    'University of Calgary Continuing Education': 'calgary-can.png',
+    'University of Calgary': 'calgary-can.png',
+    'York University, School of Continuing Education': 'york-can.png',
+    'York University': 'york-can.png',
+    'University of Waterloo': 'waterloo-can.png',
+    'Fairleigh Dickinson University, Vancouver Campus': 'fdu-can.png',
+    'University of Alberta in Partnership with Kaplan': 'alberta-kaplan-can.png',
+    'Simon Fraser University through Fraser International College': 'sfu-fic-can.png',
+    'Western University through Western International College': 'western-wic-can.png',
+    'Wilfrid Laurier University through Wilfrid Laurier International College': 'laurier-wic-can.png',
+    'Wilfrid Laurier University': 'laurier-can.png',
+    'University of Manitoba through International College of Manitoba': 'manitoba-icm-can.png',
+    'University of Lethbridge through ULethbridge International College Calgary': 'lethbridge-uic-can.png',
+    'Toronto Metropolitan University through Toronto Metropolitan University International College': 'tmu-ic-can.png',
+    'University of Victoria in Partnership with Kaplan': 'victoria-can.png',
+    'Memorial University of Newfoundland': 'memorial-university-of-newfoundland-can.png',
+    'Memorial University of Newfoundland, Grenfell Campus': 'memorial-university-of-newfoundland-grenfell-campus-can.png',
+    'St. Francis Xavier University': 'stfx-can.png',
+    'University of Niagara Falls Canada': 'unf-can.png',
+    'University of Niagara Falls': 'unf-can.png',
+    'Concordia University of Edmonton': 'cue-can.png',
+    'City University in Canada': 'city-university-in-canada-can.png',
+    'Niagara University in Ontario': 'niagara-university-can.png',
+    'Niagara University (Only PG)': 'niagara-university-can.png',
+    'Niagara University': 'niagara-university-can.png',
+    'Humber Polytechnic': 'humber-can.png',
+    'George Brown Polytechnic': 'george-brown-can.png',
+    'Red Deer Polytechnic': 'red-deer-polytechnic-can.png',
+    'Algoma University, Sault Ste. Marie, Ontario (Except South Asian students)': 'algoma-can.png',
+    'Algoma University, Sault Ste. Marie, Ontario (Except South Asian Students)': 'algoma-can.png',
+    'Algoma University': 'algoma-can.png',
+    'Durham College': 'durham-college-can.png',
+    'LaSalle College Montréal': 'lasalle-college-can.png',
+    'LaSalle College Vancouver': 'lasalle-college-can.png',
+    'LaSalle College': 'lasalle-college-can.png',
+    'St. Clair College of Applied Arts & Technology': 'st-clair-college-can.png',
+    'St. Clair College': 'st-clair-college-can.png',
+    'Acsenda School of Management': 'acsenda-can.png',
+    'Acsenda': 'acsenda-can.png',
+    'EU Business School, Barcelona': 'eu-business-school.png',
+    'EU Business School': 'eu-business-school.png',
+    'Geneva Business School, Barcelona': 'geneva-business-school.png',
+    'Geneva Business School': 'geneva-business-school.png',
+    'UCAM International, Murcia': 'ucam.png',
+    'UCAM': 'ucam.png',
+    'Berlin School of Business and Innovation, Barcelona and Madrid campus': 'berlin-school-of-business-and-innovation.png',
+    'Berlin School of Business and Innovation': 'berlin-school-of-business-and-innovation.png',
+    'BSBI': 'berlin-school-of-business-and-innovation.png',
+    'Swiss Business School, Barcelona Campus': 'swiss-business-school.png',
+    'Swiss Business School': 'swiss-business-school.png',
+    'C3S Business School, Barcelona': 'c3s-business-school.png',
+    'C3S Business School': 'c3s-business-school.png',
+    'Ecotur School, Valencia': 'ecotur.png',
+    'Ecotur School': 'ecotur.png',
+    'ENAE Business School, Murcia (Only PG)': 'enae.png',
+    'ENAE Business School': 'enae.png',
+    'IHMGS, International Hotel Management Gastronomy School': 'ihmgs.png',
+    'IHMGS': 'ihmgs.png',
+    'Barcelona Technology School, Barcelona': 'barcelona-technology-school.png',
+    'Barcelona Technology School': 'barcelona-technology-school.png',
+    'BTS': 'barcelona-technology-school.png',
+    'LCI Barcelona, Barcelona': 'lci-barcelona.png',
+    'LCI Barcelona': 'lci-barcelona.png',
+    'Campus Spain, Madrid': 'campus-spain.png',
+    'Campus Spain': 'campus-spain.png',
+    'Universidad Europea (Madrid, Valencia, Canary Islands & other campuses)': 'universidad-europea.png',
+    'Universidad Europea': 'universidad-europea.png',
+    'Real Madrid Graduate School – Universidad Europea': 'real-madrid-graduate-school.png',
+    'Real Madrid Graduate School': 'real-madrid-graduate-school.png',
+    'Toulouse Business School, Barcelona Campus': 'toulouse-business-school.png',
+    'Toulouse Business School': 'toulouse-business-school.png',
+    'TBS': 'toulouse-business-school.png',
+    'Adema University School, Mallorca': 'adema-university-school.png',
+    'Adema University School': 'adema-university-school.png',
+    'Euncet Business School, Barcelona': 'euncet-business-school.png',
+    'Euncet Business School': 'euncet-business-school.png',
+    'Hablandis Language School, Malaga': 'hablandis.png',
+    'Hablandis Language School': 'hablandis.png',
+    'Hablandis': 'hablandis.png',
+    'ESSCA School of Management, Malaga': 'essca.png',
+    'ESSCA School of Management': 'essca.png',
+    'ESSCA': 'essca.png',
+    'EAE Business School, Barcelona & Madrid': 'eae-business-school.png',
+    'EAE Business School': 'eae-business-school.png',
+    'EAE': 'eae-business-school.png',
+    'UNIE University, Madrid': 'unie-university.png',
+    'UNIE University': 'unie-university.png',
+    'UNIE': 'unie-university.png',
+    'Neuro Business School, Barcelona': 'neuro-business-school.png',
+    'Neuro Business School': 'neuro-business-school.png',
+    'MaestroMío Language School, Malaga and Madrid': 'maestromio.png',
+    'MaestroMío Language School': 'maestromio.png',
+    'MaestroMío': 'maestromio.png',
+    'Maestro Mio Language School': 'maestromio.png',
+    'Maestro Mio': 'maestromio.png',
+    'UDIT-University of Design, Innovation and Technology, Madrid': 'udit.png',
+    'UDIT-University of Design, Innovation and Technology': 'udit.png',
+    'UDIT': 'udit.png',
+    'University of Southern Denmark, Odense and Sonderborg Campus': 'sdu.png',
+    'University of Southern Denmark': 'sdu.png',
+    'SDU': 'sdu.png',
+    'International Business Academy, Kolding': 'iba-denmark.png',
+    'International Business Academy': 'iba-denmark.png',
+    'IBA': 'iba-denmark.png',
+    'VIA University College, Horsens and Herning Campus': 'via.png',
+    'VIA University College': 'via.png',
+    'VIA': 'via.png',
+    'Copenhagen Academy of Digital Arts (Online & Blended Learning)': 'cada.png',
+    'Copenhagen Academy of Digital Arts': 'cada.png',
+    'CADA': 'cada.png',
+    'University of Debrecen, Debrecen': 'university-of-debrecen.png',
+    'University of Debrecen': 'university-of-debrecen.png',
+    'Budapest University of Economics and Business, Budapest': 'budapest-university-of-economics-and-business.png',
+    'Budapest University of Economics and Business': 'budapest-university-of-economics-and-business.png',
+    'University of Pécs, Pécs': 'university-of-pecs.png',
+    'University of Pécs': 'university-of-pecs.png',
+    'University of Pecs, Pecs': 'university-of-pecs.png',
+    'University of Pecs': 'university-of-pecs.png',
+    'Szechenyi Istvan University (University of Gyor), Gyor': 'szechenyi-istvan-university.png',
+    'Széchenyi István University (University of Győr)': 'szechenyi-istvan-university.png',
+    'Szechenyi Istvan University': 'szechenyi-istvan-university.png',
+    'University of Gyor': 'szechenyi-istvan-university.png',
+    'University of Győr': 'szechenyi-istvan-university.png',
+    'University of Miskolc': 'university-of-miskolc.png',
+    'Corvinus University of Budapest, Budapest': 'corvinus-university.png',
+    'Corvinus University of Budapest': 'corvinus-university.png',
+    'Corvinus University': 'corvinus-university.png',
+    'International Business School (IBS), Budapest (Except students from Punjab, Haryana & Kerala)': 'ibs-budapest.png',
+    'International Business School (IBS), Budapest': 'ibs-budapest.png',
+    'International Business School': 'ibs-budapest.png',
+    'IBS': 'ibs-budapest.png',
+    'Budapest Metropolitan University of Applied Science, Budapest': 'budapest-metropolitan.png',
+    'Budapest Metropolitan University of Applied Science': 'budapest-metropolitan.png',
+    'Budapest Metropolitan University of Applied Sciences, Budapest': 'budapest-metropolitan.png',
+    'Budapest Metropolitan University of Applied Sciences': 'budapest-metropolitan.png',
+    'Budapest Metropolitan University': 'budapest-metropolitan.png',
+    'Wekerle International University, Budapest': 'wekerle-business-school.png',
+    'Wekerle International University': 'wekerle-business-school.png',
+    'Wekerle Business School': 'wekerle-business-school.png',
+    'Hungarian University of Sports Science, Budapest': 'hungarian-sports-science.png',
+    'Hungarian University of Sports Science': 'hungarian-sports-science.png',
+    'John Von Neumann University, Kecskemét': 'john-von-neumann.png',
+    'John von Neumann University': 'john-von-neumann.png',
+    'John Von Neumann University': 'john-von-neumann.png',
+    'John von Neumann University, Kecskemét': 'john-von-neumann.png',
+    'Swiss Hotel Management School (SHMS), Montreux and Leysin': 'swiss-hotel-management-school.png',
+    'Swiss Hotel Management School (SHMS), Montreux': 'swiss-hotel-management-school.png',
+    'Swiss Hotel Management School': 'swiss-hotel-management-school.png',
+    'SHMS': 'swiss-hotel-management-school.png',
+    'Geneva Business School, Geneva': 'geneva-business-school.png',
+    'Webster University Geneva, Geneva': 'webster-university-geneva.png',
+    'Webster University Geneva': 'webster-university-geneva.png',
+    'Webster Geneva': 'webster-university-geneva.png',
+    'Swiss School of Business and Management (SSBM), Geneva': 'swiss-school-of-business-and-management.png',
+    'Swiss School of Business and Management (SSBM)': 'swiss-school-of-business-and-management.png',
+    'Swiss School of Business and Management': 'swiss-school-of-business-and-management.png',
+    'SSBM': 'swiss-school-of-business-and-management.png',
+    'GLION Institute of Higher Education, Montreux': 'glion.png',
+    'GLION Institute of Higher Education': 'glion.png',
+    'GLION': 'glion.png',
+    'International Management Institute (IMI), Kastanienbaum, Luzern': 'imi-luzern.png',
+    'International Management Institute (IMI)': 'imi-luzern.png',
+    'International Management Institute': 'imi-luzern.png',
+    'IMI': 'imi-luzern.png',
+    'Cesar Ritz, Montreux': 'cesar-ritz.png',
+    'Cesar Ritz': 'cesar-ritz.png',
+    'César Ritz': 'cesar-ritz.png',
+    'Hotel & Tourism Management Institute Switzerland (HTMi)': 'htmi.png',
+    'Hotel and Tourism Management Institute Switzerland (HTMi)': 'htmi.png',
+    'Hotel & Tourism Management Institute': 'htmi.png',
+    'HTMi': 'htmi.png',
+    'Culinary Arts Academy (CAA), Le Bouveret and Lucerne': 'culinary-arts-academy.png',
+    'Culinary Arts Academy (CAA), Le Bouveret': 'culinary-arts-academy.png',
+    'Culinary Arts Academy': 'culinary-arts-academy.png',
+    'CAA': 'culinary-arts-academy.png',
+    'Hotel Institute Montreux (HIM), Montreux': 'hotel-institute-montreux-logo.png',
+    'Hotel Institute Montreux (HIM)': 'hotel-institute-montreux-logo.png',
+    'Hotel Institute Montreux': 'hotel-institute-montreux-logo.png',
+    'HIM': 'hotel-institute-montreux-logo.png',
+    'American Institute of Applied Sciences in Switzerland (AUS)': 'american-institute-of-applied-sciences-in-switzerland-logo.png',
+    'American Institute of Applied Sciences in Switzerland, La': 'american-institute-of-applied-sciences-in-switzerland-logo.png',
+    'American Institute of Applied Sciences in Switzerland': 'american-institute-of-applied-sciences-in-switzerland-logo.png',
+    'AUS': 'american-institute-of-applied-sciences-in-switzerland-logo.png',
+    'EHL Swiss School of Tourism and Hospitality, Passugg': 'ehl-swiss-school-of-tourism-and-hospitality-logo.png',
+    'EHL Swiss School of Tourism and Hospitality': 'ehl-swiss-school-of-tourism-and-hospitality-logo.png',
+    'EHL Hospitality Business School, Lausanne': 'ehl-hospitality-business-school-lausanne-logo.png',
+    'EHL Hospitality Business School': 'ehl-hospitality-business-school-lausanne-logo.png',
+    'EHL': 'ehl-hospitality-business-school-lausanne-logo.png',
+    'Swiss Education Academy, Montreux': 'swiss-education-academy-logo.png',
+    'Swiss Education Academy': 'swiss-education-academy-logo.png',
+    'Helvetic Business School, Vevey': 'helvetic-business-school-logo.png',
+    'Helvetic Business School': 'helvetic-business-school-logo.png',
+    'HBS': 'helvetic-business-school-logo.png',
+    'Swiss Educational College, Weggis': 'swiss-educational-college-logo.png',
+    'Swiss Educational College': 'swiss-educational-college-logo.png',
+    'Bella Vista Institute of Higher Education': 'bella-vista-institute-of-higher-education-logo.png',
+    'S P Jain School of Global Management, India Campus': 's-p-jain-school-of-global-management-india-campus-logo.png',
+    'École Crea Genève, Geneva': 'ecole-crea-geneve-logo.png',
+    'École Crea Genève': 'ecole-crea-geneve-logo.png',
+    'Crea': 'ecole-crea-geneve-logo.png',
+    'Vilnius University, Vilnius': 'vilnius-university-logo.png',
+    'Vilnius University': 'vilnius-university-logo.png',
+    'ISM University of Management and Economics': 'ism-university-of-management-and-economics-logo.png',
+    'ISM University': 'ism-university-of-management-and-economics-logo.png',
+    'ISM': 'ism-university-of-management-and-economics-logo.png',
+    'Kazimieras Simonavicius University, Vilnius': 'kazimieras-simonavicius-university-logo.png',
+    'Kazimieras Simonavicius University': 'kazimieras-simonavicius-university-logo.png',
+    'Kazimieras Simonavicius': 'kazimieras-simonavicius-university-logo.png',
+    'KSU': 'kazimieras-simonavicius-university-logo.png',
+    'SMK College of Applied Sciences (Only UG)': 'smk-college-of-applied-sciences-logo.png',
+    'SMK College of Applied Sciences': 'smk-college-of-applied-sciences-logo.png',
+    'SMK College': 'smk-college-of-applied-sciences-logo.png',
+    'SMK': 'smk-college-of-applied-sciences-logo.png',
+    'University of Limassol, Nicosia': 'university-of-limassol-logo.png',
+    'University of Limassol': 'university-of-limassol-logo.png',
+    'UoL': 'university-of-limassol-logo.png',
+    'Alte University': 'alte-university-logo.png',
+    'Alte University in Georgia': 'alte-university-logo.png',
+    'Alte': 'alte-university-logo.png',
+    'Grigol Robakidze University': 'grigol-robakidze-university-logo.png',
+    'Grigol Robakidze': 'grigol-robakidze-university-logo.png',
+    'GRUNI': 'grigol-robakidze-university-logo.png',
+    'International Black Sea University': 'international-black-sea-university-logo.png',
+    'International Black Sea': 'international-black-sea-university-logo.png',
+    'IBSU': 'international-black-sea-university-logo.png',
+    'David Tvildiani Medical University, Tbilisi (Except Students from Gujarat)': 'david-tvildiani-medical-university-logo.png',
+    'David Tvildiani Medical University': 'david-tvildiani-medical-university-logo.png',
+    'David Tvildiani': 'david-tvildiani-medical-university-logo.png',
+    'DTMU': 'david-tvildiani-medical-university-logo.png',
+    'Caucasus University (Except students from Kerala)': 'caucasus-university-logo.png',
+    'Caucasus University': 'caucasus-university-logo.png',
+    'Caucasus': 'caucasus-university-logo.png',
+    'University of Central Lancashire (UCLAN), Pyla': 'uclan-cyprus-logo.png',
+    'University of Central Lancashire (UCLAN)': 'uclan-cyprus-logo.png',
+    'University of Central Lancashire': 'uclan-cyprus-logo.png',
+    'UCLAN': 'uclan-cyprus-logo.png',
+    'Frederick University, Nicosia': 'frederick-university-logo.png',
+    'Frederick University': 'frederick-university-logo.png',
+    'Idea College, Malta (Except Students from Punjab)': 'idea-academy-malta-logo.png',
+    'Idea College, Malta (Except Students from Punjab, Haryana & Kerala)': 'idea-academy-malta-logo.png',
+    'Idea College, Malta': 'idea-academy-malta-logo.png',
+    'Idea Academy, Malta (Except Students from Punjab, Haryana & Kerala)': 'idea-academy-malta-logo.png',
+    'Idea College': 'idea-academy-malta-logo.png',
+    'Idea Academy': 'idea-academy-malta-logo.png',
+    'Ascencia Business School Malta': 'ascencia-business-school-malta-logo.png',
+    'Ascencia Business School': 'ascencia-business-school-malta-logo.png',
+    'Ascencia': 'ascencia-business-school-malta-logo.png',
+    'London School of Commerce, Malta Campus': 'london-school-of-commerce-malta-campus-logo.png',
+    'London School of Commerce': 'london-school-of-commerce-malta-campus-logo.png',
+    'Global Business School - GBS Malta Campus': 'global-business-school-gbs-malta-campus-logo.png',
+    'Global Business School – GBS Malta Campus': 'global-business-school-gbs-malta-campus-logo.png',
+    'GBS Malta Campus': 'global-business-school-gbs-malta-campus-logo.png',
+    'GBS Malta': 'global-business-school-gbs-malta-campus-logo.png',
+    'Learnkey Training Institute': 'learnkey-training-institute-logo.png',
+    'Learnkey': 'learnkey-training-institute-logo.png',
+    'QAHE- Ulster University, London, Birmingham, London &...': 'ulster-uk.png',
+    'QAHE- Ulster University, Birmingham, London': 'ulster-uk.png',
+    'Ulster University': 'ulster-uk.png',
+    "Regent's University London, London, England": 'regents-uk.png',
+    "Regent’s University London, London": 'regents-uk.png',
+    "Regent's University London": 'regents-uk.png',
+    'The State University of New York at New Paltz (SUNY New Paltz)': 'suny-new-paltz-usa.png',
+    'The State University of New York at New Paltz in USA': 'suny-new-paltz-usa.png',
+    'The State University of New York at New Paltz': 'suny-new-paltz-usa.png',
+    'SUNY New Paltz': 'suny-new-paltz-usa.png',
+    'Missouri University of Science and Technology': 'missouri-s-and-t-usa.png',
+    'University of California, Los Angeles Extension (UCLA Extension)': 'ucla-extension-usa.png',
+    'University of California, Los Angeles Extension': 'ucla-extension-usa.png',
+    'UCLA Extension': 'ucla-extension-usa.png',
+    'University of California, Santa Cruz Silicon Valley Extension': 'ucsc-silicon-valley-extension-usa.png',
+    'University of California, Santa Cruz, Silicon Valley': 'ucsc-silicon-valley-extension-usa.png',
+    'UCSC Silicon Valley Extension': 'ucsc-silicon-valley-extension-usa.png',
+    'Illinois State University': 'illinois-state-university-usa.png',
+    'Oklahoma State University': 'oklahoma-state-university-usa.png',
+    'Dalhousie University': 'dalhousie-can.png',
+    'Dalhousie University, Halifax': 'dalhousie-can.png',
+    'Embry Riddle Aeronautical University': 'embry-riddle-aeronautical-university-usa.png',
+    'Embry-Riddle Aeronautical University': 'embry-riddle-aeronautical-university-usa.png',
+    'State University of New York College at Old Westbury': 'state-university-of-new-york-college-at-old-westbury-usa.png',
+    'SUNY Old Westbury': 'state-university-of-new-york-college-at-old-westbury-usa.png',
+    'Oregon State University': 'oregon-state-university-usa.png',
+    'The University of Oklahoma': 'the-university-of-oklahoma-usa.png',
+    'University of Oklahoma': 'the-university-of-oklahoma-usa.png',
+    'Wright State University': 'wright-state-university-usa.png',
+    'Wichita State University': 'wichita-state-university-usa.png',
+    'University of Louisiana at Lafayette': 'university-of-louisiana-at-lafayette-usa.png',
+    'University of Nebraska-Lincoln': 'university-of-nebraska-lincoln-usa.png',
+    'University of Nebraska at Omaha': 'university-of-nebraska-at-omaha-usa.png',
+    'Texas State University, San Marcos': 'texas-state-university-san-marcos-usa.png',
+    'Texas State University, San Marco': 'texas-state-university-san-marcos-usa.png',
+    'Texas State University — Round Rock Campus': 'texas-state-university-round-rock-campus-usa.png',
+    'Texas State University Rock Round Campus, Texas': 'texas-state-university-round-rock-campus-usa.png',
+    'Widener University': 'widener-university-usa.png',
+    'Long Island University, Post': 'liupost-usa.png',
+    'Long Island University, Brooklyn': 'liubrooklyn-usa.png',
+    'Central Michigan University (CMU Health)': 'central-michigan-university-usa.png',
+    'University of Michigan-Flint': 'university-of-michigan-flint-usa.png',
+    'Central Methodist University': 'central-methodist-university-usa.png',
+    'Texas A&M University — Kingsville': 'texas-am-university-kingsville-usa.png',
+    'Texas A&M University – Kingsville': 'texas-am-university-kingsville-usa.png',
+    'Texas A&M University - Kingsville': 'texas-am-university-kingsville-usa.png',
+    'Northwest Missouri State University': 'northwest-missouri-state-university-usa.png',
+    'Missouri State University': 'missouri-state-university-usa.png',
+    "Saint Mary's College of California": 'saint-marys-college-of-california-usa.png',
+    'California Miramar University': 'california-miramar-university-usa.png',
+    'Weber State University': 'weber-state-university-usa.png',
+    'Western New England University': 'western-new-england-university-usa.png',
+    'University of Wisconsin-La Crosse': 'university-of-wisconsin-la-crosse-usa.png',
+    'University of Wisconsin–La Crosse': 'university-of-wisconsin-la-crosse-usa.png',
+    'University of Wisconsin - La Crosse': 'university-of-wisconsin-la-crosse-usa.png',
+    'University of Wisconsin-Superior': 'university-of-wisconsin-superior-usa.png',
+    'University of Wisconsin–Superior': 'university-of-wisconsin-superior-usa.png',
+    'University of Wisconsin - Superior': 'university-of-wisconsin-superior-usa.png',
+    'University of Wisconsin-Eau Claire': 'university-of-wisconsin-eau-claire-usa.png',
+    'University of Wisconsin–Eau Claire': 'university-of-wisconsin-eau-claire-usa.png',
+    'University of Wisconsin - Eau Claire': 'university-of-wisconsin-eau-claire-usa.png',
+    'University of Wisconsin-Stout': 'university-of-wisconsin-stout-usa.png',
+    'University of Wisconsin–Stout': 'university-of-wisconsin-stout-usa.png',
+    'University of Wisconsin - Stout': 'university-of-wisconsin-stout-usa.png',
+    'Webster University': 'webster-university-usa.png',
+    'Spartan College of Aeronautics and Technology': 'spartan-college-of-aeronautics-and-technology-usa.png',
+    'Online Research Programs for High School Students': 'online-research-programs-for-high-school-students-usa.png',
+    'North Broward Preparatory School': 'north-broward-preparatory-school-usa.png',
+    'Windermere Preparatory Boarding School': 'windermere-preparatory-boarding-school-usa.png',
+    'The Village Boarding School': 'the-village-boarding-school-usa.png',
+    'Summer Discovery': 'summer-discovery-usa.png',
+    'University of California, Los Angeles (Summer Programs)': 'summer-discovery-usa.png',
+    'University of California, Berkeley (Summer Programs)': 'summer-discovery-usa.png',
+    'University of Texas at Austin (Summer Programs)': 'summer-discovery-usa.png',
+    'Dartmouth College (Summer Programs)': 'summer-discovery-usa.png',
+    'Georgetown University (Summer Programs)': 'summer-discovery-usa.png',
+    'University of Pennsylvania (Summer Programs)': 'summer-discovery-usa.png',
+    'University of Michigan (Summer Programs)': 'summer-discovery-usa.png',
+    'Vanderbilt University (Summer Programs)': 'summer-discovery-usa.png',
+    'Yale University (Summer Programs)': 'summer-discovery-usa.png',
+    'Cornell University (Summer Programs)': 'summer-discovery-usa.png',
+    'IMG Academy Florida (Summer Programs)': 'summer-discovery-usa.png',
+    'Foothill–De Anza Community College District': 'foothill-de-anza-community-college-district-usa.png',
+    'Foothill-De Anza Community College District': 'foothill-de-anza-community-college-district-usa.png',
+    'Foothill De Anza Community College': 'foothill-de-anza-community-college-district-usa.png',
+    'Foothill–De Anza Community College': 'foothill-de-anza-community-college-district-usa.png',
+    'Foothill-De Anza Community College': 'foothill-de-anza-community-college-district-usa.png',
+    'Finger Lakes Community College': 'finger-lakes-community-college-usa.png',
+    'Georgia State University': 'georgia-state-university-usa.png',
+    'Georgia State University, Atlanta, Georgia': 'georgia-state-university-usa.png',
+    'Georgia State University, Atlanta, Georgia (including ESL pathways)': 'georgia-state-university-usa.png',
+    'San Diego State University': 'san-diego-state-university-usa.png',
+    'San Diego State University, San Diego, California (Global Campus)': 'san-diego-state-university-usa.png',
+    'Shoreline Community College': 'shoreline-community-college-usa.png',
+    'Shoreline Community College, Shoreline': 'shoreline-community-college-usa.png',
+    'The Contra Costa Community College District': 'the-contra-costa-community-college-district-usa.png',
+    'Contra Costa Community College District': 'the-contra-costa-community-college-district-usa.png',
+    'Contra Costa College': 'the-contra-costa-community-college-district-usa.png',
+    'San Mateo Colleges of Silicon Valley': 'san-mateo-colleges-of-silicon-valley-usa.png',
+    'San Mateo Colleges of Silicon Valley (Cañada and': 'san-mateo-colleges-of-silicon-valley-usa.png',
+    'San Mateo Colleges of Silicon Valley (Cañada)': 'san-mateo-colleges-of-silicon-valley-usa.png',
+    'Manipal Academy of Higher Education & American University of Antigua': 'mahe-aua.png',
+    'Johns Hopkins University': 'johns-hopkins.png',
+    'Arizona State University': 'arizona-state.png',
+    'University of Massachusetts Amherst': 'umass-amherst.png',
+    'Chitkara University & Arizona State University': 'chitkara-asu.png',
+    'University of California, Riverside': 'ucr.png',
+    'Virginia Tech Language and Culture Institute': 'virginia-tech.png',
+    'University of Tennessee': 'tennessee.png',
+    'University of South Florida': 'usf.png',
+    'University of Bristol': 'bristol.png',
+    'University of Birmingham': 'birmingham.png',
+    'University of Glasgow': 'glasgow.png',
+    'University of Leeds': 'leeds-icon.png',
+    'University of Southampton': 'southampton-logo.png',
+    'The University of Sheffield': 'sheffield-logo.png',
+    'Durham University': 'durham-logo.png',
+    'University of Nottingham': 'nottingham-logo.png',
+    'Queen Mary University of London': 'queen-mary-logo.png',
+    'University of Bath': 'bath-logo.png',
+    'The University of New South Wales': 'unsw-logo.png',
+    'Monash University, Melbourne (CRICOS Code 00008C)': 'monash-logo.png',
+    'Monash University, Malaysia Campus': 'monash-university-malaysia-logo.png',
+    'Monash University Malaysia (Malaysia)': 'monash-university-malaysia-logo.png',
+    'Monash University Malaysia': 'monash-university-malaysia-logo.png',
+    'Monash Malaysia': 'monash-university-malaysia-logo.png',
+    'University of Southampton, Malaysia Campus': 'university-of-southampton-malaysia-logo.png',
+    'University of Southampton, Malaysia': 'university-of-southampton-malaysia-logo.png',
+    'Southampton Malaysia': 'university-of-southampton-malaysia-logo.png',
+    'University of Nottingham, Malaysia Campus': 'university-of-nottingham-malaysia-logo.png',
+    'University of Nottingham, Malaysia': 'university-of-nottingham-malaysia-logo.png',
+    'Nottingham Malaysia': 'university-of-nottingham-malaysia-logo.png',
+    'Universiti Sains Malaysia': 'universiti-sains-malaysia-logo.png',
+    'Universiti Sains': 'universiti-sains-malaysia-logo.png',
+    'USM': 'universiti-sains-malaysia-logo.png',
+    'University of Wollongong, Malaysia Campus': 'university-of-wollongong-malaysia-logo.png',
+    'University of Wollongong, Malaysia': 'university-of-wollongong-malaysia-logo.png',
+    'UOW Malaysia': 'university-of-wollongong-malaysia-logo.png',
+    "Taylor's University, Malaysia": 'taylors-university-malaysia-logo.png',
+    "Taylor's University": 'taylors-university-malaysia-logo.png',
+    'Taylors University': 'taylors-university-malaysia-logo.png',
+    'University of Reading Malaysia, (Only UG)': 'university-of-reading-malaysia-logo.png',
+    'University of Reading Malaysia': 'university-of-reading-malaysia-logo.png',
+    'Reading Malaysia': 'university-of-reading-malaysia-logo.png',
+    'Heriot-Watt University, Malaysia Campus': 'heriot-watt-university-malaysia-campus-logo.png',
+    'Heriot-Watt University, Malaysia': 'heriot-watt-university-malaysia-campus-logo.png',
+    'Heriot-Watt Malaysia': 'heriot-watt-university-malaysia-campus-logo.png',
+    'Universiti Utara Malaysia': 'universiti-utara-malaysia-logo.png',
+    'Universiti Utara': 'universiti-utara-malaysia-logo.png',
+    'UUM': 'universiti-utara-malaysia-logo.png',
+    'Swinburne University of Technology, Sarawak': 'swinburne-university-of-technology-sarawak-campus-logo.png',
+    'Swinburne University of Technology, Sarawak Campus': 'swinburne-university-of-technology-sarawak-campus-logo.png',
+    'Swinburne Sarawak': 'swinburne-university-of-technology-sarawak-campus-logo.png',
+    'University of Kuala Lumpur': 'university-of-kuala-lumpur-logo.png',
+    'UniKL': 'university-of-kuala-lumpur-logo.png',
+    'Sunway University, Petaling Jaya': 'sunway-university-petaling-jaya-logo.png',
+    'Sunway University': 'sunway-university-petaling-jaya-logo.png',
+    'Asia Pacific University of Technology and Innovation (APU)': 'asia-pacific-university-logo.png',
+    'Asia Pacific University of Technology And Innovation': 'asia-pacific-university-logo.png',
+    'Asia Pacific University': 'asia-pacific-university-logo.png',
+    'APU': 'asia-pacific-university-logo.png',
+    'Universiti Malaysia Pahang Al-Sultan Abdullah, Pekan': 'universiti-malaysia-pahang-al-sultan-abdullah-logo.png',
+    'Universiti Malaysia Pahang Al-Sultan Abdullah, Pekan District': 'universiti-malaysia-pahang-al-sultan-abdullah-logo.png',
+    'Universiti Malaysia Pahang Al-Sultan Abdullah': 'universiti-malaysia-pahang-al-sultan-abdullah-logo.png',
+    'UMPSA': 'universiti-malaysia-pahang-al-sultan-abdullah-logo.png',
+    'Universiti Tun Abdul Razak': 'universiti-tun-abdul-razak-logo.png',
+    'UNIRAZAK': 'universiti-tun-abdul-razak-logo.png',
+    'Tunku Abdul Rahman University of Management and Technology': 'tunku-abdul-rahman-university-logo.png',
+    'Tunku Abdul Rahman University': 'tunku-abdul-rahman-university-logo.png',
+    'TARUMT': 'tunku-abdul-rahman-university-logo.png',
+    'TAR UMT': 'tunku-abdul-rahman-university-logo.png',
+    'MILA University': 'mila-university-logo.png',
+    'MILA': 'mila-university-logo.png',
+    'City University Malaysia': 'city-university-malaysia-logo.png',
+    'City University': 'city-university-malaysia-logo.png',
+    'Sunway Le Cordon Bleu, Malaysia': 'sunway-le-cordon-bleu-logo.png',
+    'Sunway Le Cordon Bleu': 'sunway-le-cordon-bleu-logo.png',
+    'Le Cordon Bleu Malaysia': 'sunway-le-cordon-bleu-logo.png',
+    'INTI International University': 'inti-international-university-logo.png',
+    'INTI University': 'inti-international-university-logo.png',
+    'INTI': 'inti-international-university-logo.png',
+    'Raffles University, Malaysia Campus': 'raffles-university-logo.png',
+    'Raffles University': 'raffles-university-logo.png',
+    'Raffles College of Higher Education, Malaysia': 'raffles-university-logo.png',
+    'Raffles College of Higher Education': 'raffles-university-logo.png',
+    'Raffles College': 'raffles-university-logo.png',
+    'MDIS Malaysia, Gelang Patah': 'mdis-malaysia-logo.png',
+    'MDIS Malaysia': 'mdis-malaysia-logo.png',
+    'Lincoln University College, Kota Bharu': 'lincoln-university-college-logo.png',
+    'Lincoln University College': 'lincoln-university-college-logo.png',
+    'Lincoln University': 'lincoln-university-college-logo.png',
+    'Asia e University': 'asia-e-university-logo.png',
+    'Alfa University College, Subang Jaya': 'alfa-university-college-logo.png',
+    'Alfa University College': 'alfa-university-college-logo.png',
+    'Alfa University': 'alfa-university-college-logo.png',
+    'Synergy University Malaysia': 'synergy-university-malaysia-logo.png',
+    'Synergy University': 'synergy-university-malaysia-logo.png',
+    'The University of Queensland, Brisbane (CRICOS Code 00025B)': 'uq-logo.png',
+    'University of Western Australia, Perth (CRICOS Code 00126G)': 'uwa-logo.png',
+    'Adelaide University, Adelaide (CRICOS Code 04249J)': 'adelaide-logo.png',
+    'University of Technology Sydney, Sydney (CRICOS Code 00099F)': 'uts-logo.png',
+    'RMIT University, Melbourne (CRICOS Code 00122A)': 'rmit-logo.png',
+    'Macquarie University, Sydney (CRICOS Code 00002J)': 'macquarie-logo.png',
+    'University of Wollongong, Wollongong (CRICOS Code 00102E)': 'wollongong-logo.png',
+    'The University of Newcastle, Newcastle (CRICOS Code 00109J)': 'newcastle-logo.png',
+    'University of Auckland, Auckland': 'auckland-logo.png',
+    'University of Otago, Dunedin': 'otago-logo.png',
+    'University of Waikato, Hamilton': 'waikato-logo.png',
+    'Massey University, Palmerston North': 'massey-logo.png',
+    'Victoria University of Wellington, Wellington': 'victoria-wellington-logo.png',
+    'University of Canterbury, Christchurch': 'canterbury-logo.png',
+    'Lincoln University, Lincoln': 'lincoln-logo.png',
+    'Auckland University of Technology, Auckland': 'aut-logo.png',
+    'Unitec Institute of Technology, Auckland': 'unitec-logo.png',
+    'Otago Polytechnic, Dunedin & Auckland': 'otago-polytechnic-logo.png',
+    'Emlyon Business School': 'emlyon-business-school.png',
+    'Skema Business School, Paris': 'skema-business-school.png',
+    'Skema Business School': 'skema-business-school.png',
+    'SKEMA Business School': 'skema-business-school.png',
+    'SKEMA Business School, Dubai Campus': 'skema-business-school.png',
+    'NEOMA Business School, Rouen': 'neoma-business-school.png',
+    'Excelia Group, La Rochelle': 'excelia-group.png',
+    'Paris School of Business, Paris': 'paris-school-of-business.png',
+    'EM Strasbourg Business School': 'em-strasbourg-business-school.png',
+    'Rennes School of Business, Rennes': 'rennes-school-of-business.png',
+    'Montpellier Business School, Montpellier': 'montpellier-business-school.png',
+    'ICN Business School, Nancy and Paris Campus': 'icn-business-school.png',
+    'ESSCA School of Management, Angers': 'essca-school-of-management.png',
+    'Batterjee Medical College': 'batterjee-medical-college-logo.png',
+    'Batterjee Medical College, Dubai Campus': 'batterjee-medical-college-logo.png',
+    'Istituto Marangoni': 'istituto-marangoni-logo.png',
+    'Istituto Marangoni Fashion and Design School, Milan': 'istituto-marangoni.png',
+    'Istituto Marangoni Fashion and Design School, Dubai': 'istituto-marangoni-logo.png',
+    'Istituto Marangoni, Mumbai, India and Dubai, UAE': 'istituto-marangoni-logo.png',
+    'Webster University Athens': 'webster-university-athens-logo.png',
+    'The American College of Greece': 'the-american-college-of-greece-logo.png',
+    'Luxembourg School of Business': 'luxembourg-school-of-business-logo.png',
+    'Shinawatra University': 'shinawatra-university-logo.png',
+    'Le Cordon Bleu Dusit': 'le-cordon-bleu-dusit-logo.png',
+    'Turiba University': 'turiba-university-logo.png',
+    'Baltic International Academy': 'baltic-international-academy-logo.png',
+    'University of Stirling, RAK Campus': 'university-of-stirling-rak-logo.png',
+    'American University of Ras Al Khaimah': 'american-university-of-ras-al-khaimah-logo.png',
+    'Bath Spa University, Ras Al-Khaimah': 'bath-spa-university-rak-logo.png',
+    'University of Greater Manchester, Ras Al-Khaimah': 'university-of-greater-manchester-rak-logo.png',
+    'Northwood University, RAK Campus': 'northwood-university-rak-logo.png',
+    'Jaipur National University (Only UG)': 'jaipur-national-university-rak-logo.png',
+    'International American University, RAK Campus': 'international-american-university-rak-logo.png',
+    'Whitecliffe College, RAK Campus': 'whitecliffe-college-rak-logo.png',
+    'Royal Roads University': 'royal-roads-university-rak-logo.png',
+    'Ajman University': 'ajman-university-logo.png',
+    'Global University College, Ajman': 'global-university-college-ajman-logo.png',
+    'Success Point College (SPC), Sharjah': 'success-point-college-sharjah-logo.png',
+    'Britts Imperial University College, Sharjah': 'britts-imperial-university-college-logo.png',
+    'Constructor University': 'constructor-university.png',
+    'Steinbeis University, Berlin (Only PG)': 'steinbeis-de.png',
+    'SRH University, Berlin, Hamburg, Leipzig, Dresden, Munich and Heidelberg Campuses': 'srh-berlin-de.png',
+    'HHL Leipzig Graduate School of Management': 'hhl-leipzig-de.png',
+    'SRH Fernhochschule - The Distance Learning University, Riedlingen': 'srh-mobile-de.png',
+    'Northern Institute of Technology Management (NIT), Hamburg': 'nit-hamburg-de.png',
+    'Hamburg University of Technology (TUHH), Hamburg': 'tuhh-de.png',
+    'FOM Hochschule - University of Applied Sciences for Economics and Management, Essen': 'fom-de.png',
+    'EBS University, Wiesbaden': 'ebs-de.png',
+    'International School of Management, Dortmund': 'ism-dortmund.png',
+    'International Business School (IBS), Vienna (Except students from Punjab, Haryana & Kerala)': 'ibs-vienna-logo.png',
+    'University of Sustainability - Charlotte Fresenius Private University': 'university-of-sustainability-charlotte-fresenius-logo.png',
+    'Curtin Mauritius': 'curtin-singapore-logo.png',
+    'Middlesex University, Mauritius Campus': 'middlesex-university-mauritius.png',
+    'Paris School of Technology & Business': 'paris-school-of-business.png',
+    'RMIT University, Vietnam Campus': 'rmit-university-vietnam-logo.png',
+    'RMIT University Vietnam': 'rmit-university-vietnam-logo.png',
+    'RMIT Vietnam': 'rmit-university-vietnam-logo.png',
+    'British University Vietnam, Hung Yen': 'british-university-vietnam-logo.png',
+    'British University Vietnam': 'british-university-vietnam-logo.png',
+    'BUV': 'british-university-vietnam-logo.png',
+    'HCMC University of Economics and Finance (UEF)': 'uef-vietnam-logo.png',
+    'HCMC University of Economics and Finance': 'uef-vietnam-logo.png',
+    'UEF': 'uef-vietnam-logo.png',
+    'Keiser University Vietnam, Hanoi': 'keiser-university-vietnam-logo.png',
+    'Keiser University Vietnam': 'keiser-university-vietnam-logo.png',
+    'University of Nottingham Ningbo China': 'nottingham-ningbo.png',
+    'University of Nottingham Ningbo, China': 'nottingham-ningbo.png',
+    'University of Nottingham Ningbo China in China': 'nottingham-ningbo.png',
+    'City University of Macau': 'city-university-of-macau.png',
+    'United International College, Zhuhai (Only UG)': 'united-international-college-zhuhai-only-ug.png',
+    'United International College, Zhuhai': 'united-international-college-zhuhai-only-ug.png',
+    'United International College': 'united-international-college-zhuhai-only-ug.png',
+    'Technological University of the Shannon: Midlands Midwest': 'technological-university-of-the-shannon.png',
+    'RCSI University of Medicine and Health Sciences': 'rcsi-university-of-medicine.png',
+    'Shannon College of Hotel Management, A college of University of Galway': 'shannon-college.png',
+  };
+
+  // Normalize string for regex parsing (handles escaped quotes like Saint Mary\'s)
+  const cleanNameString = name.replace(/\\'/g, "'");
+  const normalizeForFile = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const cleanedName = cleanNameString.replace(/\s+/g, ' ').trim();
+  
+  // Try manual mapping first
+  const manualFilename = manualMapping[cleanedName];
+  if (manualFilename) {
+    const match = Object.keys(universityLogos).find(key => key.toLowerCase().endsWith(`/${manualFilename.toLowerCase()}`));
+    if (match) return universityLogos[match];
+  }
+
+  // Extract parentheses content (e.g. "(SUNY Poly)" or "(KGI)")
+  let parenContent = '';
+  const parenMatch = cleanedName.match(/\(([^)]+)\)/);
+  if (parenMatch) {
+    parenContent = parenMatch[1].trim();
+  }
+
+  const noParentheses = cleanedName.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  
+  // Clean up branch names or campus descriptors (e.g. "at Frisco", "— Round Rock Campus")
+  const primaryName = noParentheses
+    .split(/\s+at\s+(Frisco|Omaha|Birmingham|Lafayette|Chattanooga|Charlotte|Springs)/i)[0]
+    .split(/\s*—\s*/)[0]
+    .split(/\s*-\s*(Flint|Superior|Eau\s*Claire|La\s*Crosse|Stout)/i)[0]
+    .trim();
+
+  // Acronym matching
+  const getAcronyms = (str: string) => {
+    const cleanStr = str.replace(/[-&,]/g, ' ');
+    const words = cleanStr.split(/\s+/).filter(Boolean);
+    const acronyms: string[] = [];
+    
+    // Acronym of all words (e.g. Southern Methodist University -> SMU)
+    if (words.length >= 2) {
+      acronyms.push(words.map(w => w[0]).join('').toLowerCase());
+    }
+    
+    // Acronym excluding standard small/connective words
+    const filteredWords = words.filter(w => !['of', 'and', 'for', 'in', 'the', 'at', 'on', 'with'].includes(w.toLowerCase()));
+    if (filteredWords.length >= 2 && filteredWords.length !== words.length) {
+      acronyms.push(filteredWords.map(w => w[0]).join('').toLowerCase());
+    }
+    
+    return acronyms;
+  };
+
+  const acronyms = getAcronyms(primaryName);
+  const candidates: string[] = [];
+  
+  // Add direct acronym candidates
+  for (const acr of acronyms) {
+    if (acr.length >= 2) {
+      candidates.push(`${acr}-usa.png`);
+      candidates.push(`${acr}.png`);
+      candidates.push(`${acr}-logo.png`);
+    }
+  }
+
+  // Handle parenthesized acronyms or names (like KGI, SUNY Poly)
+  if (parenContent) {
+    const cleanParen = normalizeForFile(parenContent);
+    const cleanParenNoDash = cleanParen.replace(/-/g, '');
+    const cleanParenNoSuny = cleanParen.replace(/suny/i, '').replace(/^-+|-+$/g, '');
+    candidates.push(`${cleanParen}-usa.png`);
+    candidates.push(`${cleanParen}.png`);
+    candidates.push(`${cleanParenNoDash}-usa.png`);
+    candidates.push(`${cleanParenNoDash}.png`);
+    if (cleanParenNoSuny) {
+      candidates.push(`${cleanParenNoSuny}-usa.png`);
+      candidates.push(`${cleanParenNoSuny}.png`);
+    }
+  }
+
+  // Handle common system prefixes
+  const lowerName = primaryName.toLowerCase();
+  
+  // UMass
+  if (lowerName.includes('university of massachusetts')) {
+    const branch = normalizeForFile(primaryName.replace(/university of massachusetts/i, '').replace(/,/g, ''));
+    if (branch) {
+      candidates.push(`umass${branch}-usa.png`);
+      candidates.push(`umass-${branch}.png`);
+    } else {
+      candidates.push('umass-usa.png');
+    }
+  }
+
+  // Wisconsin (UW)
+  if (lowerName.includes('university of wisconsin')) {
+    const branch = normalizeForFile(primaryName.replace(/university of wisconsin/i, '').replace(/,/g, ''));
+    if (branch) {
+      candidates.push(`uw-${branch}-usa.png`);
+      candidates.push(`uw-${branch}.png`);
+      candidates.push(`uw${branch}-usa.png`);
+    }
+  }
+
+  // Colorado (CU)
+  if (lowerName.includes('university of colorado')) {
+    const branch = normalizeForFile(primaryName.replace(/university of colorado/i, '').replace(/,/g, ''));
+    if (branch) {
+      candidates.push(`cu${branch}-usa.png`);
+      candidates.push(`cu-${branch}-usa.png`);
+      if (branch === 'colorado-springs') {
+        candidates.push('uccs-usa.png');
+      }
+    }
+  }
+
+  // California State University (CSU)
+  if (lowerName.includes('california state university')) {
+    const branch = normalizeForFile(primaryName.replace(/california state university/i, '').replace(/,/g, ''));
+    if (branch) {
+      candidates.push(`csu${branch}-usa.png`);
+      candidates.push(`csu-${branch}-usa.png`);
+      candidates.push(`${branch}-usa.png`);
+      
+      // Handle special naming conventions
+      if (branch === 'los-angeles') candidates.push('calstatela-usa.png');
+      if (branch === 'sacramento') candidates.push('sacstate-usa.png');
+      if (branch === 'stanislaus') candidates.push('stanstate-usa.png');
+    }
+  }
+
+  // University of California (UC)
+  if (lowerName.includes('university of california')) {
+    const branch = normalizeForFile(primaryName.replace(/university of california/i, '').replace(/,/g, '').replace(/extension/i, ''));
+    if (branch) {
+      candidates.push(`uc${branch}-usa.png`);
+      candidates.push(`uc-${branch}-usa.png`);
+      candidates.push(`${branch}-usa.png`);
+      if (lowerName.includes('extension')) {
+        candidates.push(`${branch}-ext-usa.png`);
+        candidates.push(`uc${branch}-ext-usa.png`);
+      }
+    }
+  }
+
+  // State University of New York (SUNY)
+  if (lowerName.includes('state university of new york') || lowerName.includes('suny')) {
+    const place = normalizeForFile(
+      primaryName
+        .replace(/(the\s+)?state\s+university\s+of\s+new\s+york\s+(college\s+)?at\s+/i, '')
+        .replace(/(the\s+)?state\s+university\s+of\s+new\s+york/i, '')
+        .replace(/suny/i, '')
+    );
+    if (place) {
+      candidates.push(`${place}-usa.png`);
+      candidates.push(`suny${place}-usa.png`);
+      candidates.push(`suny-${place}-usa.png`);
+    }
+  }
+
+  // City University of New York (CUNY)
+  if (lowerName.includes('city university of new york') || lowerName.includes('cuny')) {
+    const place = normalizeForFile(primaryName.replace(/city university of new york/i, '').replace(/cuny/i, ''));
+    if (place) {
+      candidates.push(`${place}-usa.png`);
+    }
+  }
+
+  // Handle specific acronym expansions
+  if (lowerName.includes('marquette')) candidates.push('marquette-usa.png');
+  if (lowerName.includes('governors state')) candidates.push('govstate-usa.png');
+  if (lowerName.includes('louisiana state')) candidates.push('lsu-usa.png');
+  if (lowerName.includes('washington state')) candidates.push('wsu-usa.png');
+  if (lowerName.includes('virginia commonwealth')) candidates.push('vcu-usa.png');
+  if (lowerName.includes('new hampshire')) candidates.push('unh-usa.png');
+  if (lowerName.includes('michigan-flint') || lowerName.includes('michigan flint')) candidates.push('umflint-usa.png');
+  if (lowerName.includes('polytechnic university, pomona') || lowerName.includes('poly pomona')) candidates.push('cpp-usa.png');
+  if (lowerName.includes('maryland, baltimore county') || lowerName.includes('maryland baltimore county')) candidates.push('umbc-usa.png');
+  if (lowerName.includes('tennessee at chattanooga') || lowerName.includes('tennessee chattanooga')) candidates.push('utchattanooga-usa.png');
+  if (lowerName.includes('thomas jefferson')) candidates.push('jefferson-usa.png');
+  if (lowerName.includes('oklahoma city')) candidates.push('okcity-usa.png');
+  if (lowerName.includes('south carolina upstate')) candidates.push('uscupstate-usa.png');
+  if (lowerName.includes('louisiana at lafayette')) candidates.push('ullafayette-usa.png');
+  if (lowerName.includes('savannah college of art')) candidates.push('scad-usa.png');
+  if (lowerName.includes('long island university')) {
+    const branch = primaryName.split(',')[1]?.trim() ?? '';
+    if (branch) {
+      candidates.push(`liu${normalizeForFile(branch)}-usa.png`);
+    }
+  }
+
+  // Split on comma to get the primary name part for fallback bases
+  const beforeComma = primaryName.split(',')[0]?.trim() ?? '';
+  const beforeDash = primaryName.split(' - ')[0]?.trim() ?? '';
+
+  // Generate generic file variations
+  const candidateBases = new Set(
+    [cleanedName, noParentheses, beforeComma, beforeDash].map(normalizeForFile).filter(Boolean)
+  );
+
+  candidateBases.forEach((base) => {
+    candidates.push(`${base}-logo.png`);
+    candidates.push(`${base}.png`);
+    candidates.push(`${base}-usa.png`);
+    candidates.push(`${base}-can.png`);
+    candidates.push(`${base}-uk.png`);
+    candidates.push(`${base}-de.png`);
+    candidates.push(`${base}-aus.png`);
+    candidates.push(`${base}-nz.png`);
+    candidates.push(`${base}-fr.png`);
+    candidates.push(`${base}-se.png`);
+    candidates.push(`${base}-fi.png`);
+    candidates.push(`${base}-logo-v2.png`);
+    
+    // Add no-dash variations
+    const noDash = base.replace(/-/g, '');
+    candidates.push(`${noDash}-usa.png`);
+    candidates.push(`${noDash}.png`);
+
+    // Add stripped base candidates
+    const stripped = base
+      .replace(/-(university|college|school|state|system|institute|technology)/g, '')
+      .replace(/-(at|of|in|for|and)/g, '');
+    if (stripped && stripped !== base) {
+      candidates.push(`${stripped}-usa.png`);
+      candidates.push(`${stripped}.png`);
+      candidates.push(`${stripped}-logo.png`);
+      
+      const strippedNoDash = stripped.replace(/-/g, '');
+      candidates.push(`${strippedNoDash}-usa.png`);
+      candidates.push(`${strippedNoDash}.png`);
+    }
+  });
+
+  // Try direct matches in order
+  const logoKeys = Object.keys(universityLogos);
+  for (const cand of candidates) {
+    const match = logoKeys.find(key => key.toLowerCase() === cand.toLowerCase() || key.toLowerCase().endsWith('/' + cand.toLowerCase()));
+    if (match) return universityLogos[match];
+  }
+
+  // Fallback: fuzzy token match on beforeComma
+  const stopWords = new Set([
+    'the', 'of', 'and', 'for', 'in', 'university', 'universities', 'school',
+    'college', 'campus', 'campuses', 'applied', 'sciences', 'institute', 'technology', 'at', 'state', 'system',
+    'pennsylvania', 'maryland', 'texas', 'california', 'florida', 'ohio', 'michigan', 'illinois'
+  ]);
+  const tokens = normalizeForFile(beforeComma)
+    .split('-')
+    .filter((token) => token.length > 2 && !stopWords.has(token));
+
+  if (tokens.length > 0) {
+    const fuzzyAssetKey = logoKeys.find((key) => {
+      const fileBase = key.toLowerCase().split('/').pop()?.replace(/\.(png|jpg|jpeg|svg|webp)$/i, '') ?? '';
+      return tokens.every((token) => fileBase.includes(token));
+    });
+    if (fuzzyAssetKey) return universityLogos[fuzzyAssetKey];
+  }
+
+  // Second level fallback: acronym contains in filename
+  for (const acr of acronyms) {
+    if (acr.length >= 2) {
+      const acronymMatch = logoKeys.find(key => {
+        const fileBase = key.toLowerCase().split('/').pop()?.replace(/\.(png|jpg|jpeg|svg|webp)$/i, '') ?? '';
+        return fileBase === acr || fileBase.startsWith(`${acr}-`);
+      });
+      if (acronymMatch) return universityLogos[acronymMatch];
+    }
+  }
+
+  return undefined;
+}
+
+function getUniversityLogo(university: UniversityItem): string | undefined {
+  if (university.logoSrc) {
+    const filename = university.logoSrc.split('/').pop();
+    if (filename) {
+      const match = Object.keys(universityLogos).find(key => key.toLowerCase().endsWith(`/${filename.toLowerCase()}`));
+      if (match) return universityLogos[match];
+    }
+  }
+  return getUniversityAssetByName(university.name);
+}
+
+
 const usaDropdownUniversities: UniversityItem[] = [
   { name: 'University of Connecticut', countrySlug: 'usa', countryName: 'USA', location: 'Storrs Campus', website: 'uconn.edu/', logoSrc: '/universities/uconn.png' },
   { name: 'Manipal Academy of Higher Education & American University of Antigua', countrySlug: 'usa', countryName: 'USA', location: 'Dublin, Ohio and Antigua', website: 'https://go.auamed.org/india', logoSrc: '/universities/mahe-aua.png' },
@@ -263,13 +1122,7 @@ const usaDropdownUniversities: UniversityItem[] = [
     location: 'Abilene, Texas (Only UG)',
     website: 'https://mcm.edu/',
   },
-  {
-    name: 'Care Hope College',
-    countrySlug: 'usa',
-    countryName: 'USA',
-    location: 'Jupiter, Florida (Only UG)',
-    website: 'https://www.carehope.edu/',
-  },
+
   {
     name: 'Lewis University',
     countrySlug: 'usa',
@@ -2176,6 +3029,15 @@ const canadaDropdownUniversities: UniversityItem[] = [
     ranking: 'Popular',
   },
   {
+    name: 'Northeastern University',
+    countrySlug: 'canada',
+    countryName: 'Canada',
+    location: 'Toronto (Ontario) and Vancouver Campus',
+    website: 'https://www.northeastern.edu/',
+    ranking: 'Popular',
+    applyOnly: true,
+  },
+  {
     name: 'University of Alberta',
     countrySlug: 'canada',
     countryName: 'Canada',
@@ -2226,6 +3088,13 @@ const canadaDropdownUniversities: UniversityItem[] = [
     countryName: 'Canada',
     location: 'Toronto, Ontario',
     website: 'https://www.continue.yorku.ca',
+  },
+  {
+    name: 'Algoma University, Sault Ste. Marie, Ontario (Except South Asian Students)',
+    countrySlug: 'canada',
+    countryName: 'Canada',
+    location: 'Sault Ste. Marie, Ontario',
+    website: 'https://algomau.ca/',
   },
   {
     name: 'University of Victoria in Partnership with Kaplan',
@@ -3006,12 +3875,14 @@ function toUniversityItem(university: unknown, countrySlug: string, countryName:
       ranking?: unknown;
       location?: unknown;
       website?: unknown;
+      logoSrc?: unknown;
       applyOnly?: unknown;
     };
     const maybeName = u.name;
     const maybeRanking = u.ranking;
     const maybeLocation = u.location;
     const maybeWebsite = u.website;
+    const maybeLogoSrc = u.logoSrc;
     const maybeApplyOnly = u.applyOnly;
     return {
       name: typeof maybeName === 'string' ? maybeName : 'University',
@@ -3020,7 +3891,7 @@ function toUniversityItem(university: unknown, countrySlug: string, countryName:
       countryName,
       location: typeof maybeLocation === 'string' ? maybeLocation : undefined,
       website: typeof maybeWebsite === 'string' ? maybeWebsite : undefined,
-      logoSrc: undefined,
+      logoSrc: typeof maybeLogoSrc === 'string' ? maybeLogoSrc : undefined,
       applyOnly: maybeApplyOnly === true ? true : undefined,
     };
   }
@@ -3142,6 +4013,7 @@ export default function Universities() {
             <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card p-5 shadow-lg md:p-6">
               <h2 className="text-center text-2xl font-semibold text-foreground">Select Country</h2>
               <select
+                aria-label="Select Country"
                 value={selectedCountrySlug}
                 onChange={(event) => handleCountryChange(event.target.value)}
                 className="mt-4 h-12 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -3189,9 +4061,9 @@ export default function Universities() {
                     className="flex h-full min-h-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm"
                   >
                     <div className="flex h-20 shrink-0 items-center justify-center rounded-xl bg-background px-2">
-                      {featuredUniversityMeta[university.name]?.logoSrc || university.logoSrc ? (
+                      {getUniversityLogo(university) ? (
                         <img
-                          src={university.logoSrc ?? featuredUniversityMeta[university.name]?.logoSrc}
+                          src={getUniversityLogo(university)!}
                           alt={`${university.name} logo`}
                           className="h-14 max-h-full w-full object-contain"
                           loading="lazy"
@@ -3232,24 +4104,9 @@ export default function Universities() {
                       </div>
 
                       <div className="mt-auto shrink-0 pt-4">
-                        {university.applyOnly ? (
-                          <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                            <Link to="/apply">Apply Now</Link>
-                          </Button>
-                        ) : (
-                          <div className="flex gap-2">
-                            <Button
-                              asChild
-                              variant="outline"
-                              className="flex-1 border-primary/30 text-primary hover:bg-primary/5"
-                            >
-                              <Link to={`/destinations/${university.countrySlug}`}>Know More</Link>
-                            </Button>
-                            <Button asChild className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90">
-                              <Link to="/apply">Apply Now</Link>
-                            </Button>
-                          </div>
-                        )}
+                        <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                          <Link to="/apply">Apply Now</Link>
+                        </Button>
                       </div>
                     </div>
                   </article>

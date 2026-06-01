@@ -201,6 +201,22 @@ export const asiaCountries: AsiaCountry[] = [
   },
 ];
 
+const flagCodes: Record<string, string> = {
+  Singapore: 'sg',
+  Malaysia: 'my',
+  UAE: 'ae',
+  Japan: 'jp',
+  Mauritius: 'mu',
+  Vietnam: 'vn',
+  China: 'cn',
+  'South Korea': 'kr',
+  Indonesia: 'id',
+  'Sri Lanka': 'lk',
+  'Saudi Arabia': 'sa',
+  Kazakhstan: 'kz',
+  Thailand: 'th',
+};
+
 export default function AsiaCountries() {
   const getCountryId = (name: string) =>
     `asia-country-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -262,7 +278,15 @@ export default function AsiaCountries() {
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="text-4xl">{country.flag}</span>
+                  {flagCodes[country.name] ? (
+                    <img
+                      src={`https://flagcdn.com/w80/${flagCodes[country.name]}.png`}
+                      alt={`${country.name} flag`}
+                      className="w-10 h-7 object-cover rounded shadow-sm border border-border shrink-0"
+                    />
+                  ) : (
+                    <span className="text-4xl">{country.flag}</span>
+                  )}
                   <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground">
                     {country.name}
                   </h3>

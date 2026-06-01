@@ -1,40 +1,21 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import MbbsOurServicesSidebar from '@/components/mbbs/MbbsOurServicesSidebar';
-import heroStudent from '@/assets/hero-student.png';
+import bukharaUniversityImg from '@/assets/countries/bukhara-state-medical-institute.png';
+import tashkentUniversityImg from '@/assets/countries/tashkent-medical-academy.png';
 
-function UzbekistanMbbsHero() {
-  return (
-    <div className="relative min-h-[300px] overflow-hidden rounded-2xl border border-border/80 bg-white shadow-sm sm:min-h-[360px] lg:min-h-[400px]">
-      {/* Thin grey ring around the composition */}
-      <div
-        className="pointer-events-none absolute left-1/2 top-[48%] h-[min(78vw,320px)] w-[min(92%,480px)] max-h-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-muted-foreground/30 sm:h-[300px] sm:w-[300px] md:h-[320px] md:w-[320px] lg:h-[340px] lg:w-[340px]"
-        aria-hidden
-      />
-      {/* Red C-shaped arc */}
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[min(70vw,260px)] w-[min(70vw,260px)] rounded-full border-[14px] border-red-600 border-b-transparent border-l-transparent sm:h-[260px] sm:w-[260px] sm:border-[16px] md:h-[280px] md:w-[280px]"
-        style={{ transform: 'translate(-50%, -44%) rotate(-38deg)' }}
-        aria-hidden
-      />
-      <img
-        src={heroStudent}
-        alt="Student with books"
-        className="absolute bottom-0 left-1/2 z-[1] h-[min(220px,58%)] w-auto max-w-[min(90%,320px)] -translate-x-1/2 object-contain object-bottom sm:h-[min(250px,62%)] md:h-[min(280px,65%)]"
-        loading="eager"
-        decoding="async"
-        width={320}
-        height={400}
-      />
-      <div className="relative z-[2] flex flex-col items-center px-4 pt-6 text-center sm:pt-8 md:pt-10">
-        <p className="font-serif text-xl italic text-foreground sm:text-2xl md:text-3xl">Study</p>
-        <p className="font-sans text-4xl font-bold leading-none tracking-tight text-red-600 sm:text-5xl md:text-6xl lg:text-7xl">MBBS</p>
-        <p className="mt-1 font-sans text-sm text-foreground sm:text-base">In Top Colleges of</p>
-        <p className="mt-0.5 font-sans text-2xl font-bold tracking-tight text-gold sm:text-3xl md:text-4xl">UZBEKISTAN</p>
-      </div>
-    </div>
-  );
-}
+const uzbekistanUniversities = [
+  {
+    name: 'Tashkent Medical Academy (TMA)',
+    image: tashkentUniversityImg,
+    alt: 'Tashkent Medical Academy campus building',
+  },
+  {
+    name: 'Bukhara State Medical Institute (BSMI)',
+    image: bukharaUniversityImg,
+    alt: 'Bukhara State Medical Institute main building',
+  },
+] as const;
 
 const uzbekistanMbbsIntroParagraphs = [
   'If you are looking to study MBBS Abroad then MBBS in Uzbekistan is worth considering.',
@@ -84,6 +65,32 @@ function UzbekistanMbbsPartnersSection() {
   );
 }
 
+function UzbekistanMbbsUniversitiesSection() {
+  return (
+    <div className="min-w-0 w-full bg-background">
+      <h1 className="mb-8 text-center font-serif text-3xl font-bold uppercase tracking-[0.2em] text-black dark:text-white md:mb-10 md:text-4xl lg:text-5xl">
+        UZBEKISTAN
+      </h1>
+      <div className="grid gap-8 sm:grid-cols-2 sm:gap-6 lg:gap-8">
+        {uzbekistanUniversities.map((uni) => (
+          <article key={uni.name} className="flex flex-col">
+            <h2 className="mb-3 text-center font-serif text-lg font-bold leading-snug text-foreground md:text-xl">{uni.name}</h2>
+            <div className="overflow-hidden rounded-2xl border border-border/80 bg-muted/30 shadow-sm">
+              <img
+                src={uni.image}
+                alt={uni.alt}
+                className="aspect-[4/3] h-auto w-full object-cover object-center"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function MbbsUzbekistan() {
   return (
     <div className="min-h-screen bg-background">
@@ -91,12 +98,7 @@ export default function MbbsUzbekistan() {
       <main className="pb-16 pt-8 md:pb-24 md:pt-12">
         <div className="container-custom">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-10">
-            <div className="min-w-0 w-full bg-background">
-              <h1 className="mb-8 text-center font-serif text-3xl font-bold uppercase tracking-[0.2em] text-black dark:text-white md:mb-10 md:text-4xl lg:text-5xl">
-                UZBEKISTAN
-              </h1>
-              <UzbekistanMbbsHero />
-            </div>
+            <UzbekistanMbbsUniversitiesSection />
             <MbbsOurServicesSidebar activePath="/mbbs/uzbekistan" />
           </div>
           <UzbekistanMbbsIntroSection />

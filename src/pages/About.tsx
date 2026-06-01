@@ -3,39 +3,14 @@ import Footer from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { CheckCircle, Award, Users, Target, Heart, Lightbulb, ArrowRight } from 'lucide-react';
+import visionMissionImg from '@/assets/about-vision-mission.png';
 
-const team = [
-  {
-    name: 'Dr. Suresh Mehta',
-    role: 'Founder & CEO',
-    image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop',
-    bio: '20+ years in international education',
-  },
-  {
-    name: 'Anita Sharma',
-    role: 'Head of Counseling',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop',
-    bio: 'Certified ICEF counselor',
-  },
-  {
-    name: 'Rajesh Kumar',
-    role: 'Visa Specialist',
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop',
-    bio: '15+ years visa expertise',
-  },
-  {
-    name: 'Priya Verma',
-    role: 'IELTS Coach',
-    image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop',
-    bio: 'British Council certified',
-  },
-];
 
 const achievements = [
-  { number: '15+', label: 'Years Experience' },
-  { number: '10,000+', label: 'Students Placed' },
-  { number: '500+', label: 'University Partners' },
-  { number: '50+', label: 'Countries Covered' },
+  { number: '8+', label: 'Years Experience' },
+  { number: '1,800+', label: 'Students Placed' },
+  { number: '150+', label: 'University Partners' },
+  { number: '25+', label: 'Countries Covered' },
 ];
 
 export default function About() {
@@ -56,7 +31,7 @@ export default function About() {
               </h1>
               <p className="text-white/80 text-lg md:text-xl">
                 Swara Overseas has been a trusted partner for students worldwide,
-                helping them achieve their dreams of international education since 2009.
+                helping them achieve their dreams of international education since 2019.
               </p>
             </div>
           </div>
@@ -74,7 +49,7 @@ export default function About() {
                   A Legacy of Excellence in Education
                 </h2>
                 <p className="text-muted-foreground mb-4">
-                  Founded in 2009, Swara Overseas began with a simple mission: to make
+                  Founded in 2019, Swara Overseas began with a simple mission: to make
                   quality international education accessible to every aspiring student.
                   What started as a small consultancy has grown into one of the most
                   trusted names in overseas education.
@@ -101,7 +76,7 @@ export default function About() {
                   className="rounded-2xl shadow-xl"
                 />
                 <div className="absolute -bottom-6 -left-6 bg-primary text-white p-6 rounded-xl shadow-lg">
-                  <p className="font-serif text-4xl font-bold">15+</p>
+                  <p className="font-serif text-4xl font-bold">8+</p>
                   <p className="text-white/80">Years of Trust</p>
                 </div>
               </div>
@@ -112,26 +87,39 @@ export default function About() {
         {/* Vision & Mission */}
         <section className="section-padding bg-cream">
           <div className="container-custom">
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-white rounded-2xl p-8 shadow-lg">
-                <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                  <Target className="h-8 w-8 text-primary" />
+            <div className="grid lg:grid-cols-12 gap-12 items-center">
+              {/* Left Column - Generated Image */}
+              <div className="lg:col-span-5">
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl h-[450px] lg:h-[580px] group">
+                  <img
+                    src={visionMissionImg}
+                    alt="Swara Overseas Vision and Mission"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent pointer-events-none" />
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-foreground mb-4">Our Vision</h3>
-                <p className="text-muted-foreground">
-                  To become a trusted global partner in shaping students’ international education journeys by providing transparent, ethical, and personalized visa guidance.
-                </p>
               </div>
-              <div className="bg-white rounded-2xl p-8 shadow-lg">
-                <div className="w-16 h-16 bg-gold/10 rounded-xl flex items-center justify-center mb-6">
-                  <Heart className="h-8 w-8 text-gold" />
+
+              {/* Right Column - Vertically Aligned Cards */}
+              <div className="lg:col-span-7 space-y-8">
+                <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                  <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                    <Target className="h-8 w-8 text-primary" />
+                  </div>
+                  <h3 className="font-serif text-2xl font-bold text-foreground mb-4">Our Vision</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    To empower the next generation of global leaders by providing comprehensive and personalised study abroad guidance.
+                  </p>
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-foreground mb-4">Our Mission</h3>
-                <p className="text-muted-foreground">
-
-                  Our mission is to guide students with honest, transparent, and personalized visa solutions, helping them achieve their global education dreams with confidence and ease. We are committed to empowering students by providing reliable guidance, ethical visa services, and end-to-end support for successful international education journeys. Our mission is to simplify the student visa process and support every student in building a successful future through quality international education and to deliver trustworthy and ethical student visa services, ensuring every student receives accurate guidance and the best opportunities worldwide.
-
-                </p>
+                <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                  <div className="w-16 h-16 bg-gold/10 rounded-xl flex items-center justify-center mb-6">
+                    <Heart className="h-8 w-8 text-gold" />
+                  </div>
+                  <h3 className="font-serif text-2xl font-bold text-foreground mb-4">Our Mission</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    To assist students in identifying the best program and institution that matches their academic and personal goals, and guide them through the application and visa process. We strive to provide students with the tools, resources, and information they need to make informed decisions about studying abroad. We aim to help students with the best study abroad counselling to not only succeed academically but also develop intercultural competencies, skills, and experiences that will benefit them in their future careers and as global citizens.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -169,35 +157,6 @@ export default function About() {
           </div>
         </section>
 
-        {/* Team Section */}
-        <section className="section-padding bg-cream">
-          <div className="container-custom">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="inline-block text-gold font-semibold mb-4 tracking-wider uppercase">
-                Meet Our Team
-              </span>
-              <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground">
-                Expert Counselors at Your Service
-              </h2>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {team.map((member) => (
-                <div key={member.name} className="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-64 object-cover"
-                  />
-                  <div className="p-6 text-center">
-                    <h3 className="font-serif text-xl font-bold text-foreground">{member.name}</h3>
-                    <p className="text-primary font-medium text-sm">{member.role}</p>
-                    <p className="text-muted-foreground text-sm mt-2">{member.bio}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* CTA */}
         <section className="py-20 bg-hero-gradient">

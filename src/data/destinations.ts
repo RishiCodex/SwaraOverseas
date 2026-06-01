@@ -7,6 +7,8 @@ export interface University {
   location?: string;
   /** Optional admissions / program link shown on destination and Universities pages when provided */
   website?: string;
+  /** Optional university logo path used on destination and Universities listing cards */
+  logoSrc?: string;
   /** When true, Universities listing shows only Apply Now (no Know More). */
   applyOnly?: boolean;
 }
@@ -50,6 +52,7 @@ export const EUROPE_COUNTRY_DETAIL_SLUGS = new Set<string>([
   'france',
   'netherlands',
   'sweden',
+  'ireland',
   'austria',
   'denmark',
   'finland',
@@ -90,16 +93,76 @@ export const destinations: DestinationData[] = [
       'Opportunities for Research, Teaching & Graduate Assistantships',
     ],
     universities: [
-      { name: 'University of Connecticut', ranking: 'Public Ivy', description: 'Storrs, Connecticut (Public Ivy).', programs: ['Undergraduate', 'Postgraduate', 'Research', 'STEM'] },
-      { name: 'Manipal Academy of Higher Education & American University of Antigua', ranking: 'Twinning', description: 'Udupi, India and Antigua and Barbuda (Twinning).', programs: ['Medicine', 'Health Sciences', 'Pathway', 'International Transfer'] },
-      { name: 'Johns Hopkins University', ranking: 'Top Ranked', description: 'Baltimore, Maryland (School of Engineering - Only PG).', programs: ['Engineering', 'Postgraduate', 'Technology', 'Research'] },
-      { name: 'Arizona State University', ranking: 'Multi Campus', description: 'Phoenix (Arizona) & Los Angeles (California) Campus.', programs: ['Engineering', 'Business', 'Computer Science', 'Data Science'] },
-      { name: 'University of Massachusetts Amherst', ranking: 'Masters Programs', description: 'Amherst, Massachusetts (Masters Programs).', programs: ['MS', 'Business Analytics', 'Engineering', 'Computer Science'] },
-      { name: 'Chitkara University & Arizona State University', ranking: 'Academic Pathway', description: 'Chandigarh, India and Tempe, Arizona.', programs: ['Pathway', 'Undergraduate', 'Engineering', 'Business'] },
-      { name: 'University of California, Riverside', ranking: 'Graduate Focus', description: 'Riverside, California (Graduate Business Programs & College of Engineering and UCR Extensions).', programs: ['Graduate Business', 'Engineering', 'Extension', 'Career Programs'] },
-      { name: 'Virginia Tech Language and Culture Institute', ranking: 'UG & PG Pathways', description: 'Blacksburg, Virginia (UG and PG Pathways).', programs: ['Language Pathway', 'Undergraduate', 'Postgraduate', 'Academic Prep'] },
-      { name: 'The University of Tennessee', ranking: 'State University', description: 'A leading public university with strong academics and research opportunities.', programs: ['Engineering', 'Business', 'Sciences', 'Agriculture'] },
-      { name: 'University of South Florida', ranking: 'Only UG', description: 'Tampa, Florida (Only UG).', programs: ['Undergraduate', 'Business', 'Health', 'STEM'] },
+      {
+        name: 'University of Connecticut',
+        ranking: 'Public Ivy',
+        description: 'Storrs, Connecticut (Public Ivy).',
+        programs: ['Undergraduate', 'Postgraduate', 'Research', 'STEM'],
+        logoSrc: '/universities/uconn.png'
+      },
+      {
+        name: 'Manipal Academy of Higher Education & American University of Antigua',
+        ranking: 'Twinning',
+        description: 'Udupi, India and Antigua and Barbuda (Twinning).',
+        programs: ['Medicine', 'Health Sciences', 'Pathway', 'International Transfer'],
+        logoSrc: '/universities/mahe-aua.png'
+      },
+      {
+        name: 'Northeastern University',
+        ranking: 'Popular',
+        description: 'Northeastern University',
+        programs: ['Undergraduate', 'Postgraduate', 'STEM', 'Co-op'],
+        logoSrc: '/universities/northeastern-can.png'
+      },
+      {
+        name: 'Johns Hopkins University',
+        ranking: 'Only PG',
+        description: 'Baltimore, Maryland (School of Engineering - Only PG).',
+        programs: ['Engineering', 'Postgraduate', 'Technology', 'Research'],
+        logoSrc: '/universities/johns-hopkins.png'
+      },
+      {
+        name: 'Arizona State University',
+        ranking: 'Popular',
+        description: 'Phoenix (Arizona) & Los Angeles (California) Campus.',
+        programs: ['Engineering', 'Business', 'Computer Science', 'Data Science'],
+        logoSrc: '/universities/arizona-state.png'
+      },
+      {
+        name: 'University of Massachusetts Amherst',
+        ranking: 'Masters Programs',
+        description: 'Amherst, Massachusetts (Masters Programs).',
+        programs: ['MS', 'Business Analytics', 'Engineering', 'Computer Science'],
+        logoSrc: '/universities/umass-amherst.png'
+      },
+      {
+        name: 'Chitkara University & Arizona State University',
+        ranking: 'Academic Pathway',
+        description: 'Chandigarh, India and Tempe, Arizona.',
+        programs: ['Pathway', 'Undergraduate', 'Engineering', 'Business'],
+        logoSrc: '/universities/chitkara-asu.png'
+      },
+      {
+        name: 'University of California, Riverside',
+        ranking: 'Graduate Focus',
+        description: 'Riverside, California (Graduate Business Programs & College of Engineering and UCR Extensions).',
+        programs: ['Graduate Business', 'Engineering', 'Extension', 'Career Programs'],
+        logoSrc: '/universities/ucr.png'
+      },
+      {
+        name: 'Virginia Tech Language and Culture Institute',
+        ranking: 'UG & PG Pathways',
+        description: 'Blacksburg, Virginia (UG and PG Pathways).',
+        programs: ['Language Pathway', 'Undergraduate', 'Postgraduate', 'Academic Prep'],
+        logoSrc: '/universities/virginia-tech.png'
+      },
+      {
+        name: 'University of South Florida',
+        ranking: 'Only UG',
+        description: 'Tampa, Florida (Only UG).',
+        programs: ['Undergraduate', 'Business', 'Health', 'STEM'],
+        logoSrc: '/universities/usf.png'
+      },
     ],
     quickFacts: [
       { label: 'Language', value: 'English' },
@@ -131,146 +194,146 @@ export const destinations: DestinationData[] = [
     universities: [
       { name: 'University of Bristol', ranking: 'Popular', description: 'Bristol, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bristol.ac.uk' },
       { name: 'University of Birmingham', ranking: 'Popular', description: 'Birmingham, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.birmingham.ac.uk' },
-      { name: 'University of Glasgow', ranking: 'Popular', description: 'Glasgow, Scotland.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.gla.ac.uk' },
+      { name: 'University of Glasgow', ranking: 'Popular', description: 'Glasgow, Scotland.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.gla.ac.uk', logoSrc: '/universities/university-of-glasgow-uk.png' },
       { name: 'University of Leeds', ranking: 'Popular', description: 'Leeds, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.leeds.ac.uk' },
       { name: 'University of Southampton', ranking: 'Popular', description: 'Southampton, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.southampton.ac.uk' },
-      { name: 'The University of Sheffield', ranking: 'Popular', description: 'Sheffield, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.sheffield.ac.uk' },
-      { name: 'Durham University', ranking: 'Popular', description: 'Durham, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.dur.ac.uk' },
-      { name: 'University of Nottingham', ranking: 'Popular', description: 'Nottingham, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.nottingham.ac.uk' },
-      { name: 'Queen Mary University of London', ranking: 'Popular', description: 'London, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.qmul.ac.uk' },
-      { name: 'University of Bath', ranking: 'Popular', description: 'Bath, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bath.ac.uk' },
-      { name: 'Newcastle University', ranking: 'Popular', description: 'Newcastle upon Tyne, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.ncl.ac.uk' },
-      { name: 'University of Liverpool', ranking: 'Popular', description: 'Liverpool, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.liv.ac.uk' },
-      { name: 'University of Exeter', ranking: 'Popular', description: 'Exeter, England — Streatham, St. Luke\'s & Penryn Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.exeter.ac.uk' },
-      { name: 'Lancaster University', ranking: 'Popular', description: 'Lancaster, England — Bailrigg Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lancaster.ac.uk' },
-      { name: 'University of York', ranking: 'Popular', description: 'York, England — York Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.york.ac.uk' },
-      { name: 'Cardiff University', ranking: 'Popular', description: 'Cardiff, Wales — Cathays Park, Heath Park', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.cardiff.ac.uk' },
-      { name: 'University of Reading', ranking: 'Popular', description: 'Reading, England — Whiteknights, London Road...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.reading.ac.uk' },
-      { name: 'Queen\'s University Belfast', ranking: 'Popular', description: 'Belfast, Northern Ireland — Belfast, Northern Ireland', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.qub.ac.uk' },
-      { name: 'Cranfield University', ranking: 'Popular', description: 'Cranfield, England — Bedfordshire', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.cranfield.ac.uk' },
-      { name: 'Loughborough University', ranking: 'Popular', description: 'Loughborough & London,... — Loughborough & London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lboro.ac.uk' },
-      { name: 'University of Strathclyde, Glasgow', ranking: 'Popular', description: 'Glasgow, Scotland — Glasgow Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.strath.ac.uk' },
-      { name: 'University of Aberdeen', ranking: 'Popular', description: 'Aberdeen, Scotland — Old Aberdeen and Foresterhill', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.abdn.ac.uk' },
-      { name: 'University of Surrey', ranking: 'Popular', description: 'Guildford, England — Guildford, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.surrey.ac.uk' },
-      { name: 'University of Sussex', ranking: 'Popular', description: 'Brighton, England — Brighton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.sussex.ac.uk' },
-      { name: 'Heriot Watt University', ranking: 'Popular', description: 'Edinburgh, Scotland — Edinburgh Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hw.ac.uk' },
-      { name: 'Swansea University', ranking: 'Popular', description: 'Swansea, Wales — Singleton Park, Bay, Swansea, Wales', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.swansea.ac.uk' },
-      { name: 'City St George\'s, University of London', ranking: 'Popular', description: 'London, England — Clerkenwell (Northampton Square)...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.citystgeorges.ac.uk' },
-      { name: 'University of Leicester', ranking: 'Popular', description: 'Leicester, England — Leicester', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.le.ac.uk' },
-      { name: 'Oxford Brookes University', ranking: 'Popular', description: 'Oxford, England — Headington, Harcourt Hill Campus...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.brookes.ac.uk' },
-      { name: 'University of East Anglia', ranking: 'Popular', description: 'Norwich, England — Norwich', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uea.ac.uk' },
-      { name: 'Brunel University of London', ranking: 'Popular', description: 'London, England — Uxbridge', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.brunel.ac.uk' },
-      { name: 'Aston University, Birmingham, England', ranking: 'Popular', description: 'Birmingham, England — Birmingham and London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.aston.ac.uk' },
-      { name: 'Aston University, London, England', ranking: 'Popular', description: 'London, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.aston.ac.uk/london/' },
-      { name: 'University of Kent', ranking: 'Popular', description: 'Canterbury, England — Canterbury & Medway', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.kent.ac.uk' },
-      { name: 'University of Dundee', ranking: 'Popular', description: 'Dundee, Scotland — City, Ninewells, Kirkcaldy Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.dundee.ac.uk' },
-      { name: 'University of Essex', ranking: 'Popular', description: 'Colchester, England — Colchester, Southend and Loughton', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'www.essex.ac.uk/about/colches...' },
-      { name: 'Royal Holloway, University of London', ranking: 'Popular', description: 'Egham, England — Egham, Surrey', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.royalholloway.ac.uk' },
-      { name: 'SOAS University of London', ranking: 'Popular', description: 'London, England — Bloomsbury, London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.soas.ac.uk' },
+      { name: 'The University of Sheffield', ranking: 'Popular', description: 'Sheffield, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.sheffield.ac.uk', logoSrc: '/universities/university-of-sheffield-uk.png' },
+      { name: 'Durham University', ranking: 'Popular', description: 'Durham, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.dur.ac.uk', logoSrc: '/universities/durham-university-uk.png' },
+      { name: 'University of Nottingham', ranking: 'Popular', description: 'Nottingham, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.nottingham.ac.uk', logoSrc: '/universities/university-of-nottingham-uk.png' },
+      { name: 'Queen Mary University of London', ranking: 'Popular', description: 'London, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.qmul.ac.uk', logoSrc: '/universities/queen-mary-london.png' },
+      { name: 'University of Bath', ranking: 'Popular', description: 'Bath, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bath.ac.uk', logoSrc: '/universities/university-of-bath-uk.png' },
+      { name: 'Newcastle University', ranking: 'Popular', description: 'Newcastle upon Tyne, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.ncl.ac.uk', logoSrc: '/universities/newcastle-university-uk.png' },
+      { name: 'University of Liverpool', ranking: 'Popular', description: 'Liverpool, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.liv.ac.uk', logoSrc: '/universities/university-of-liverpool-uk.png' },
+      { name: 'University of Exeter', ranking: 'Popular', description: 'Exeter, England — Streatham, St. Luke\'s & Penryn Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.exeter.ac.uk', logoSrc: '/universities/university-of-exeter-uk.png' },
+      { name: 'Lancaster University', ranking: 'Popular', description: 'Lancaster, England — Bailrigg Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lancaster.ac.uk', logoSrc: '/universities/lancaster-university-uk.png' },
+      { name: 'University of York', ranking: 'Popular', description: 'York, England — York Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.york.ac.uk', logoSrc: '/universities/university-of-york-uk.png' },
+      { name: 'Cardiff University', ranking: 'Popular', description: 'Cardiff, Wales — Cathays Park, Heath Park', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.cardiff.ac.uk', logoSrc: '/universities/cardiff-university-uk.png' },
+      { name: 'University of Reading', ranking: 'Popular', description: 'Reading, England — Whiteknights, London Road...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.reading.ac.uk', logoSrc: '/universities/university-of-reading-uk.png' },
+      { name: 'Queen\'s University Belfast', ranking: 'Popular', description: 'Belfast, Northern Ireland — Belfast, Northern Ireland', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.qub.ac.uk', logoSrc: '/universities/queens-university-belfast-uk.png' },
+      { name: 'Cranfield University', ranking: 'Popular', description: 'Cranfield, England — Bedfordshire', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.cranfield.ac.uk', logoSrc: '/universities/cranfield-university-uk.png' },
+      { name: 'Loughborough University', ranking: 'Popular', description: 'Loughborough & London,... — Loughborough & London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lboro.ac.uk', logoSrc: '/universities/loughborough-university-uk.png' },
+      { name: 'University of Strathclyde, Glasgow', ranking: 'Popular', description: 'Glasgow, Scotland — Glasgow Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.strath.ac.uk', logoSrc: '/universities/university-of-strathclyde-uk.png' },
+      { name: 'University of Aberdeen', ranking: 'Popular', description: 'Aberdeen, Scotland — Old Aberdeen and Foresterhill', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.abdn.ac.uk', logoSrc: '/universities/university-of-aberdeen-uk.png' },
+      { name: 'University of Surrey', ranking: 'Popular', description: 'Guildford, England — Guildford, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.surrey.ac.uk', logoSrc: '/universities/university-of-surrey-uk.png' },
+      { name: 'University of Sussex', ranking: 'Popular', description: 'Brighton, England — Brighton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.sussex.ac.uk', logoSrc: '/universities/university-of-sussex-uk.png' },
+      { name: 'Heriot Watt University', ranking: 'Popular', description: 'Edinburgh, Scotland — Edinburgh Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hw.ac.uk', logoSrc: '/universities/heriot-watt-university-uk.png' },
+      { name: 'Swansea University', ranking: 'Popular', description: 'Swansea, Wales — Singleton Park, Bay, Swansea, Wales', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.swansea.ac.uk', logoSrc: '/universities/swansea-university-uk.png' },
+      { name: 'City St George\'s, University of London', ranking: 'Popular', description: 'London, England — Clerkenwell (Northampton Square)...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.citystgeorges.ac.uk', logoSrc: '/universities/city-st-georges-university-of-london-uk.png' },
+      { name: 'University of Leicester', ranking: 'Popular', description: 'Leicester, England — Leicester', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.le.ac.uk', logoSrc: '/universities/university-of-leicester-uk.png' },
+      { name: 'Oxford Brookes University', ranking: 'Popular', description: 'Oxford, England — Headington, Harcourt Hill Campus...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.brookes.ac.uk', logoSrc: '/universities/oxford-brookes-university-uk.png' },
+      { name: 'University of East Anglia', ranking: 'Popular', description: 'Norwich, England — Norwich', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uea.ac.uk', logoSrc: '/universities/university-of-east-anglia-uk.png' },
+      { name: 'Brunel University of London', ranking: 'Popular', description: 'London, England — Uxbridge', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.brunel.ac.uk', logoSrc: '/universities/brunel-university-of-london-uk.png' },
+      { name: 'Aston University, Birmingham, England', ranking: 'Popular', description: 'Birmingham, England — Birmingham and London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.aston.ac.uk', logoSrc: '/universities/aston-university-uk.png' },
+      { name: 'Aston University, London, England', ranking: 'Popular', description: 'London, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.aston.ac.uk/london/', logoSrc: '/universities/aston-university-uk.png' },
+      { name: 'University of Kent', ranking: 'Popular', description: 'Canterbury, England — Canterbury & Medway', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.kent.ac.uk', logoSrc: '/universities/university-of-kent-uk.png' },
+      { name: 'University of Dundee', ranking: 'Popular', description: 'Dundee, Scotland — City, Ninewells, Kirkcaldy Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.dundee.ac.uk', logoSrc: '/universities/university-of-dundee-uk.png' },
+      { name: 'University of Essex', ranking: 'Popular', description: 'Colchester, England — Colchester, Southend and Loughton', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'www.essex.ac.uk/about/colches...', logoSrc: '/universities/university-of-essex-uk.png' },
+      { name: 'Royal Holloway, University of London', ranking: 'Popular', description: 'Egham, England — Egham, Surrey', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.royalholloway.ac.uk', logoSrc: '/universities/royal-holloway-university-of-london-uk.png' },
+      { name: 'SOAS University of London', ranking: 'Popular', description: 'London, England — Bloomsbury, London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.soas.ac.uk', logoSrc: '/universities/soas-university-of-london-uk.png' },
       { name: 'University of Bradford', ranking: 'Popular', description: 'Bradford, England — Bradford, West Yorkshire', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bradford.ac.uk' },
-      { name: 'University of Stirling', ranking: 'Popular', description: 'Stirling, Scotland — Stirling & London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.stir.ac.uk' },
-      { name: 'Anglia Ruskin University (a.r.u.)', ranking: 'Popular', description: 'Cambridge & Chelmsford,... — Chelmsford, Cambridge, London,...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.anglia.ac.uk' },
-      { name: 'University of Huddersfield', ranking: 'Popular', description: 'Huddersfield, England — Huddersfield and London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hud.ac.uk' },
-      { name: 'University of Huddersfield (London Campus)', ranking: 'Popular', description: 'London, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://london.hud.ac.uk' },
-      { name: 'University of Hull', ranking: 'Popular', description: 'Hull, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hull.ac.uk' },
-      { name: 'University of Hull, London Campus, England', ranking: 'Popular', description: 'London Campus, England — Hull, London, York', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://london.hull.ac.uk' },
-      { name: 'Kingston University, Kingston, England', ranking: 'Popular', description: 'Kingston, England — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.kingston.ac.uk' },
-      { name: 'Northumbria University, Newcastle upon Tyne &...', ranking: 'Popular', description: 'Newcastle upon Tyne &... — Newcastle upon Tyne & London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.northumbria.ac.uk' },
-      { name: 'Coventry University, Coventry & London, England', ranking: 'Popular', description: 'Coventry & London, England — Coventry, London and Scarborough', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.coventry.ac.uk' },
-      { name: 'Bangor University, Bangor, Wales', ranking: 'Popular', description: 'Bangor, Wales — Bangor (The College on the hill)', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bangor.ac.uk' },
-      { name: 'Nottingham Trent University, Nottingham, England', ranking: 'Popular', description: 'Nottingham, England — Nottingham City, Clifton, ...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.ntu.ac.uk' },
-      { name: 'Goldsmiths, University of London, London, England', ranking: 'Popular', description: 'London, England — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.gold.ac.uk' },
-      { name: 'University of Plymouth, Plymouth, England', ranking: 'Popular', description: 'Plymouth, England — Plymouth, Truro, Exeter', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.plymouth.ac.uk' },
-      { name: 'University of Portsmouth, Portsmouth & London,...', ranking: 'Popular', description: 'Portsmouth & London,... — Portsmouth and London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.port.ac.uk' },
-      { name: 'Manchester Metropolitan University, Manchester,...', ranking: 'Popular', description: 'Manchester,... — Manchester', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.mmu.ac.uk' },
-      { name: 'University of Portsmouth London Pathway College', ranking: 'Popular', description: 'London — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.londonpathwaycollege.com' },
-      { name: 'University of the West of England, Bristol, England', ranking: 'Popular', description: 'Bristol, England — Bristol', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uwe.ac.uk' },
-      { name: 'University of the West of Scotland, Paisley, Scotland', ranking: 'Popular', description: 'Paisley, Scotland — Paisley, Scotland, London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uws.ac.uk' },
-      { name: 'University of the West of Scotland, London Campus,...', ranking: 'Popular', description: 'London,... — London Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uwslondon.ac.uk' },
-      { name: 'Aberystwyth University, Aberystwyth, Wales', ranking: 'Popular', description: 'Aberystwyth, Wales — Llanbadarn, Old College, Penglais,...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://aber.ac.uk/en/' },
-      { name: 'De Montfort University, Leicester & London, England', ranking: 'Popular', description: 'Leicester & London, England — Leicester and London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.dmu.ac.uk' },
-      { name: 'Keele University, Keele, England', ranking: 'Popular', description: 'Keele, England — Keele, Staffordshire', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.keele.ac.uk' },
-      { name: 'Middlesex University, London, England', ranking: 'Popular', description: 'London, England — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.mdx.ac.uk' },
-      { name: '(On Campus) Royal Veterinary College,...', ranking: 'Popular', description: 'London — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'www.oncampus.global/uk/cam...' },
-      { name: 'University of Brighton, Brighton, England', ranking: 'Popular', description: 'Brighton, England — Brighton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.brighton.ac.uk/index.aspx' },
-      { name: 'University of Greenwich, London, England', ranking: 'Popular', description: 'London, England — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.gre.ac.uk' },
-      { name: 'University of Lincoln, Lincoln, England', ranking: 'Popular', description: 'Lincoln, England — Brayford Campus, Riseholme Park &...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lincoln.ac.uk' },
-      { name: 'Edinburgh Napier University, Edinburgh, Scotland', ranking: 'Popular', description: 'Edinburgh, Scotland — Edinburgh', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.napier.ac.uk' },
-      { name: 'London South Bank University, London, England', ranking: 'Popular', description: 'London, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lsbu.ac.uk' },
-      { name: 'University of Hertfordshire, Hatfield, England', ranking: 'Popular', description: 'Hatfield, England — Hatfield, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.herts.ac.uk' },
-      { name: 'University of Salford, Manchester, England', ranking: 'Popular', description: 'Manchester, England — Peel Park, Frederick Road, and...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.salford.ac.uk' },
-      { name: 'Robert Gordon University, Aberdeen, Scotland', ranking: 'Popular', description: 'Aberdeen, Scotland — Aberdeen, Scotland', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.rgu.ac.uk' },
-      { name: 'Birmingham City University, Birmingham, England', ranking: 'Popular', description: 'Birmingham, England — Birmingham', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bcu.ac.uk' },
-      { name: 'Leeds Beckett University', ranking: 'Popular', description: 'Leeds, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.leedsbeckett.ac.uk' },
-      { name: 'University of Winchester', ranking: 'Popular', description: 'Winchester, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.winchester.ac.uk' },
-      { name: 'London Metropolitan University', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.londonmet.ac.uk' },
-      { name: 'Sheffield Hallam University', ranking: 'Popular', description: 'Sheffield, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.shu.ac.uk' },
-      { name: 'University of Lancashire', ranking: 'Popular', description: 'Preston, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uclan.ac.uk' },
-      { name: 'University of Roehampton', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.roehampton.ac.uk' },
-      { name: 'University of East London', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uel.ac.uk' },
-      { name: 'University of Wolverhampton', ranking: 'Popular', description: 'Wolverhampton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.wlv.ac.uk' },
-      { name: 'Queen Margaret University', ranking: 'Popular', description: 'Edinburgh, Scotland', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.qmu.ac.uk' },
-      { name: 'Canterbury Christ Church University', ranking: 'Popular', description: 'Canterbury, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.canterbury.ac.uk' },
-      { name: 'The University of Northampton', ranking: 'Popular', description: 'Northampton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.northampton.ac.uk' },
-      { name: 'University of Derby', ranking: 'Popular', description: 'Derby, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.derby.ac.uk' },
-      { name: 'Teesside University (Except Namakkal & Punjab),...', ranking: 'Popular', description: 'Middlesbrough, Darlington, London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.tees.ac.uk' },
-      { name: 'Cardiff Metropolitan University, Cardiff, Wales', ranking: 'Popular', description: 'Cardiff, Wales', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.cardiffmet.ac.uk' },
-      { name: 'University of Bedfordshire, Luton, England', ranking: 'Popular', description: 'Luton, England — Luton, Bedford, Aylesbury', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.beds.ac.uk' },
-      { name: 'University of Gloucestershire, Gloucester, England', ranking: 'Popular', description: 'Gloucester, England — Cheltenham and Gloucester', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.glos.ac.uk' },
-      { name: 'University of West London, London, England', ranking: 'Popular', description: 'London, England — Ealing Site, Brentford Site, Berkshire...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uwl.ac.uk' },
-      { name: 'University of South Wales (Except Punjab & Haryana),...', ranking: 'Popular', description: 'Cardiff, Newport, Pontypridd — Cardiff, Newport, Pontypridd', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.southwales.ac.uk' },
-      { name: 'University of Staffordshire, Stoke-on-Trent, England', ranking: 'Popular', description: 'Stoke-on-Trent, England — Stoke-on-Trent, Stafford, London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.staffs.ac.uk' },
-      { name: 'University of Sunderland, Sunderland & London,...', ranking: 'Popular', description: 'Sunderland & London,... — Sunderland & London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.sunderland.ac.uk' },
-      { name: 'University of Worcester, Worcester, England', ranking: 'Popular', description: 'Worcester, England — St John, City, Lakeside, Henwick', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.worcester.ac.uk' },
-      { name: 'University of Chester, Chester, England', ranking: 'Popular', description: 'Chester, England — Chester', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.chester.ac.uk' },
-      { name: 'Abertay University, Dundee, Scotland', ranking: 'Popular', description: 'Dundee, Scotland', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.abertay.ac.uk' },
-      { name: 'Bath Spa University, Bath and London, England', ranking: 'Popular', description: 'Bath and London, England — Newton park, Lockbrook Campus...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bathspa.ac.uk' },
-      { name: 'The Glasgow School of Art, Glasgow, Scotland', ranking: 'Popular', description: 'Glasgow, Scotland', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.gsa.ac.uk' },
-      { name: 'Leeds Arts University, Leeds, England', ranking: 'Popular', description: 'Leeds, England — Leeds and Blenheim Walk', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.leeds-art.ac.uk' },
-      { name: 'Leeds Trinity University, Leeds, England', ranking: 'Popular', description: 'Leeds, England — Leeds', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.leedstrinity.ac.uk' },
-      { name: 'Liverpool Hope University, Liverpool, England', ranking: 'Popular', description: 'Liverpool, England — Hope Park, Creative, Aigburth Park', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hope.ac.uk' },
-      { name: 'BPP University (Except students from Andhra...)', ranking: 'Popular', description: 'United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bpp.com' },
-      { name: 'Norwich University of Arts, Norwich, England', ranking: 'Popular', description: 'Norwich, England — Norwich', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.nua.ac.uk' },
-      { name: 'St. Mary\'s University, Twickenham, England', ranking: 'Popular', description: 'Twickenham, England — Twickenham, London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.stmarys.ac.uk' },
-      { name: 'Lincoln Bishop University, Lincoln, England', ranking: 'Popular', description: 'Lincoln, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lincolnbishop.ac.uk' },
-      { name: 'University for the Creative Arts, Farnham, England', ranking: 'Popular', description: 'Farnham, England — Farnham', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uca.ac.uk' },
-      { name: '(Study Group) Bellerbys College, Brighton, England', ranking: 'Popular', description: 'Brighton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bellerbys.com' },
-      { name: 'University of Greater Manchester, Bolton, England', ranking: 'Popular', description: 'Bolton, England — Manchester', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bolton.ac.uk' },
-      { name: 'University of Chichester, Chichester, England', ranking: 'Popular', description: 'Chichester, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.chi.ac.uk' },
-      { name: 'University of Cumbria, Cumbria, England', ranking: 'Popular', description: 'Cumbria, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.cumbria.ac.uk' },
-      { name: 'University of Suffolk', ranking: 'Popular', description: 'Suffolk, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uos.ac.uk' },
-      { name: 'University of Wales Trinity Saint David, London,...', ranking: 'Popular', description: 'London,... — London, Birmingham and Swansea', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uwtsd.ac.uk' },
-      { name: 'York St John University, York, England', ranking: 'Popular', description: 'York, England — York and London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.yorksj.ac.uk' },
-      { name: 'Southampton Solent University, Southampton, England', ranking: 'Popular', description: 'Southampton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.solent.ac.uk' },
+      { name: 'University of Stirling', ranking: 'Popular', description: 'Stirling, Scotland — Stirling & London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.stir.ac.uk', logoSrc: '/universities/university-of-stirling-uk.png' },
+      { name: 'Anglia Ruskin University (a.r.u.)', ranking: 'Popular', description: 'Cambridge & Chelmsford,... — Chelmsford, Cambridge, London,...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.anglia.ac.uk', logoSrc: '/universities/anglia-ruskin-university-uk.png' },
+      { name: 'University of Huddersfield', ranking: 'Popular', description: 'Huddersfield, England — Huddersfield and London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hud.ac.uk', logoSrc: '/universities/university-of-huddersfield-uk.png' },
+      { name: 'University of Huddersfield (London Campus)', ranking: 'Popular', description: 'London, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://london.hud.ac.uk', logoSrc: '/universities/university-of-huddersfield-uk.png' },
+      { name: 'University of Hull', ranking: 'Popular', description: 'Hull, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hull.ac.uk', logoSrc: '/universities/university-of-hull-uk.png' },
+      { name: 'University of Hull, London Campus, England', ranking: 'Popular', description: 'London Campus, England — Hull, London, York', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://london.hull.ac.uk', logoSrc: '/universities/university-of-hull-uk.png' },
+      { name: 'Kingston University, Kingston, England', ranking: 'Popular', description: 'Kingston, England — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.kingston.ac.uk', logoSrc: '/universities/kingston-university-uk.png' },
+      { name: 'Northumbria University, Newcastle upon Tyne &...', ranking: 'Popular', description: 'Newcastle upon Tyne &... — Newcastle upon Tyne & London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.northumbria.ac.uk', logoSrc: '/universities/northumbria-university-uk.png' },
+      { name: 'Coventry University, Coventry & London, England', ranking: 'Popular', description: 'Coventry & London, England — Coventry, London and Scarborough', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.coventry.ac.uk', logoSrc: '/universities/coventry-university-uk.png' },
+      { name: 'Bangor University, Bangor, Wales', ranking: 'Popular', description: 'Bangor, Wales — Bangor (The College on the hill)', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bangor.ac.uk', logoSrc: '/universities/bangor-university-uk.png' },
+      { name: 'Nottingham Trent University, Nottingham, England', ranking: 'Popular', description: 'Nottingham, England — Nottingham City, Clifton, ...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.ntu.ac.uk', logoSrc: '/universities/nottingham-trent-university-uk.png' },
+      { name: 'Goldsmiths, University of London, London, England', ranking: 'Popular', description: 'London, England — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.gold.ac.uk', logoSrc: '/universities/goldsmiths-university-of-london-uk.png' },
+      { name: 'University of Plymouth, Plymouth, England', ranking: 'Popular', description: 'Plymouth, England — Plymouth, Truro, Exeter', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.plymouth.ac.uk', logoSrc: '/universities/university-of-plymouth-uk.png' },
+      { name: 'University of Portsmouth, Portsmouth & London,...', ranking: 'Popular', description: 'Portsmouth & London,... — Portsmouth and London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.port.ac.uk', logoSrc: '/universities/university-of-portsmouth-uk.png' },
+      { name: 'Manchester Metropolitan University, Manchester,...', ranking: 'Popular', description: 'Manchester,... — Manchester', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.mmu.ac.uk', logoSrc: '/universities/manchester-metropolitan-university-uk.png' },
+      { name: 'University of Portsmouth London Pathway College', ranking: 'Popular', description: 'London — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.londonpathwaycollege.com', logoSrc: '/universities/university-of-portsmouth-london-pathway-college-uk.png' },
+      { name: 'University of the West of England, Bristol, England', ranking: 'Popular', description: 'Bristol, England — Bristol', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uwe.ac.uk', logoSrc: '/universities/university-of-the-west-of-england-uk.png' },
+      { name: 'University of the West of Scotland, Paisley, Scotland', ranking: 'Popular', description: 'Paisley, Scotland — Paisley, Scotland, London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uws.ac.uk', logoSrc: '/universities/university-of-the-west-of-scotland-uk.png' },
+      { name: 'University of the West of Scotland, London Campus,...', ranking: 'Popular', description: 'London,... — London Campus', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uwslondon.ac.uk', logoSrc: '/universities/university-of-the-west-of-scotland-london-campus-uk.png' },
+      { name: 'Aberystwyth University, Aberystwyth, Wales', ranking: 'Popular', description: 'Aberystwyth, Wales — Llanbadarn, Old College, Penglais,...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://aber.ac.uk/en/', logoSrc: '/universities/aberystwyth-university-uk.png' },
+      { name: 'De Montfort University, Leicester & London, England', ranking: 'Popular', description: 'Leicester & London, England — Leicester and London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.dmu.ac.uk', logoSrc: '/universities/de-montfort-university-uk.png' },
+      { name: 'Keele University, Keele, England', ranking: 'Popular', description: 'Keele, England — Keele, Staffordshire', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.keele.ac.uk', logoSrc: '/universities/keele-university-uk.png' },
+      { name: 'Middlesex University, London, England', ranking: 'Popular', description: 'London, England — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.mdx.ac.uk', logoSrc: '/universities/middlesex-university-uk.png' },
+      { name: '(On Campus) Royal Veterinary College,...', ranking: 'Popular', description: 'London — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'www.oncampus.global/uk/cam...', logoSrc: '/universities/royal-veterinary-college-uk.png' },
+      { name: 'University of Brighton, Brighton, England', ranking: 'Popular', description: 'Brighton, England — Brighton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.brighton.ac.uk/index.aspx', logoSrc: '/universities/university-of-brighton-uk.png' },
+      { name: 'University of Greenwich, London, England', ranking: 'Popular', description: 'London, England — London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.gre.ac.uk', logoSrc: '/universities/university-of-greenwich-uk.png' },
+      { name: 'University of Lincoln, Lincoln, England', ranking: 'Popular', description: 'Lincoln, England — Brayford Campus, Riseholme Park &...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lincoln.ac.uk', logoSrc: '/universities/university-of-lincoln-uk.png' },
+      { name: 'Edinburgh Napier University, Edinburgh, Scotland', ranking: 'Popular', description: 'Edinburgh, Scotland — Edinburgh', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.napier.ac.uk', logoSrc: '/universities/edinburgh-napier-university-uk.png' },
+      { name: 'London South Bank University, London, England', ranking: 'Popular', description: 'London, England.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lsbu.ac.uk', logoSrc: '/universities/london-south-bank-university-uk.png' },
+      { name: 'University of Hertfordshire, Hatfield, England', ranking: 'Popular', description: 'Hatfield, England — Hatfield, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.herts.ac.uk', logoSrc: '/universities/university-of-hertfordshire-uk.png' },
+      { name: 'University of Salford, Manchester, England', ranking: 'Popular', description: 'Manchester, England — Peel Park, Frederick Road, and...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.salford.ac.uk', logoSrc: '/universities/university-of-salford-uk.png' },
+      { name: 'Robert Gordon University, Aberdeen, Scotland', ranking: 'Popular', description: 'Aberdeen, Scotland — Aberdeen, Scotland', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.rgu.ac.uk', logoSrc: '/universities/robert-gordon-university-uk.png' },
+      { name: 'Birmingham City University, Birmingham, England', ranking: 'Popular', description: 'Birmingham, England — Birmingham', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bcu.ac.uk', logoSrc: '/universities/birmingham-city-university-uk.png' },
+      { name: 'Leeds Beckett University', ranking: 'Popular', description: 'Leeds, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.leedsbeckett.ac.uk', logoSrc: '/universities/leeds-beckett-university-uk.png' },
+      { name: 'University of Winchester', ranking: 'Popular', description: 'Winchester, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.winchester.ac.uk', logoSrc: '/universities/university-of-winchester-uk.png' },
+      { name: 'London Metropolitan University', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.londonmet.ac.uk', logoSrc: '/universities/london-metropolitan-university-uk.png' },
+      { name: 'Sheffield Hallam University', ranking: 'Popular', description: 'Sheffield, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.shu.ac.uk', logoSrc: '/universities/sheffield-hallam-university-uk.png' },
+      { name: 'University of Lancashire', ranking: 'Popular', description: 'Preston, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uclan.ac.uk', logoSrc: '/universities/university-of-lancashire-uk.png' },
+      { name: 'University of Roehampton', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.roehampton.ac.uk', logoSrc: '/universities/university-of-roehampton-uk.png' },
+      { name: 'University of East London', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uel.ac.uk', logoSrc: '/universities/university-of-east-london-uk.png' },
+      { name: 'University of Wolverhampton', ranking: 'Popular', description: 'Wolverhampton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.wlv.ac.uk', logoSrc: '/universities/university-of-wolverhampton-uk.png' },
+      { name: 'Queen Margaret University', ranking: 'Popular', description: 'Edinburgh, Scotland', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.qmu.ac.uk', logoSrc: '/universities/queen-margaret-university-uk.png' },
+      { name: 'Canterbury Christ Church University', ranking: 'Popular', description: 'Canterbury, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.canterbury.ac.uk', logoSrc: '/universities/canterbury-christ-church-university-uk.png' },
+      { name: 'The University of Northampton', ranking: 'Popular', description: 'Northampton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.northampton.ac.uk', logoSrc: '/universities/the-university-of-northampton-uk.png' },
+      { name: 'University of Derby', ranking: 'Popular', description: 'Derby, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.derby.ac.uk', logoSrc: '/universities/university-of-derby-uk.png' },
+      { name: 'Teesside University (Except Namakkal & Punjab),...', ranking: 'Popular', description: 'Middlesbrough, Darlington, London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.tees.ac.uk', logoSrc: '/universities/teesside-university-uk.png' },
+      { name: 'Cardiff Metropolitan University, Cardiff, Wales', ranking: 'Popular', description: 'Cardiff, Wales', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.cardiffmet.ac.uk', logoSrc: '/universities/cardiff-metropolitan-university-uk.png' },
+      { name: 'University of Bedfordshire, Luton, England', ranking: 'Popular', description: 'Luton, England — Luton, Bedford, Aylesbury', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.beds.ac.uk', logoSrc: '/universities/university-of-bedfordshire-uk.png' },
+      { name: 'University of Gloucestershire, Gloucester, England', ranking: 'Popular', description: 'Gloucester, England — Cheltenham and Gloucester', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.glos.ac.uk', logoSrc: '/universities/university-of-gloucestershire-uk.png' },
+      { name: 'University of West London, London, England', ranking: 'Popular', description: 'London, England — Ealing Site, Brentford Site, Berkshire...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uwl.ac.uk', logoSrc: '/universities/university-of-west-london-uk.png' },
+      { name: 'University of South Wales (Except Punjab & Haryana),...', ranking: 'Popular', description: 'Cardiff, Newport, Pontypridd — Cardiff, Newport, Pontypridd', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.southwales.ac.uk', logoSrc: '/universities/university-of-south-wales-uk.png' },
+      { name: 'University of Staffordshire, Stoke-on-Trent, England', ranking: 'Popular', description: 'Stoke-on-Trent, England — Stoke-on-Trent, Stafford, London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.staffs.ac.uk', logoSrc: '/universities/university-of-staffordshire-uk.png' },
+      { name: 'University of Sunderland, Sunderland & London,...', ranking: 'Popular', description: 'Sunderland & London,... — Sunderland & London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.sunderland.ac.uk', logoSrc: '/universities/university-of-sunderland-uk.png' },
+      { name: 'University of Worcester, Worcester, England', ranking: 'Popular', description: 'Worcester, England — St John, City, Lakeside, Henwick', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.worcester.ac.uk', logoSrc: '/universities/university-of-worcester-uk.png' },
+      { name: 'University of Chester, Chester, England', ranking: 'Popular', description: 'Chester, England — Chester', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.chester.ac.uk', logoSrc: '/universities/university-of-chester-uk.png' },
+      { name: 'Abertay University, Dundee, Scotland', ranking: 'Popular', description: 'Dundee, Scotland', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.abertay.ac.uk', logoSrc: '/universities/abertay-university-uk.png' },
+      { name: 'Bath Spa University, Bath and London, England', ranking: 'Popular', description: 'Bath and London, England — Newton park, Lockbrook Campus...', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bathspa.ac.uk', logoSrc: '/universities/bath-spa-university-uk.png' },
+      { name: 'The Glasgow School of Art, Glasgow, Scotland', ranking: 'Popular', description: 'Glasgow, Scotland', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.gsa.ac.uk', logoSrc: '/universities/the-glasgow-school-of-art-uk.png' },
+      { name: 'Leeds Arts University, Leeds, England', ranking: 'Popular', description: 'Leeds, England — Leeds and Blenheim Walk', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.leeds-art.ac.uk', logoSrc: '/universities/leeds-arts-university-uk.png' },
+      { name: 'Leeds Trinity University, Leeds, England', ranking: 'Popular', description: 'Leeds, England — Leeds', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.leedstrinity.ac.uk', logoSrc: '/universities/leeds-trinity-university-uk.png' },
+      { name: 'Liverpool Hope University, Liverpool, England', ranking: 'Popular', description: 'Liverpool, England — Hope Park, Creative, Aigburth Park', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hope.ac.uk', logoSrc: '/universities/liverpool-hope-university-uk.png' },
+      { name: 'BPP University (Except students from Andhra...)', ranking: 'Popular', description: 'United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bpp.com', logoSrc: '/universities/bpp-university-uk.png' },
+      { name: 'Norwich University of Arts, Norwich, England', ranking: 'Popular', description: 'Norwich, England — Norwich', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.nua.ac.uk', logoSrc: '/universities/norwich-university-of-the-arts-uk.png' },
+      { name: 'St. Mary\'s University, Twickenham, England', ranking: 'Popular', description: 'Twickenham, England — Twickenham, London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.stmarys.ac.uk', logoSrc: '/universities/st-marys-university-uk.png' },
+      { name: 'Lincoln Bishop University, Lincoln, England', ranking: 'Popular', description: 'Lincoln, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lincolnbishop.ac.uk', logoSrc: '/universities/lincoln-bishop-university-uk.png' },
+      { name: 'University for the Creative Arts, Farnham, England', ranking: 'Popular', description: 'Farnham, England — Farnham', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uca.ac.uk', logoSrc: '/universities/university-for-the-creative-arts-uk.png' },
+      { name: '(Study Group) Bellerbys College, Brighton, England', ranking: 'Popular', description: 'Brighton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bellerbys.com', logoSrc: '/universities/bellerbys-college-uk.png' },
+      { name: 'University of Greater Manchester, Bolton, England', ranking: 'Popular', description: 'Bolton, England — Manchester', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bolton.ac.uk', logoSrc: '/universities/university-of-greater-manchester-uk.png' },
+      { name: 'University of Chichester, Chichester, England', ranking: 'Popular', description: 'Chichester, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.chi.ac.uk', logoSrc: '/universities/university-of-chichester-uk.png' },
+      { name: 'University of Cumbria, Cumbria, England', ranking: 'Popular', description: 'Cumbria, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.cumbria.ac.uk', logoSrc: '/universities/university-of-cumbria-uk.png' },
+      { name: 'University of Suffolk', ranking: 'Popular', description: 'Suffolk, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uos.ac.uk', logoSrc: '/universities/university-of-suffolk-uk.png' },
+      { name: 'University of Wales Trinity Saint David, London,...', ranking: 'Popular', description: 'London,... — London, Birmingham and Swansea', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.uwtsd.ac.uk', logoSrc: '/universities/university-of-wales-trinity-saint-david-uk.png' },
+      { name: 'York St John University, York, England', ranking: 'Popular', description: 'York, England — York and London', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.yorksj.ac.uk', logoSrc: '/universities/york-st-john-university-uk.png' },
+      { name: 'Southampton Solent University, Southampton, England', ranking: 'Popular', description: 'Southampton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.solent.ac.uk', logoSrc: '/universities/southampton-solent-university-uk.png' },
       { name: '(On Campus) University of Hull (UG & PG Transfer...)', ranking: 'Popular', description: 'United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'www.oncampus.global/uk/cam...' },
-      { name: 'University of Law, All Campuses, England', ranking: 'Popular', description: 'England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.law.ac.uk' },
-      { name: 'Ravensbourne University London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.ravensbourne.ac.uk' },
-      { name: 'Regent\'s University London, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.regents.ac.uk' },
-      { name: 'Glion Institute of Higher Education, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.glion.edu' },
-      { name: 'Wrexham University, Wrexham, Wales (Except...)', ranking: 'Popular', description: 'Wrexham, Wales', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://wrexham.ac.uk' },
-      { name: 'Arden University', ranking: 'Popular', description: 'United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://arden.ac.uk' },
+      { name: 'University of Law, All Campuses, England', ranking: 'Popular', description: 'England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.law.ac.uk', logoSrc: '/universities/university-of-law-uk.png' },
+      { name: 'Ravensbourne University London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.ravensbourne.ac.uk', logoSrc: '/universities/ravensbourne-university-london-uk.png' },
+      { name: 'Regent\'s University London, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.regents.ac.uk', logoSrc: '/universities/regents-university-london-uk.png' },
+      { name: 'Glion Institute of Higher Education, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.glion.edu', logoSrc: '/universities/glion-institute-of-higher-education-uk.png' },
+      { name: 'Wrexham University, Wrexham, Wales (Except...)', ranking: 'Popular', description: 'Wrexham, Wales', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://wrexham.ac.uk', logoSrc: '/universities/wrexham-university-uk.png' },
+      { name: 'Arden University', ranking: 'Popular', description: 'United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://arden.ac.uk', logoSrc: '/universities/arden-university-uk.png' },
       { name: 'Istituto Marangoni, Mumbai, India and London, England', ranking: 'Popular', description: 'Mumbai, India and London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.istitutomarangoni...' },
-      { name: 'Regent College London, Middlesex, England', ranking: 'Popular', description: 'Middlesex, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.rcl.ac.uk' },
-      { name: 'University College Birmingham, Birmingham,...', ranking: 'Popular', description: 'Birmingham, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.ucb.ac.uk' },
-      { name: 'BIMM University, Brighton, England', ranking: 'Popular', description: 'Brighton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bimm.ac.uk' },
-      { name: 'Bloomsbury Institute, London', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bil.ac.uk' },
-      { name: 'Hult International Business School, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hult.edu' },
-      { name: 'Cambridge School of Visual & Performing Arts (CSVPA),...', ranking: 'Popular', description: 'United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.csvpa.com' },
-      { name: 'Le Cordon Bleu, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lcblondon.com' },
+      { name: 'Regent College London, Middlesex, England', ranking: 'Popular', description: 'Middlesex, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.rcl.ac.uk', logoSrc: '/universities/regent-college-london-uk.png' },
+      { name: 'University College Birmingham, Birmingham,...', ranking: 'Popular', description: 'Birmingham, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.ucb.ac.uk', logoSrc: '/universities/university-college-birmingham-uk.png' },
+      { name: 'BIMM University, Brighton, England', ranking: 'Popular', description: 'Brighton, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bimm.ac.uk', logoSrc: '/universities/bimm-university-uk.png' },
+      { name: 'Bloomsbury Institute, London', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.bil.ac.uk', logoSrc: '/universities/bloomsbury-institute-uk.png' },
+      { name: 'Hult International Business School, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hult.edu', logoSrc: '/universities/hult-international-business-school-uk.png' },
+      { name: 'Cambridge School of Visual & Performing Arts (CSVPA),...', ranking: 'Popular', description: 'United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.csvpa.com', logoSrc: '/universities/cambridge-school-of-visual-and-performing-arts-uk.png' },
+      { name: 'Le Cordon Bleu, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.lcblondon.com', logoSrc: '/universities/le-cordon-bleu-london-uk.png' },
       { name: 'Istituto Marangoni, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'www.istitutomarangoni.com/en...' },
-      { name: 'Health Sciences University, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hsu.ac.uk' },
-      { name: 'SP Jain London School of Management, London,...', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.spjain.ac.uk' },
-      { name: 'Arizona State University', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://asu-london.ac.uk' },
-      { name: '(On Campus) University of Reading (UG & PG Transfer...)', ranking: 'Popular', description: 'United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'www.oncampus.global/uk/cam...' },
-      { name: 'Online Business School, Coventry, England', ranking: 'Popular', description: 'Coventry, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.onlinebusinesssch...' },
-      { name: '(On Campus) Birkbeck, University of London (UG &...)', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'www.oncampus.global/uk/cam...' },
-      { name: 'QAHE- Ulster University, London, Birmingham, London &...', ranking: 'Popular', description: 'London, Birmingham & United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.qahe.ulster.ac.uk' },
-      { name: '(Study Group) Liverpool John Moores University, Liverpool...', ranking: 'Popular', description: 'Liverpool, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.ljmu.ac.uk' },
-      { name: '(OIEG) Health Sciences University, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hsu.ac.uk' },
-      { name: 'University of Oxford, England (Summer Programs)', ranking: 'Popular', description: 'Oxford, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.summerdiscovery...' },
-      { name: 'University of Cambridge, England (Summer Programs)', ranking: 'Popular', description: 'Cambridge, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.summerdiscovery...' },
-      { name: 'King\'s Cornerstone International College,...', ranking: 'Popular', description: 'India, Australia, USA, UK', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.cornerstone.edu.in' },
-      { name: 'GLS University, Ahmedabad, India and Leeds Beckett...', ranking: 'Popular', description: 'Ahmedabad, India and United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.glsuniversity.ac.in' },
+      { name: 'Health Sciences University, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hsu.ac.uk', logoSrc: '/universities/health-sciences-university-uk.png' },
+      { name: 'SP Jain London School of Management, London,...', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.spjain.ac.uk', logoSrc: '/universities/sp-jain-london-school-of-management-uk.png' },
+      { name: 'Arizona State University', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://asu-london.ac.uk', logoSrc: '/universities/arizona-state-university-uk.png' },
+      { name: '(On Campus) University of Reading (UG & PG Transfer...)', ranking: 'Popular', description: 'United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'www.oncampus.global/uk/cam...', logoSrc: '/universities/university-of-reading-uk.png' },
+      { name: 'Online Business School, Coventry, England', ranking: 'Popular', description: 'Coventry, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.onlinebusinesssch...', logoSrc: '/universities/online-business-school-uk.png' },
+      { name: '(On Campus) Birkbeck, University of London (UG &...)', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'www.oncampus.global/uk/cam...', logoSrc: '/universities/birkbeck-university-of-london-uk.png' },
+      { name: 'QAHE- Ulster University, London, Birmingham, London &...', ranking: 'Popular', description: 'London, Birmingham & United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.qahe.ulster.ac.uk', logoSrc: '/universities/ulster-university-uk.png' },
+      { name: '(Study Group) Liverpool John Moores University, Liverpool...', ranking: 'Popular', description: 'Liverpool, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.ljmu.ac.uk', logoSrc: '/universities/liverpool-john-moores-university-uk.png' },
+      { name: '(OIEG) Health Sciences University, London, England', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.hsu.ac.uk', logoSrc: '/universities/health-sciences-university-oieg-uk.png' },
+      { name: 'University of Oxford, England (Summer Programs)', ranking: 'Popular', description: 'Oxford, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.summerdiscovery...', logoSrc: '/universities/university-of-oxford-uk.png' },
+      { name: 'University of Cambridge, England (Summer Programs)', ranking: 'Popular', description: 'Cambridge, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.summerdiscovery...', logoSrc: '/universities/university-of-cambridge-uk.png' },
+      { name: 'King\'s Cornerstone International College,...', ranking: 'Popular', description: 'India, Australia, USA, UK', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.cornerstone.edu.in', logoSrc: '/universities/kings-cornerstone-international-college-uk.png' },
+      { name: 'GLS University, Ahmedabad, India and Leeds Beckett...', ranking: 'Popular', description: 'Ahmedabad, India and United Kingdom', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.glsuniversity.ac.in', logoSrc: '/universities/gls-university-and-leeds-beckett-uk.png' },
       { name: 'Nuova Accademia di Belle Arti (NABA)', ranking: 'Popular', description: 'London, England', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], website: 'https://www.naba.it/en/about-...' },
     ],
     quickFacts: [
@@ -298,120 +361,18 @@ export const destinations: DestinationData[] = [
       'Excellent Immigration Opportunities',
     ],
     universities: [
-      { name: 'The University of British Columbia, Okanagan', ranking: 'Popular', description: 'Kelowna, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'] },
-      { name: 'University of Alberta', ranking: 'Only UG', description: 'Edmonton, Alberta.', programs: ['Undergraduate', 'International', 'Programs', 'Pathway'] },
-      { name: 'University of Waterloo', ranking: 'Popular', description: 'Waterloo, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Co-op', 'International'] },
-      { name: "Queen's University", ranking: 'Only UG', description: 'Kingston, Ontario.', programs: ['Undergraduate', 'International', 'Programs', 'Pathway'] },
-      { name: 'University of Calgary Continuing Education', ranking: 'Popular', description: 'Calgary, Alberta.', programs: ['Continuing Education', 'Undergraduate', 'Professional', 'International'] },
-      { name: 'University of Ottawa', ranking: 'Popular', description: 'Ottawa, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'] },
-      { name: 'Dalhousie University', ranking: 'Popular', description: 'Halifax, Nova Scotia.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'] },
-      { name: 'York University, School of Continuing Education', ranking: 'Popular', description: 'Toronto, Ontario.', programs: ['Continuing Education', 'Certificates', 'Professional', 'International'] },
-      { name: 'University of Victoria in Partnership with Kaplan', ranking: 'Partnership', description: 'Victoria, British Columbia.', programs: ['Pathway', 'Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'University of Guelph, Guelph and Ridgetown', ranking: 'Popular', description: 'Guelph, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Agriculture', 'International'] },
-      { name: 'University of Windsor', ranking: 'Popular', description: 'Windsor, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'] },
-      { name: 'University of New Brunswick', ranking: 'Popular', description: 'Fredericton & Saint John, New Brunswick.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'] },
-      { name: 'University of Manitoba', ranking: 'Popular', description: 'Winnipeg, Manitoba.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'] },
-      { name: 'Memorial University of Newfoundland', ranking: 'Popular', description: "St. John's, Newfoundland and Labrador.", programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'] },
-      { name: 'Toronto Metropolitan University', ranking: 'Popular', description: 'Toronto, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Memorial University of Newfoundland, Grenfell Campus', ranking: 'Popular', description: 'Corner Brook, Newfoundland and Labrador.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Carleton University', ranking: 'Popular', description: 'Ottawa, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'] },
-      { name: 'University of Regina', ranking: 'Popular', description: 'Regina, Saskatchewan.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Brock University', ranking: 'Popular', description: 'St. Catharines, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Wilfrid Laurier University', ranking: 'Popular', description: 'Waterloo, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'University of Lethbridge', ranking: 'Popular', description: 'Lethbridge, Alberta.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Lakehead University', ranking: 'Popular', description: 'Thunder Bay, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'University of Winnipeg', ranking: 'Popular', description: 'Winnipeg, Manitoba.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'University of Prince Edward Island', ranking: 'Popular', description: 'Charlottetown, Prince Edward Island.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Acadia University', ranking: 'Only UG', description: 'Wolfville, Nova Scotia.', programs: ['Undergraduate', 'International'] },
-      { name: 'St. Francis Xavier University', ranking: 'Popular', description: 'Antigonish, Nova Scotia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'University of Northern British Columbia', ranking: 'Popular', description: 'Prince George, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'] },
-      { name: 'Laurentian University', ranking: 'Popular', description: 'Sudbury, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Thompson Rivers University', ranking: 'Popular', description: 'Kamloops, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Ontario Tech University', ranking: 'Popular', description: 'Oshawa & North Oshawa, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Mount Saint Vincent University', ranking: 'Popular', description: 'Halifax, Nova Scotia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Trent University', ranking: 'Popular', description: 'Peterborough & Oshawa, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Trinity Western University', ranking: 'Popular', description: 'Langley & Richmond, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Royal Roads University', ranking: 'Popular', description: 'Colwood & Langford, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Fairleigh Dickinson University, Vancouver Campus', ranking: 'Popular', description: 'Vancouver, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'University of Alberta in Partnership with Kaplan', ranking: 'Partnership', description: 'Edmonton, Alberta.', programs: ['Pathway', 'Undergraduate', 'International'] },
-      { name: 'Simon Fraser University through Fraser International College', ranking: 'Pathway', description: 'Burnaby, British Columbia.', programs: ['Pathway', 'Undergraduate', 'International'] },
-      { name: 'Western University through Western International College', ranking: 'Pathway', description: 'London, Ontario.', programs: ['Pathway', 'Undergraduate', 'International'] },
-      { name: 'Wilfrid Laurier University through Wilfrid Laurier International College', ranking: 'Pathway', description: 'Brantford, Ontario.', programs: ['Pathway', 'Undergraduate', 'International'] },
-      { name: 'University of Manitoba through International College of Manitoba', ranking: 'Pathway', description: 'Winnipeg, Manitoba.', programs: ['Pathway', 'Undergraduate', 'International'] },
-      { name: 'University of Lethbridge through ULethbridge International College Calgary', ranking: 'Pathway', description: 'Calgary, Alberta.', programs: ['Pathway', 'Undergraduate', 'International'] },
-      { name: 'Toronto Metropolitan University through Toronto Metropolitan University International College', ranking: 'Pathway', description: 'Toronto, Ontario.', programs: ['Pathway', 'Undergraduate', 'International'] },
-      { name: 'Vancouver Island University', ranking: 'Popular', description: 'Nanaimo, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'St. Thomas University', ranking: 'Only UG', description: 'Fredericton, New Brunswick.', programs: ['Undergraduate', 'International'] },
-      { name: 'University Canada West', ranking: 'Popular', description: 'Vancouver & West Pender, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Nipissing University', ranking: 'Popular', description: 'North Bay, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Adler University, Canada', ranking: 'Popular', description: 'Vancouver, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: "King's University College at Western University", ranking: 'Popular', description: 'London, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Huron University', ranking: 'Popular', description: 'London, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Cape Breton University', ranking: 'Popular', description: 'Sydney, Nova Scotia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Capilano University', ranking: 'Popular', description: 'North Vancouver & Squamish, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Kwantlen Polytechnic University', ranking: 'Popular', description: 'Surrey, Richmond, Langley, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'University of the Fraser Valley', ranking: 'Popular', description: 'Abbotsford & Chilliwack, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Mount Allison University', ranking: 'Popular', description: 'Sackville, New Brunswick.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'MacEwan University', ranking: 'Only UG', description: 'Edmonton, Alberta.', programs: ['Undergraduate', 'International'] },
-      { name: 'University of Niagara Falls Canada', ranking: 'Popular', description: 'Niagara Falls, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Concordia University of Edmonton', ranking: 'Popular', description: 'Edmonton, Alberta.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'City University in Canada', ranking: 'Popular', description: 'Calgary & Edmonton, Alberta.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Crandall University', ranking: 'Popular', description: 'Moncton, New Brunswick.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Providence University College', ranking: 'Popular', description: 'Otterburne, Manitoba.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Niagara University in Ontario', ranking: 'Only PG', description: 'Vaughan, Ontario.', programs: ['Postgraduate', 'International'] },
-      { name: 'International Business University', ranking: 'Popular', description: 'Toronto, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'International'] },
-      { name: 'Seneca Polytechnic', ranking: 'Popular', description: 'King, Seneca, York & Newnham, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Diploma', 'International'] },
-      { name: 'Humber Polytechnic', ranking: 'Popular', description: 'Toronto, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Diploma', 'International'] },
-      { name: 'George Brown Polytechnic', ranking: 'Popular', description: 'Toronto, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Diploma', 'International'] },
-      { name: 'Algonquin College', ranking: 'Popular', description: 'Ottawa, Ontario.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Sheridan College', ranking: 'Popular', description: 'Oakville, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Diploma', 'International'] },
-      { name: 'Douglas College', ranking: 'Popular', description: 'New Westminster & Coquitlam, British Columbia.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Southern Alberta Institute of Technology', ranking: 'Popular', description: 'Calgary, Alberta.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Northern Alberta Institute of Technology', ranking: 'Popular', description: 'Edmonton, Alberta.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'British Columbia Institute of Technology', ranking: 'Popular', description: 'Burnaby & Vancouver, British Columbia.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Saskatchewan Polytechnic', ranking: 'Popular', description: 'Saskatoon, Regina, Moose Jaw & Prince Albert, Saskatchewan.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Bow Valley College', ranking: 'Popular', description: 'Calgary, Alberta.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Confederation College', ranking: 'Popular', description: 'Thunder Bay, Ontario.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Conestoga College', ranking: 'Popular', description: 'Kitchener, Ontario.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Fanshawe College', ranking: 'Popular', description: 'London, Ontario.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Lambton College', ranking: 'Popular', description: 'Sarnia, Ontario.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Niagara College', ranking: 'Popular', description: 'Welland & Niagara, Ontario.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Durham College', ranking: 'Popular', description: 'Oshawa, Ontario.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Fleming College', ranking: 'Popular', description: 'Lindsay & Haliburton, Ontario.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Langara College', ranking: 'Popular', description: 'Vancouver, British Columbia.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Georgian College', ranking: 'Popular', description: 'Barrie & regional campuses, Ontario.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Red Deer Polytechnic', ranking: 'Popular', description: 'Red Deer, Alberta.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Cambrian College', ranking: 'Popular', description: 'Sudbury, Ontario.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Vancouver Community College', ranking: 'Popular', description: 'Vancouver, British Columbia.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'St. Lawrence College', ranking: 'Popular', description: 'Kingston, Cornwall & Brockville, Ontario.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'NorQuest College', ranking: 'Popular', description: 'Edmonton, Alberta.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'St. Clair College of Applied Arts & Technology', ranking: 'Popular', description: 'Windsor & Chatham, Ontario.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Confederation College — online application', ranking: 'Popular', description: 'Thunder Bay, Ontario.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Lakeland College', ranking: 'Popular', description: 'Lloydminster & Vermilion, Alberta.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'College of New Caledonia', ranking: 'Popular', description: 'Prince George, British Columbia.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'LaSalle College Vancouver', ranking: 'Popular', description: 'Vancouver, British Columbia.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'LaSalle College Montréal', ranking: 'Popular', description: 'Montréal, Québec.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'College of the Rockies', ranking: 'Popular', description: 'Cranbrook & regional campuses, British Columbia.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Northern Lights College', ranking: 'Popular', description: 'Dawson Creek, British Columbia.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Booth University College', ranking: 'Popular', description: 'Winnipeg, Manitoba.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Selkirk College', ranking: 'Popular', description: 'Castlegar, British Columbia.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Northern College', ranking: 'Popular', description: 'Timmins, Ontario.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Assiniboine College', ranking: 'Popular', description: 'Brandon, Winnipeg & Dauphin, Manitoba.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Keyano College', ranking: 'Popular', description: 'Fort McMurray, Alberta.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Canadore College', ranking: 'Popular', description: 'North Bay, Ontario.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'North Island College', ranking: 'Popular', description: 'Comox Valley & Campbell River, British Columbia.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Olds College', ranking: 'Popular', description: 'Olds, Alberta.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Justice Institute of British Columbia', ranking: 'Popular', description: 'Maple Ridge & Pitt Meadows, British Columbia.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Columbia College', ranking: 'Popular', description: 'Vancouver, British Columbia.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Medicine Hat College', ranking: 'Popular', description: 'Medicine Hat, Alberta.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Great Plains College', ranking: 'Popular', description: 'Warman & Swift Current, Saskatchewan.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'North West College', ranking: 'Popular', description: 'North Battleford, Saskatchewan.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Suncrest College', ranking: 'Popular', description: 'Yorkton, Saskatchewan.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Acsenda School of Management', ranking: 'Popular', description: 'Vancouver, British Columbia.', programs: ['Undergraduate', 'International'] },
-      { name: 'Alexander College', ranking: 'Popular', description: 'Vancouver, British Columbia.', programs: ['Undergraduate', 'Diploma', 'International'] },
-      { name: 'Vancouver Film School', ranking: 'Popular', description: 'Vancouver, British Columbia.', programs: ['Diploma', 'Certificate', 'International'] },
-      { name: 'Luther College High School', ranking: 'Popular', description: 'Regina, Saskatchewan.', programs: ['Secondary', 'International'] },
-      { name: 'GLS University, Ahmedabad, India and Seneca Polytechnic, Toronto', ranking: 'Partnership', description: 'Ahmedabad, India & Toronto, Ontario.', programs: ['Pathway', 'Undergraduate', 'International'] },
+      { name: 'The University of British Columbia, Okanagan, British Columbia', ranking: 'Popular', description: 'Kelowna, British Columbia.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], logoSrc: '/universities/ubc-can.png' },
+      { name: 'University of Alberta (Only UG)', ranking: 'Only UG', description: 'Edmonton, Alberta.', programs: ['Undergraduate', 'International', 'Programs', 'Pathway'], logoSrc: '/universities/alberta-can.png' },
+      { name: 'University of Waterloo', ranking: 'Popular', description: 'Waterloo, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Co-op', 'International'], logoSrc: '/universities/waterloo-can.png' },
+      { name: "Queen's University (Only UG)", ranking: 'Only UG', description: 'Kingston, Ontario.', programs: ['Undergraduate', 'International', 'Programs', 'Pathway'], logoSrc: '/universities/queens-can.png' },
+      { name: 'University of Calgary Continuing Education', ranking: 'Popular', description: 'Calgary, Alberta.', programs: ['Continuing Education', 'Undergraduate', 'Professional', 'International'], logoSrc: '/universities/calgary-can.png' },
+      { name: 'University of Ottawa', ranking: 'Popular', description: 'Ottawa, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], logoSrc: '/universities/ottawa-can.png' },
+      { name: 'Dalhousie University', ranking: 'Popular', description: 'Halifax, Nova Scotia.', programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'], logoSrc: '/universities/dalhousie-can.png' },
+      { name: 'Northeastern University', ranking: 'Popular', description: 'Toronto (Ontario) and Vancouver Campus.', programs: ['Postgraduate', 'STEM', 'Business', 'Project Management'], logoSrc: '/universities/northeastern-can.png', website: 'https://www.northeastern.edu/', applyOnly: true },
+      { name: 'York University, School of Continuing Education', ranking: 'Popular', description: 'Toronto, Ontario.', programs: ['Continuing Education', 'Certificates', 'Professional', 'International'], logoSrc: '/universities/york-can.png' },
+      { name: 'University of Victoria in Partnership with Kaplan', ranking: 'Partnership', description: 'Victoria, British Columbia.', programs: ['Pathway', 'Undergraduate', 'Postgraduate', 'International'], logoSrc: '/universities/victoria-can.png' },
+      { name: 'Seneca Polytechnic', ranking: 'Polytechnic', description: 'King, Seneca, York & Newnham campuses, Ontario.', programs: ['Undergraduate', 'Postgraduate', 'Diplomas', 'STEM'], logoSrc: '/universities/seneca-polytechnic-logo.png', website: 'https://www.senecapolytechnic.ca' },
+      { name: 'GLS University, Ahmedabad, India and Seneca Polytechnic, Toronto', ranking: 'Pathway Partnership', description: 'Ahmedabad, India & Toronto, Ontario (pathway partnership).', programs: ['Pathway', 'Undergraduate', 'Business', 'IT'], logoSrc: '/universities/gls-university-logo.png', website: 'https://www.glsuniversity.ac.in', applyOnly: true },
     ],
     quickFacts: [
       { label: 'Language', value: 'English & French' },
@@ -448,6 +409,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Sydney and Canberra, Australia',
         website: 'www.unsw.edu.au',
+        logoSrc: '/universities/unsw-sydney-aus.png',
       },
       {
         name: 'Monash University, Melbourne (CRICOS Code 00008C)',
@@ -456,6 +418,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Caulfield, Clayton, Parkville, Peninsula',
         website: 'www.monash.edu',
+        logoSrc: '/universities/monash-aus.png',
       },
       {
         name: 'The University of Queensland, Brisbane (CRICOS Code 00025B)',
@@ -464,6 +427,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Brisbane',
         website: 'www.uq.edu.au/',
+        logoSrc: '/universities/uq-aus.png',
       },
       {
         name: 'University of Western Australia, Perth (CRICOS Code 00126G)',
@@ -472,6 +436,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Perth',
         website: 'https://www.uwa.edu.au/',
+        logoSrc: '/universities/uwa-aus.png',
       },
       {
         name: 'Adelaide University, Adelaide (CRICOS Code 04249J)',
@@ -480,6 +445,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Adelaide, Magill, Mawson Lakes & regional campuses',
         website: 'https://adelaideuni.edu.au/',
+        logoSrc: '/universities/adelaide-aus.png',
       },
       {
         name: 'University of Technology Sydney, Sydney (CRICOS Code 00099F)',
@@ -488,6 +454,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Sydney',
         website: 'https://www.uts.edu.au/',
+        logoSrc: '/universities/uts-aus.png',
       },
       {
         name: 'RMIT University, Melbourne (CRICOS Code 00122A)',
@@ -496,6 +463,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Melbourne City, Bundoora & Brunswick',
         website: 'www.rmit.edu.au',
+        logoSrc: '/universities/rmit-aus.png',
       },
       {
         name: 'Macquarie University, Sydney (CRICOS Code 00002J)',
@@ -504,6 +472,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Sydney',
         website: 'www.mq.edu.au',
+        logoSrc: '/universities/macquarie-aus.png',
       },
       {
         name: 'University of Wollongong, Wollongong (CRICOS Code 00102E)',
@@ -512,6 +481,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Wollongong and Sydney',
         website: 'https://www.uow.edu.au/',
+        logoSrc: '/universities/wollongong-aus.png',
       },
       {
         name: 'The University of Newcastle, Newcastle (CRICOS Code 00109J)',
@@ -520,6 +490,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Newcastle, Central Coast, Sydney',
         website: 'www.newcastle.edu.au',
+        logoSrc: '/universities/newcastle-aus.png',
       },
       {
         name: 'Deakin University, Melbourne, Geelong & Regional Campuses',
@@ -528,6 +499,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Melbourne (Burwood), Geelong and regional campuses',
         website: 'www.deakin.edu.au',
+        logoSrc: '/universities/deakin-aus.png',
       },
       {
         name: 'Chitkara University, Chandigarh, India and Australia Partnership',
@@ -536,6 +508,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Pathway', 'International'],
         location: 'Chandigarh and Himachal Pradesh',
         website: 'https://www.chitkara.edu.in/global/',
+        logoSrc: '/universities/chitkara-deakin-aus.png',
       },
       {
         name: 'Queensland University of Technology, Brisbane (CRICOS Code 00283J)',
@@ -544,6 +517,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Brisbane',
         website: 'www.qut.edu.au',
+        logoSrc: '/universities/qut-aus.png',
       },
       {
         name: 'La Trobe University, Melbourne & Sydney (CRICOS Code 00115M)',
@@ -552,6 +526,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Melbourne and Sydney',
         website: 'www.latrobe.edu.au',
+        logoSrc: '/universities/la-trobe-aus.png',
       },
       {
         name: 'Griffith University, Gold Coast & Brisbane (CRICOS Code 00233E)',
@@ -560,6 +535,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Brisbane and Gold Coast',
         website: 'www.griffith.edu.au',
+        logoSrc: '/universities/griffith-aus.png',
       },
       {
         name: 'Swinburne University of Technology, Melbourne (CRICOS Code 00111D)',
@@ -568,6 +544,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Hawthorn, Croydon & Wantirna',
         website: 'www.swinburne.edu.au',
+        logoSrc: '/universities/swinburne-aus.png',
       },
       {
         name: 'University of Tasmania, Hobart, Launceston, Sydney & Regional Campuses',
@@ -576,6 +553,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Hobart, Launceston, Sydney & regional campuses',
         website: 'www.utas.edu.au',
+        logoSrc: '/universities/tasmania-aus.png',
       },
       {
         name: 'University of Tasmania, Melbourne (CRICOS Code 00586B)',
@@ -584,6 +562,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Melbourne',
         website: 'https://www.utas.edu.au/study/campuses/melbourne',
+        logoSrc: '/universities/tasmania-aus.png',
       },
       {
         name: 'Flinders University, Adelaide (CRICOS Code 00114A)',
@@ -592,6 +571,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Adelaide & Darwin',
         website: 'www.flinders.edu.au',
+        logoSrc: '/universities/flinders-aus.png',
       },
       {
         name: 'Western Sydney University, Sydney City Campus',
@@ -600,6 +580,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Pathway', 'International'],
         location: 'Sydney City Campus',
         website: 'https://city.westernsydney.edu.au/',
+        logoSrc: '/universities/western-sydney-aus.png',
       },
       {
         name: 'University of Canberra, Sydney Hills (CRICOS Code 00212K)',
@@ -608,6 +589,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Sydney Hills',
         website: 'https://uca.edu.au/',
+        logoSrc: '/universities/canberra-aus.png',
       },
       {
         name: 'Western Sydney University International College',
@@ -616,6 +598,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Sydney',
         website: 'https://internationalcollege.westernsydney.edu.au/',
+        logoSrc: '/universities/western-sydney-ic-aus.png',
       },
       {
         name: 'Murdoch University, Perth Campus (CRICOS Code 00125J)',
@@ -624,6 +607,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Perth, Mandurah & Rockingham',
         website: 'https://www.murdoch.edu.au/',
+        logoSrc: '/universities/murdoch-aus.png',
       },
       {
         name: 'James Cook University, Townsville, Cairns & Brisbane (CRICOS Code 00117J)',
@@ -632,6 +616,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Townsville, Cairns, Brisbane, Singapore',
         website: 'www.jcu.edu.au/',
+        logoSrc: '/universities/jcu-aus.png',
       },
       {
         name: 'CQUniversity Australia, Sydney, Melbourne, Brisbane & Nationwide',
@@ -640,6 +625,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Sydney, Melbourne, Brisbane & nationwide campuses',
         website: 'www.cqu.edu.au',
+        logoSrc: '/universities/cqu-aus.png',
       },
       {
         name: 'Charles Darwin University, Darwin (CRICOS Code 00300K)',
@@ -648,6 +634,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Darwin and Sydney',
         website: 'www.cdu.edu.au/',
+        logoSrc: '/universities/cdu-aus.png',
       },
       {
         name: 'Bond University, Gold Coast (CRICOS Code 00017B)',
@@ -656,6 +643,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Gold Coast',
         website: 'https://bond.edu.au/',
+        logoSrc: '/universities/bond-aus.png',
       },
       {
         name: 'Victoria University, Sydney & Brisbane (CRICOS Code 03024E)',
@@ -664,6 +652,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Sydney, Brisbane & Melbourne',
         website: 'https://www.vu.edu.au/about-vu/our-campuses/sydney-and-brisbane',
+        logoSrc: '/universities/victoria-aus.png',
       },
       {
         name: 'Southern Cross University',
@@ -672,6 +661,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Lismore, Coffs Harbour, Gold Coast & regional campuses',
         website: 'https://www.scu.edu.au/',
+        logoSrc: '/universities/southern-cross-aus.png',
       },
       {
         name: 'The Hotel School Australia',
@@ -680,6 +670,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Sydney, Melbourne, Brisbane & Gold Coast',
         website: 'https://hotelschool.scu.edu.au/',
+        logoSrc: '/universities/hotel-school-aus.png',
       },
       {
         name: 'Charles Sturt University, Sydney | Melbourne (CRICOS)',
@@ -688,6 +679,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Melbourne and Sydney',
         website: 'www.csu.edu.au',
+        logoSrc: '/universities/charles-sturt-aus.png',
       },
       {
         name: 'University of the Sunshine Coast Australia, Sunshine Coast',
@@ -696,6 +688,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Sunshine Coast & Adelaide',
         website: 'https://www.usc.edu.au/',
+        logoSrc: '/universities/sunshine-coast-aus.png',
       },
       {
         name: 'University of the Sunshine Coast Australia, Adelaide',
@@ -704,6 +697,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Adelaide',
         website: 'https://www.usc.edu.au/',
+        logoSrc: '/universities/sunshine-coast-aus.png',
       },
       {
         name: 'The University of Notre Dame Australia, Fremantle',
@@ -712,6 +706,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Fremantle, Broome & Sydney',
         website: 'https://www.notredame.edu.au/',
+        logoSrc: '/universities/notre-dame-aus.png',
       },
       {
         name: 'SP Jain School of Global Management, Sydney',
@@ -720,6 +715,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'MBA', 'International'],
         location: 'Sydney',
         website: 'https://www.spjain.org/global',
+        logoSrc: '/universities/sp-jain-aus.png',
       },
       {
         name: 'UNSW College, Sydney (CRICOS Code 00098G)',
@@ -728,6 +724,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Sydney',
         website: 'https://www.unswglobal.unsw.edu.au',
+        logoSrc: '/universities/unsw-college-aus.png',
       },
       {
         name: 'Kaplan International College (CRICOS 03127E)',
@@ -736,6 +733,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Adelaide & Melbourne',
         website: 'https://www.kaplancollege.edu.au',
+        logoSrc: '/universities/kaplan-adelaide-aus.png',
       },
       {
         name: 'UTS College',
@@ -744,6 +742,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Sydney',
         website: 'https://utscollege.edu.au/',
+        logoSrc: '/universities/uts-college-aus.png',
       },
       {
         name: 'Charles Darwin University International College',
@@ -752,6 +751,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Darwin',
         website: 'https://www.cdu.edu.au/international/',
+        logoSrc: '/universities/cdu-aus.png',
       },
       {
         name: 'Engineering Institute of Technology, Perth',
@@ -760,6 +760,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Engineering', 'International'],
         location: 'Perth, Melbourne, Brisbane',
         website: 'https://www.eit.edu.au',
+        logoSrc: '/universities/eit-aus.png',
       },
       {
         name: 'ECA College of Health Sciences, Brisbane & Sydney',
@@ -768,6 +769,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Health Sciences', 'International'],
         location: 'Sydney & Brisbane',
         website: 'https://chs.edu.au/',
+        logoSrc: '/universities/chs-aus.png',
       },
       {
         name: 'Asia Pacific International College, Sydney & Melbourne',
@@ -776,6 +778,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Sydney, Melbourne, Brisbane',
         website: 'https://apic.edu.au/',
+        logoSrc: '/universities/apic-aus.png',
       },
       {
         name: 'Higher Education Leadership Institute, Melbourne (CRICOS)',
@@ -784,6 +787,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Melbourne',
         website: 'https://www.heli.edu.au/',
+        logoSrc: '/universities/heli-aus.png',
       },
       {
         name: 'Le Cordon Bleu, Adelaide, Sydney, Melbourne & Perth',
@@ -792,6 +796,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'Degree', 'Hospitality', 'International'],
         location: 'Adelaide, Sydney, Melbourne & Perth',
         website: 'https://www.cordonbleu.edu/english/australia',
+        logoSrc: '/universities/cordon-bleu-aus.png',
       },
       {
         name: 'Kaplan Business School, Sydney',
@@ -800,6 +805,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'MBA', 'International'],
         location: 'Adelaide, Brisbane, Gold Coast, Melbourne & Sydney',
         website: 'https://www.kbs.edu.au/',
+        logoSrc: '/universities/kbs-aus.png',
       },
       {
         name: 'International College of Management Sydney',
@@ -808,6 +814,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Sydney',
         website: 'https://www.icms.edu.au',
+        logoSrc: '/universities/icms-aus.png',
       },
       {
         name: 'Academy of Interactive Technology, Sydney (CRICOS)',
@@ -816,6 +823,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'Degree', 'Creative Technology', 'International'],
         location: 'Sydney & Melbourne',
         website: 'https://ait.edu.au/',
+        logoSrc: '/universities/ait-aus.png',
       },
       {
         name: 'Danford Higher Education, Melbourne (CRICOS)',
@@ -824,6 +832,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Melbourne',
         website: 'https://www.danfordhe.vic.edu.au',
+        logoSrc: '/universities/danford-aus.png',
       },
       {
         name: 'Excelsia University College, Sydney (CRICOS)',
@@ -832,6 +841,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Sydney',
         website: 'https://excelsia.edu.au/',
+        logoSrc: '/universities/excelsia-aus.png',
       },
       {
         name: 'Australian Performing Arts Conservatory, Brisbane',
@@ -840,6 +850,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'Degree', 'Performing Arts', 'International'],
         location: 'Brisbane',
         website: 'https://apac.edu.au/',
+        logoSrc: '/universities/apac-aus.png',
       },
       {
         name: 'Ironwood Institute Adelaide (CRICOS)',
@@ -848,6 +859,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Adelaide',
         website: 'https://ironwood.edu.au/',
+        logoSrc: '/universities/ironwood-aus.png',
       },
       {
         name: 'SAE University College, Brisbane, Byron Bay, Sydney',
@@ -856,6 +868,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'Degree', 'Creative Media', 'International'],
         location: 'Brisbane, Byron Bay, Sydney & Melbourne',
         website: 'https://sae.edu.au/',
+        logoSrc: '/universities/sae-aus.png',
       },
       {
         name: 'Australian College of Applied Professions, Sydney',
@@ -864,6 +877,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Pathway', 'International'],
         location: 'Adelaide, Brisbane, Byron Bay & Sydney',
         website: 'https://www.acap.edu.au/',
+        logoSrc: '/universities/acap-aus.png',
       },
       {
         name: 'The University of Newcastle College of International Education',
@@ -872,6 +886,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Newcastle',
         website: 'https://internationalcollege.newcastle.edu.au/',
+        logoSrc: '/universities/newcastle-aus.png',
       },
       {
         name: 'Curtin College, Perth (CRICOS Code 02042G)',
@@ -880,6 +895,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Perth',
         website: 'https://www.curtincollege.edu.au',
+        logoSrc: '/universities/curtin-aus.png',
       },
       {
         name: 'Deakin College, Melbourne (CRICOS Code 01590J)',
@@ -888,6 +904,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Melbourne, Geelong',
         website: 'https://www.deakincollege.edu.au',
+        logoSrc: '/universities/deakin-college-aus.png',
       },
       {
         name: 'Griffith College, Gold Coast & Brisbane (CRICOS Code 00237E)',
@@ -896,6 +913,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Brisbane City, Gold Coast',
         website: 'https://www.griffith.edu.au/college',
+        logoSrc: '/universities/griffith-college-aus.png',
       },
       {
         name: 'La Trobe College, Melbourne (CRICOS Code 03312D)',
@@ -904,6 +922,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Melbourne & Sydney',
         website: 'https://www.latrobecollegeaustralia.edu.au',
+        logoSrc: '/universities/la-trobe-college-aus.png',
       },
       {
         name: 'Sydney Institute of Business & Technology (SIBT), Sydney',
@@ -912,6 +931,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Sydney',
         website: 'https://www.sibt.nsw.edu.au',
+        logoSrc: '/universities/sibt-aus.png',
       },
       {
         name: 'Eynesbury College, Adelaide (CRICOS Code 00561M)',
@@ -920,6 +940,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Adelaide',
         website: 'https://www.eynesbury.navitas.com',
+        logoSrc: '/universities/eynesbury-aus.png',
       },
       {
         name: 'University of Canberra College (CRICOS)',
@@ -928,6 +949,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Canberra',
         website: 'https://www.canberra.edu.au/uc-college',
+        logoSrc: '/universities/uc-college-aus.png',
       },
       {
         name: 'Russo Business School, Brisbane (CRICOS)',
@@ -936,6 +958,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'Degree', 'Business', 'International'],
         location: 'Brisbane',
         website: 'https://www.russo.qld.edu.au/',
+        logoSrc: '/universities/russo-aus.png',
       },
       {
         name: 'LCI Melbourne (CRICOS Code 02201G)',
@@ -944,6 +967,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'Degree', 'Design', 'International'],
         location: 'Collingwood, Melbourne',
         website: 'https://www.lcimelbourne.edu.au/',
+        logoSrc: '/universities/lci-aus.png',
       },
       {
         name: 'Sarina Russo Institute, Brisbane (CRICOS)',
@@ -953,6 +977,7 @@ export const destinations: DestinationData[] = [
         location: 'Brisbane',
         website: 'https://www.sri.edu.au',
         applyOnly: true,
+        logoSrc: '/universities/sarina-russo-aus.png',
       },
       {
         name: 'Analytics Institute of Australia, Melbourne',
@@ -961,6 +986,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Melbourne',
         website: 'https://analyticsinstitute.edu.au/',
+        logoSrc: '/universities/analytics-institute-aus.png',
       },
       {
         name: 'GLS University, Ahmedabad, India and University of Technology Sydney Partnership',
@@ -969,6 +995,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Ahmedabad, Gujarat',
         website: 'https://www.glsuniversity.ac.in/',
+        logoSrc: '/universities/gls-uts-aus.png',
       },
       {
         name: "Masters' Union, Gurugram, and Griffith University Partnership",
@@ -978,6 +1005,7 @@ export const destinations: DestinationData[] = [
         location: 'Gold Coast & Brisbane',
         website: 'https://mastersunion.org/ug-overseas',
         applyOnly: true,
+        logoSrc: '/universities/masters-union-griffith-aus.png',
       },
     ],
     quickFacts: [
@@ -1015,6 +1043,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Auckland',
         website: 'https://www.auckland.ac.nz/en.html',
+        logoSrc: '/universities/university-of-auckland-nz.png'
       },
       {
         name: 'University of Otago, Dunedin',
@@ -1023,6 +1052,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Dunedin',
         website: 'https://www.otago.ac.nz/',
+        logoSrc: '/universities/university-of-otago-nz.png'
       },
       {
         name: 'University of Waikato, Hamilton',
@@ -1031,6 +1061,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Hamilton',
         website: 'https://www.waikato.ac.nz',
+        logoSrc: '/universities/university-of-waikato-nz.png'
       },
       {
         name: 'Massey University, Palmerston North',
@@ -1039,6 +1070,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Palmerston North, Auckland & nationwide campuses',
         website: 'https://www.massey.ac.nz/',
+        logoSrc: '/universities/massey-university-nz.png'
       },
       {
         name: 'Victoria University of Wellington, Wellington',
@@ -1047,6 +1079,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Wellington',
         website: 'https://www.wgtn.ac.nz',
+        logoSrc: '/universities/victoria-university-of-wellington-nz.png'
       },
       {
         name: 'University of Canterbury, Christchurch',
@@ -1055,6 +1088,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Christchurch',
         website: 'https://www.canterbury.ac.nz',
+        logoSrc: '/universities/university-of-canterbury-nz.png'
       },
       {
         name: 'Lincoln University, Lincoln',
@@ -1063,6 +1097,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'Lincoln, New Zealand',
         website: 'https://www.lincoln.ac.nz',
+        logoSrc: '/universities/lincoln-university-nz.png'
       },
       {
         name: 'Auckland University of Technology, Auckland',
@@ -1071,6 +1106,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Research', 'International'],
         location: 'City Campus (Auckland CBD)',
         website: 'https://www.aut.ac.nz',
+        logoSrc: '/universities/auckland-university-of-technology-nz.png'
       },
       {
         name: 'Unitec Institute of Technology, Auckland',
@@ -1079,6 +1115,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Auckland',
         website: 'https://www.unitec.ac.nz',
+        logoSrc: '/universities/unitec-institute-of-technology-nz.png'
       },
       {
         name: 'Otago Polytechnic, Dunedin & Auckland',
@@ -1087,6 +1124,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Dunedin, Cromwell and Auckland',
         website: 'https://www.op.ac.nz',
+        logoSrc: '/universities/otago-polytechnic-nz.png'
       },
       {
         name: 'Manukau Institute of Technology, Auckland',
@@ -1095,6 +1133,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Auckland',
         website: 'https://www.manukau.ac.nz',
+        logoSrc: '/universities/manukau-institute-of-technology-nz.png'
       },
       {
         name: 'Ara Institute of Canterbury, Christchurch',
@@ -1103,6 +1142,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Christchurch',
         website: 'https://www.ara.ac.nz',
+        logoSrc: '/universities/ara-institute-of-canterbury-nz.png'
       },
       {
         name: 'Eastern Institute of Technology, Napier',
@@ -1111,6 +1151,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: "Hawke's Bay, Auckland, Gisborne and regional campuses",
         website: 'https://www.eit.ac.nz',
+        logoSrc: '/universities/eastern-institute-of-technology-nz.png'
       },
       {
         name: 'Waikato Institute of Technology (Wintec), Hamilton',
@@ -1119,6 +1160,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Hamilton, Waikato',
         website: 'https://www.wintec.ac.nz/',
+        logoSrc: '/universities/waikato-institute-of-technology-nz.png'
       },
       {
         name: 'Nelson Marlborough Institute of Technology (NMIT), Nelson',
@@ -1127,6 +1169,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Nelson, Blenheim, and Auckland',
         website: 'https://www.nmit.ac.nz',
+        logoSrc: '/universities/nelson-marlborough-institute-of-technology-nz.png'
       },
       {
         name: 'Whitireia New Zealand, Porirua',
@@ -1135,6 +1178,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Porirua, Wellington, Petone, Auckland',
         website: 'https://www.whitireia.ac.nz',
+        logoSrc: '/universities/whitireia-new-zealand-nz.png'
       },
       {
         name: 'Southern Institute of Technology, Invercargill',
@@ -1143,6 +1187,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Invercargill',
         website: 'https://www.sit.ac.nz',
+        logoSrc: '/universities/southern-institute-of-technology-nz.png'
       },
       {
         name: 'Wellington Institute of Technology (WelTec), Wellington Region',
@@ -1151,6 +1196,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Petone, Porirua, Wellington, Te Kāhui',
         website: 'https://www.weltec.ac.nz',
+        logoSrc: '/universities/wellington-institute-of-technology-nz.png'
       },
       {
         name: 'Western Institute of Technology at Taranaki (WITT), New Plymouth',
@@ -1159,6 +1205,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'New Plymouth, North Island',
         website: 'https://www.witt.ac.nz',
+        logoSrc: '/universities/western-institute-of-technology-at-taranaki-nz.png'
       },
       {
         name: 'North Tec, Whangarei',
@@ -1167,6 +1214,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Whangarei, Auckland, Ngāwhā and regional campuses',
         website: 'https://www.northtec.ac.nz',
+        logoSrc: '/universities/northland-polytechnic-nz.png'
       },
       {
         name: 'The Universal College of Learning (UCOL), Palmerston North',
@@ -1175,6 +1223,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Palmerston North, Whanganui',
         website: 'https://www.ucol.ac.nz/',
+        logoSrc: '/universities/universal-college-of-learning-nz.png'
       },
       {
         name: 'Toi Ohomai Institute of Technology, Rotorua & Bay of Plenty',
@@ -1183,6 +1232,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Rotorua, Tauranga, Taupō, Tokoroa and regional campuses',
         website: 'https://www.toiohomai.ac.nz/',
+        logoSrc: '/universities/toi-ohomai-institute-of-technology-nz.png'
       },
       {
         name: 'New Zealand Skills and Education College, Auckland',
@@ -1191,6 +1241,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Diploma', 'International'],
         location: 'New Lynn, Manukau, Hamilton',
         website: 'https://nzse.ac.nz/',
+        logoSrc: '/universities/new-zealand-skills-and-education-college-nz.png'
       },
       {
         name: 'Pacific International Hotel Management School, New Plymouth',
@@ -1199,6 +1250,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'Degree', 'International'],
         location: 'New Plymouth',
         website: 'https://www.pihms.ac.nz',
+        logoSrc: '/universities/pacific-international-hotel-management-school-nz.png'
       },
       {
         name: 'New Zealand Tertiary College (NZTC), Auckland',
@@ -1207,6 +1259,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Auckland, Christchurch',
         website: 'https://www.nztertiarycollege.ac.nz/',
+        logoSrc: '/universities/new-zealand-tertiary-college-nz.png'
       },
       {
         name: 'Future Skills Academy, Auckland',
@@ -1215,6 +1268,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'International'],
         location: 'Auckland, Royal Oak, Manukau and regional centres',
         website: 'https://www.futureskills.co.nz/',
+        logoSrc: '/universities/future-skills-academy-nz.png'
       },
       {
         name: 'UC International College, Christchurch',
@@ -1223,6 +1277,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Christchurch',
         website: 'https://www.ucic.ac.nz',
+        logoSrc: '/universities/uc-international-college-nz.png'
       },
       {
         name: 'The University of Auckland International College',
@@ -1231,6 +1286,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Pathway', 'International'],
         location: 'Auckland',
         website: 'https://www.internationalcollege.auckland.ac.nz',
+        logoSrc: '/universities/university-of-auckland-international-college-nz.png'
       },
       {
         name: 'Yoobee College of Creative Innovation, Auckland',
@@ -1239,6 +1295,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'Degree', 'Creative Technology', 'International'],
         location: 'Auckland City, Christchurch & regional campuses',
         website: 'https://www.yoobee.ac.nz/',
+        logoSrc: '/universities/yoobee-college-of-creative-innovation-nz.png'
       },
       {
         name: 'University of Waikato College, Hamilton',
@@ -1247,6 +1304,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Hamilton',
         website: 'https://www.waikato.ac.nz/study/international-pathways',
+        logoSrc: '/universities/university-of-waikato-college-nz.png'
       },
       {
         name: 'Whitecliffe College',
@@ -1255,6 +1313,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'Degree', 'Creative Arts', 'International'],
         location: 'Auckland, Wellington, Manukau & Christchurch',
         website: 'https://www.whitecliffe.ac.nz',
+        logoSrc: '/universities/whitecliffe-college-nz.png'
       },
       {
         name: 'Le Cordon Bleu, Wellington',
@@ -1263,6 +1322,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'Degree', 'Hospitality', 'International'],
         location: 'Wellington',
         website: 'https://www.cordonbleu.edu/english/wellington-new-zealand',
+        logoSrc: '/universities/le-cordon-bleu-nz.png'
       },
       {
         name: 'New Zealand Airline Academy, Oamaru',
@@ -1271,6 +1331,7 @@ export const destinations: DestinationData[] = [
         programs: ['Diploma', 'Aviation', 'International'],
         location: 'Oamaru',
         website: 'https://www.nzaal.co.nz',
+        logoSrc: '/universities/new-zealand-airline-academy-nz.png'
       },
       {
         name: 'AcademyEX Education, Auckland',
@@ -1279,6 +1340,7 @@ export const destinations: DestinationData[] = [
         programs: ['Micro-credential', 'Postgraduate', 'International'],
         location: 'Auckland',
         website: 'https://academyex.com/',
+        logoSrc: '/universities/academyex-nz.png'
       },
       {
         name: 'New Zealand Management Academies (NZMA), Auckland',
@@ -1287,6 +1349,7 @@ export const destinations: DestinationData[] = [
         programs: ['Certificate', 'Diploma', 'International'],
         location: 'Auckland, Sylvia Park, Hamilton & nationwide campuses',
         website: 'https://www.nzma.ac.nz/',
+        logoSrc: '/universities/nzma-nz.png'
       },
       {
         name: 'New Zealand Industry Training Enterprise (NZITE)',
@@ -1296,6 +1359,7 @@ export const destinations: DestinationData[] = [
         location: 'Auckland, Tauranga',
         website: 'https://nzite.co.nz/',
         applyOnly: true,
+        logoSrc: '/universities/nzite-nz.png'
       },
       {
         name: 'International College of Auckland, Auckland',
@@ -1304,6 +1368,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Diploma', 'Pathway', 'International'],
         location: 'Auckland',
         website: 'https://ica.ac.nz/',
+        logoSrc: '/universities/ica-nz.png'
       },
       {
         name: 'UP International College (AUT), Auckland',
@@ -1321,6 +1386,7 @@ export const destinations: DestinationData[] = [
         location: 'Auckland',
         website: 'https://www.ais.ac.nz/',
         applyOnly: true,
+        logoSrc: '/universities/ais-nz.png'
       },
       {
         name: 'UP International College Victoria',
@@ -1330,6 +1396,7 @@ export const destinations: DestinationData[] = [
         location: 'Wellington, New Zealand',
         website: 'https://wgtn.up.education/',
         applyOnly: true,
+        logoSrc: '/universities/victoria-university-of-wellington-international-college-nz.png'
       },
     ],
     quickFacts: [
@@ -1367,6 +1434,7 @@ export const destinations: DestinationData[] = [
         programs: ['Computer Science', 'Data Science', 'Business', 'Engineering'],
         location: 'Bremen, Germany',
         website: 'https://www.jacobs-university.de',
+        logoSrc: '/universities/constructor-de.png',
       },
       {
         name: 'Steinbeis University, Berlin (Only PG)',
@@ -1375,6 +1443,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Business Analytics', 'Engineering Management'],
         location: 'Berlin',
         website: 'https://www.steinbeis-next.de/',
+        logoSrc: '/universities/steinbeis-de.png',
       },
       {
         name: 'SRH University, Berlin, Hamburg, Leipzig, Dresden, Munich and Heidelberg Campuses',
@@ -1383,6 +1452,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Engineering', 'Hospitality', 'Healthcare'],
         location: 'Berlin, Hamburg, Leipzig, Dresden, Munich, Heidelberg & other campuses',
         website: 'https://www.srh-university.de/en/',
+        logoSrc: '/universities/srh-berlin-de.png',
       },
       {
         name: 'HHL Leipzig Graduate School of Management',
@@ -1391,6 +1461,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Finance', 'Entrepreneurship', 'Management'],
         location: 'Leipzig',
         website: 'https://www.hhl.de/',
+        logoSrc: '/universities/hhl-leipzig-de.png',
       },
       {
         name: 'SRH Fernhochschule - The Distance Learning University, Riedlingen',
@@ -1399,6 +1470,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Psychology', 'Digital Management', 'Law'],
         location: 'Riedlingen, Germany (distance learning)',
         website: 'https://www.srh-fernhochschule.de/en/',
+        logoSrc: '/universities/srh-mobile-de.png',
         applyOnly: true,
       },
       {
@@ -1408,6 +1480,7 @@ export const destinations: DestinationData[] = [
         programs: ['Technology Management', 'Innovation', 'Business', 'Engineering'],
         location: 'Hamburg',
         website: 'https://www.nithh.de/',
+        logoSrc: '/universities/nit-hamburg-de.png',
       },
       {
         name: 'Hamburg University of Technology (TUHH), Hamburg',
@@ -1416,6 +1489,7 @@ export const destinations: DestinationData[] = [
         programs: ['Mechanical Engineering', 'Electrical Engineering', 'AI', 'Environmental Engineering'],
         location: 'Hamburg',
         website: 'https://www.tuhh.de/',
+        logoSrc: '/universities/tuhh-de.png',
         applyOnly: true,
       },
       {
@@ -1425,6 +1499,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business Administration', 'Accounting', 'HR', 'International Management'],
         location: 'Essen',
         website: 'https://www.fom-international.com',
+        logoSrc: '/universities/fom-de.png',
       },
       {
         name: 'EBS University, Wiesbaden',
@@ -1433,6 +1508,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Finance', 'Law', 'Real Estate Management'],
         location: 'Rheingau',
         website: 'https://www.ebs.edu/en',
+        logoSrc: '/universities/ebs-de.png',
       },
       {
         name: 'International School of Management, Dortmund',
@@ -1441,6 +1517,7 @@ export const destinations: DestinationData[] = [
         programs: ['International Management', 'Marketing', 'Finance', 'Data Analytics'],
         location: 'Dortmund, Frankfurt/Main, Munich & other campuses',
         website: 'https://www.ism.de',
+        logoSrc: '/universities/ism-de.png',
       },
       {
         name: 'CBS University of Applied Science, Cologne',
@@ -1449,6 +1526,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Management', 'International'],
         location: 'Cologne',
         website: 'https://www.cbs.de',
+        logoSrc: '/universities/cbs-de.png',
       },
       {
         name: 'Arden University',
@@ -1457,6 +1535,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Berlin',
         website: 'https://arden.ac.uk/where-to-study/europe/berlin',
+        logoSrc: '/universities/arden-de.png',
       },
       {
         name: 'GISMA University of Applied Sciences GmbH, Berlin',
@@ -1465,6 +1544,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Business', 'International'],
         location: 'Potsdam and Berlin',
         website: 'https://www.gisma.com',
+        logoSrc: '/universities/gisma-de.png',
       },
       {
         name: 'New European College, Munich',
@@ -1473,6 +1553,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'International'],
         location: 'Munich',
         website: 'https://www.new-european-college.com',
+        logoSrc: '/universities/nec-munich-de.png',
       },
       {
         name: 'EU Business School, Munich',
@@ -1481,6 +1562,7 @@ export const destinations: DestinationData[] = [
         programs: ['BBA', 'MBA', 'International'],
         location: 'Munich',
         website: 'https://www.euruni.edu',
+        logoSrc: '/universities/euruni-de.png',
       },
       {
         name: 'Munich University of Digital Technology & Applied Sciences',
@@ -1489,6 +1571,7 @@ export const destinations: DestinationData[] = [
         programs: ['Computer Science', 'Engineering', 'Digital Business', 'International'],
         location: 'Munich',
         website: 'https://uni-munich.de/',
+        logoSrc: '/universities/mudt-de.png',
         applyOnly: true,
       },
       {
@@ -1498,6 +1581,7 @@ export const destinations: DestinationData[] = [
         programs: ['BBA', 'MBA', 'International'],
         location: 'Munich Business School',
         website: 'https://www.munich-business-school.de/',
+        logoSrc: '/universities/mbs-de.png',
       },
       {
         name: 'Accadis University of Applied Sciences',
@@ -1506,6 +1590,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Bad Homburg',
         website: 'https://international.accadis-hochschule.de/en',
+        logoSrc: '/universities/accadis-de.png',
         applyOnly: true,
       },
       {
@@ -1515,6 +1600,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'International'],
         location: 'Berlin',
         website: 'https://www.berlinsbi.com',
+        logoSrc: '/universities/berlinsbi-de.png',
       },
       {
         name: 'Fresenius University of Applied Sciences, Idstein',
@@ -1523,6 +1609,7 @@ export const destinations: DestinationData[] = [
         programs: ['Health', 'Business', 'International'],
         location: 'Idstein & campuses nationwide',
         website: 'https://www.hs-fresenius.de/',
+        logoSrc: '/universities/fresenius-de.png',
         applyOnly: true,
       },
       {
@@ -1532,6 +1619,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Design', 'Tech', 'International'],
         location: 'Berlin',
         website: 'https://www.ue-germany.com/en',
+        logoSrc: '/universities/ue-germany-de.png',
       },
       {
         name: 'Karlshochschule International University',
@@ -1540,6 +1628,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Karlsruhe',
         website: 'https://karlshochschule.de/en',
+        logoSrc: '/universities/karlshochschule-de.png',
         applyOnly: true,
       },
       {
@@ -1549,6 +1638,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'International'],
         location: 'Berlin',
         website: 'https://www.icn-artem.com/',
+        logoSrc: '/universities/icn-berlin-de.png',
       },
       {
         name: 'Macromedia University of Applied Sciences',
@@ -1557,6 +1647,7 @@ export const destinations: DestinationData[] = [
         programs: ['Media', 'Design', 'Business', 'International'],
         location: 'Munich',
         website: 'https://www.macromedia-fachhochschule.de/en/',
+        logoSrc: '/universities/macromedia-de.png',
       },
       {
         name: 'Navitas - Lancaster University, Leipzig',
@@ -1565,6 +1656,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Leipzig',
         website: 'https://www.lancasteruniversityleipzig.com',
+        logoSrc: '/universities/lancaster-leipzig-de.png',
       },
       {
         name: 'University Targu Mures Medical Campus (UMCH)',
@@ -1573,6 +1665,7 @@ export const destinations: DestinationData[] = [
         programs: ['Medicine', 'International'],
         location: 'Hamburg Campus',
         website: 'https://edu.umch.de/',
+        logoSrc: '/universities/umch-de.png',
       },
       {
         name: 'Media Design University of Applied Sciences, Berlin',
@@ -1581,6 +1674,7 @@ export const destinations: DestinationData[] = [
         programs: ['Design', 'Media', 'International'],
         location: 'Berlin',
         website: 'https://www.mediadesign.de/en',
+        logoSrc: '/universities/mdh-de.png',
       },
       {
         name: 'Schiller International University, Heidelberg',
@@ -1589,6 +1683,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Heidelberg',
         website: 'https://schiller.edu/heidelberg',
+        logoSrc: '/universities/schiller-de.png',
       },
       {
         name: 'Berlin International College',
@@ -1597,6 +1692,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Pathway', 'International'],
         location: 'Berlin',
         website: 'https://www.berlin-international.de/en/',
+        logoSrc: '/universities/bic-berlin-de.png',
         applyOnly: true,
       },
       {
@@ -1606,6 +1702,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Göttingen',
         website: 'https://www.pfh.de/en',
+        logoSrc: '/universities/pfh-de.png',
       },
       {
         name: 'Fachhochschule des Mittelstands (FHM)',
@@ -1614,6 +1711,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Bielefeld',
         website: 'https://www.fhm.de/en',
+        logoSrc: '/universities/fhm-de.png',
         applyOnly: true,
       },
       {
@@ -1623,12 +1721,14 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Pathway', 'International'],
         location: 'Bedburg-Hau',
         website: 'https://www.german-international-college.de/en/',
+        logoSrc: '/universities/gic-berlin-de.png',
         applyOnly: true,
       },
       {
         name: 'Whitecliffe University of Applied Sciences (Berlin International)',
         ranking: 'University of Applied Sciences',
         description: 'Oxford International pathway campus in Berlin.',
+        logoSrc: '/universities/whitecliffe-de.png',
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Berlin, Germany',
         website: 'https://www.oxfordinternational.com/',
@@ -1641,6 +1741,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'International'],
         location: 'Mannheim',
         website: 'https://www.hdwm.de/',
+        logoSrc: '/universities/hdwm-de.png',
         applyOnly: true,
       },
       {
@@ -1650,6 +1751,7 @@ export const destinations: DestinationData[] = [
         programs: ['Undergraduate', 'Postgraduate', 'Health', 'International'],
         location: 'Berlin',
         website: 'https://www.hi-university.de/en',
+        logoSrc: '/universities/health-innovation-de.png',
         applyOnly: true,
       },
       {
@@ -1659,6 +1761,7 @@ export const destinations: DestinationData[] = [
         programs: ['Language', 'Foundation', 'International'],
         location: 'Germany',
         website: 'https://www.eurasia-institute.com',
+        logoSrc: '/universities/eurasia-de.png',
         applyOnly: true,
       },
       {
@@ -1668,12 +1771,14 @@ export const destinations: DestinationData[] = [
         programs: ['Pathway', 'International'],
         location: 'Gujarat, India & Germany',
         website: 'https://en.ism.de/',
+        logoSrc: '/universities/ism-management-de.png',
         applyOnly: true,
       },
       {
         name: 'Rahn Education, Leipzig and Halle Campus (Studienkolleg)',
         ranking: 'Studienkolleg',
         description: 'Foundation year and pathway programmes.',
+        logoSrc: '/universities/rahn-de.png',
         programs: ['Studienkolleg', 'Pathway', 'International'],
         location: 'Leipzig and Halle',
         website: 'https://www.rahn.education',
@@ -1758,6 +1863,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business Management', 'Finance', 'Data Analytics', 'International Business'],
         location: 'Paris',
         website: 'https://www.skema.edu',
+        logoSrc: '/universities/skema-business-school-fr.png',
         applyOnly: true,
       },
       {
@@ -1767,6 +1873,7 @@ export const destinations: DestinationData[] = [
         programs: ['MIM', 'MBA', 'Supply Chain', 'Digital Marketing'],
         location: 'Reims Campus, Rouen Campus',
         website: 'https://www.neoma-bs.com',
+        logoSrc: '/universities/neoma-business-school-fr.png',
       },
       {
         name: 'Excelia Group, La Rochelle',
@@ -1775,6 +1882,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business Administration', 'Hospitality', 'Finance', 'Sustainability'],
         location: 'La Rochelle, Paris, Tours, Orléans',
         website: 'https://www.excelia-group.com/',
+        logoSrc: '/universities/excelia-fr.png',
       },
       {
         name: 'Paris School of Business, Paris',
@@ -1783,6 +1891,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Luxury Brand Management', 'Finance', 'Entrepreneurship'],
         location: 'Paris',
         website: 'https://www.psbedu.paris/en',
+        logoSrc: '/universities/paris-school-of-business-fr.png',
         applyOnly: true,
       },
       {
@@ -1792,6 +1901,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'International Business', 'Marketing', 'Finance'],
         location: 'Strasbourg',
         website: 'https://www.em-strasbourg.eu/',
+        logoSrc: '/universities/em-strasbourg-business-school-fr.png',
         applyOnly: true,
       },
       {
@@ -1801,6 +1911,7 @@ export const destinations: DestinationData[] = [
         programs: ['MIM', 'International Business', 'Data & AI', 'Finance'],
         location: 'Rennes, Paris',
         website: 'https://www.rennes-sb.com',
+        logoSrc: '/universities/rennes-school-of-business-fr.png',
       },
       {
         name: 'Montpellier Business School, Montpellier',
@@ -1809,6 +1920,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Business Analytics', 'Marketing', 'Finance'],
         location: 'Montpellier, France',
         website: 'https://www.montpellier-bs.com/',
+        logoSrc: '/universities/montpellier-business-school-fr.png',
       },
       {
         name: 'ICN Business School, Nancy and Paris Campus',
@@ -1817,6 +1929,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Innovation', 'Luxury & Design Management', 'Marketing'],
         location: 'Paris, Nancy',
         website: 'https://www.icn-artem.com/en/',
+        logoSrc: '/universities/icn-business-school-fr.png',
       },
       {
         name: 'ESSCA School of Management, Angers',
@@ -1825,6 +1938,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'International Business', 'Finance', 'Digital Strategy'],
         location: 'Aix-en-Provence, Paris, Angers & other campuses',
         website: 'https://www.essca.fr/en/',
+        logoSrc: '/universities/essca-fr.png',
       },
       {
         name: 'EM Normandie Business School, Paris',
@@ -1833,6 +1947,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Finance', 'Marketing', 'International Business'],
         location: 'Paris, Le Havre',
         website: 'https://www.em-normandie.fr/',
+        logoSrc: '/universities/em-normandie-business-school-fr.png',
       },
       {
         name: 'ESDES School of Business and Management, Lyon',
@@ -1841,6 +1956,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Marketing', 'Finance', 'Entrepreneurship'],
         location: 'Lyon',
         website: 'https://www.esdes.fr/',
+        logoSrc: '/universities/esdes-business-school-fr.png',
         applyOnly: true,
       },
       {
@@ -1850,6 +1966,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Finance', 'Supply Chain'],
         location: 'Paris, Bordeaux, Marseille, Toulon',
         website: 'https://student.kedge.edu/',
+        logoSrc: '/universities/kedge-business-school-fr.png',
       },
       {
         name: 'Clermont School of Business, Clermont-Ferrand',
@@ -1858,6 +1975,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Finance', 'Marketing', 'Entrepreneurship'],
         location: 'Clermont-Ferrand',
         website: 'https://www.esc-clermont.fr/en/',
+        logoSrc: '/universities/clermont-school-of-business-fr.png',
       },
       {
         name: 'Toulouse Business School',
@@ -1866,6 +1984,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Aerospace Business', 'Finance', 'Marketing'],
         location: 'Toulouse and Paris Campus',
         website: 'https://www.tbs-education.com/',
+        logoSrc: '/universities/tbs-education-fr.png',
         applyOnly: true,
       },
       {
@@ -1875,6 +1994,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Marketing', 'Finance', 'Luxury & Wine'],
         location: 'Bordeaux, Paris, Lyon, Marseille',
         website: 'https://www.inseec.com/en/',
+        logoSrc: '/universities/inseec-business-school-fr.png',
       },
       {
         name: 'ESCE International Business School, Paris',
@@ -1883,6 +2003,7 @@ export const destinations: DestinationData[] = [
         programs: ['International Business', 'Management', 'Finance', 'Marketing'],
         location: 'La Défense, Paris',
         website: 'https://www.esce.fr/en/',
+        logoSrc: '/universities/esce-international-business-school-fr.png',
       },
       {
         name: 'ECE Engineering School, Paris',
@@ -1891,6 +2012,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Computer Science', 'Data', 'Cybersecurity'],
         location: 'Paris, Lyon, Rennes, Bordeaux, Toulouse & other campuses',
         website: 'https://www.ece.fr/en/',
+        logoSrc: '/universities/ece-engineering-school-fr.png',
       },
       {
         name: 'SupdePub School of Creation and Communication, Paris',
@@ -1899,6 +2021,7 @@ export const destinations: DestinationData[] = [
         programs: ['Communication', 'Design', 'Marketing', 'Digital Media'],
         location: 'Paris, Bordeaux, Lyon, Toulouse & other campuses',
         website: 'https://www.supdepub.com/en/',
+        logoSrc: '/universities/sup-de-pub-fr.png',
       },
       {
         name: 'HEIP, School of International and Political Studies, Paris',
@@ -1907,6 +2030,7 @@ export const destinations: DestinationData[] = [
         programs: ['International Relations', 'Political Science', 'Law', 'Geopolitics'],
         location: 'Paris',
         website: 'https://www.heip.fr/en/',
+        logoSrc: '/universities/heip-fr.png',
       },
       {
         name: 'ESAIP Graduate School of Engineering',
@@ -1915,6 +2039,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Computer Science', 'Embedded Systems', 'Networks'],
         location: 'Angers, France',
         website: 'https://en.esaip.org/',
+        logoSrc: '/universities/esaip-engineering-school-fr.png',
         applyOnly: true,
       },
       {
@@ -1924,6 +2049,7 @@ export const destinations: DestinationData[] = [
         programs: ['Data Science', 'AI', 'Engineering', 'Applied Computing'],
         location: 'Paris, Sophia Antipolis',
         website: 'https://dsti.school/',
+        logoSrc: '/universities/dsti-school-of-engineering-fr.png',
         applyOnly: true,
       },
       {
@@ -1933,6 +2059,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Entrepreneurship', 'Marketing', 'Finance'],
         location: 'Paris',
         website: 'https://www.edcparis.edu/en/',
+        logoSrc: '/universities/edc-paris-business-school-fr.png',
         applyOnly: true,
       },
       {
@@ -1942,6 +2069,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Finance', 'Marketing'],
         location: 'Paris',
         website: 'https://www.eslsca.fr/en/',
+        logoSrc: '/universities/eslsca-business-school-paris-fr.png',
         applyOnly: true,
       },
       {
@@ -1951,6 +2079,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Wine & Spirits Business', 'Finance', 'Marketing'],
         location: 'Dijon, Lyon',
         website: 'https://global.bsb-education.com/',
+        logoSrc: '/universities/burgundy-school-of-business-fr.png',
       },
       {
         name: 'Institut supérieur d\'électronique de Paris (ISEP)',
@@ -1959,6 +2088,7 @@ export const destinations: DestinationData[] = [
         programs: ['Electronics', 'Computer Science', 'Telecommunications', 'Cybersecurity'],
         location: 'Paris',
         website: 'https://www.isep.org',
+        logoSrc: '/universities/isep-fr.png',
       },
       {
         name: 'EPITA - School of Engineering and Computer Science, Paris',
@@ -1967,6 +2097,7 @@ export const destinations: DestinationData[] = [
         programs: ['Computer Science', 'Software Engineering', 'AI', 'Cybersecurity'],
         location: 'Paris',
         website: 'https://www.epita.fr/en/',
+        logoSrc: '/universities/epita-fr.png',
         applyOnly: true,
       },
       {
@@ -1976,6 +2107,7 @@ export const destinations: DestinationData[] = [
         programs: ['Electrical Engineering', 'Computer Science', 'Automation', 'Energy'],
         location: 'Rouen',
         website: 'https://www.esigelec.fr/en',
+        logoSrc: '/universities/esigelec-fr.png',
       },
       {
         name: 'Istituto Marangoni, Mumbai, India and Paris, France',
@@ -1993,6 +2125,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Computer Science', 'Digital Systems', 'Research'],
         location: 'Lille',
         website: 'https://imt-nord-europe.fr/en/',
+        logoSrc: '/universities/imt-nord-europe-fr.png',
         applyOnly: true,
       },
       {
@@ -2002,6 +2135,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Marketing', 'Finance', 'International Business'],
         location: 'Paris',
         website: 'https://www.iscparis.com',
+        logoSrc: '/universities/isc-paris-fr.png',
       },
       {
         name: 'Le Cordon Bleu, Paris',
@@ -2010,6 +2144,7 @@ export const destinations: DestinationData[] = [
         programs: ['Culinary Arts', 'Pastry', 'Hospitality Management', 'Wine Studies'],
         location: 'Paris',
         website: 'https://www.lcbparis.com',
+        logoSrc: '/universities/le-cordon-bleu-paris-fr.png',
       },
       {
         name: 'De Vinci Higher Education, Paris',
@@ -2018,6 +2153,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Management', 'Digital Media', 'Design'],
         location: 'Nanterre, Paris',
         website: 'https://www.devinci.fr',
+        logoSrc: '/universities/de-vinci-higher-education-fr.png',
       },
       {
         name: 'College de Paris, Paris',
@@ -2026,6 +2162,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Digital', 'Hospitality', 'Professional Training'],
         location: 'Paris',
         website: 'https://www.collegedeparis.com',
+        logoSrc: '/universities/college-de-paris-fr.png',
         applyOnly: true,
       },
       {
@@ -2035,6 +2172,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Law', 'International Relations', 'Postgraduate'],
         location: 'Paris',
         website: 'https://www.qmul.ac.uk/about/howtohelp/',
+        logoSrc: '/universities/queen-mary-paris-fr.png',
       },
       {
         name: 'Istituto Marangoni Fashion and Design School, Paris',
@@ -2051,6 +2189,7 @@ export const destinations: DestinationData[] = [
         programs: ['Culinary Arts', 'Pastry', 'Hospitality', 'Restaurant Management'],
         location: 'Paris',
         website: 'https://www.ecoleducasse.com/en/campuses/',
+        logoSrc: '/universities/ecole-ducasse-paris-fr.png',
         applyOnly: true,
       },
       {
@@ -2060,6 +2199,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Management', 'International', 'Digital'],
         location: 'Paris',
         website: 'https://www.berlinbsbi.com/campuses/paris/',
+        logoSrc: '/universities/bsbi-paris-fr.png',
         applyOnly: true,
       },
       {
@@ -2069,6 +2209,7 @@ export const destinations: DestinationData[] = [
         programs: ['International Business', 'MBA', 'Psychology', 'International Relations'],
         location: 'Paris',
         website: 'https://schiller.edu/paris',
+        logoSrc: '/universities/schiller-international-paris-fr.png',
         applyOnly: true,
       },
       {
@@ -2078,6 +2219,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Marketing', 'HR', 'Entrepreneurship'],
         location: 'Paris',
         website: 'https://www.ema.education/',
+        logoSrc: '/universities/ema-paris-fr.png',
         applyOnly: true,
       },
       {
@@ -2087,6 +2229,7 @@ export const destinations: DestinationData[] = [
         programs: ['Computer Science', 'Cybersecurity', 'AI', 'DevOps'],
         location: 'Paris',
         website: 'https://www.epitech.eu/',
+        logoSrc: '/universities/epitech-fr.png',
         applyOnly: true,
       },
       {
@@ -2096,6 +2239,7 @@ export const destinations: DestinationData[] = [
         programs: ['Law', 'Legal Practice', 'Business Law', 'Compliance'],
         location: 'Paris',
         website: 'https://www.ecolehead.fr/',
+        logoSrc: '/universities/head-school-law-fr.png',
         applyOnly: true,
       },
       {
@@ -2105,6 +2249,7 @@ export const destinations: DestinationData[] = [
         programs: ['Graphic Design', 'UX/UI', 'Motion Design', 'Art Direction'],
         location: 'Paris',
         website: 'https://www.mjm-design.com/',
+        logoSrc: '/universities/mjm-graphic-design-fr.png',
         applyOnly: true,
       },
       {
@@ -2114,6 +2259,7 @@ export const destinations: DestinationData[] = [
         programs: ['Executive MBA', 'Leadership', 'Management', 'Coaching'],
         location: 'Paris',
         website: 'https://www.agilityo.com/',
+        logoSrc: '/universities/agilityo-executive-fr.png',
         applyOnly: true,
       },
       {
@@ -2123,6 +2269,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Marketing', 'Finance', 'International Business'],
         location: 'Lyon',
         website: 'https://aura-group.com/',
+        logoSrc: '/universities/aura-management-fr.png',
         applyOnly: true,
       },
       {
@@ -2132,6 +2279,7 @@ export const destinations: DestinationData[] = [
         programs: ['Journalism', 'Media', 'Audiovisual', 'Digital Communication'],
         location: 'Paris',
         website: 'https://www.mediaschoolinternational.com',
+        logoSrc: '/universities/mediaschool-fr.png',
         applyOnly: true,
       },
       {
@@ -2141,6 +2289,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Business', 'Pathway to Degree', 'International'],
         location: 'Paris',
         website: 'https://www.icn-artem.com/',
+        logoSrc: '/universities/icn-paris-fr.png',
         applyOnly: true,
       },
       {
@@ -2150,6 +2299,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business Administration', 'Management', 'Finance', 'International'],
         location: 'Lyon',
         website: 'https://www.cefam.fr/en/',
+        logoSrc: '/universities/cefam-lyon-fr.png',
         applyOnly: true,
       },
       {
@@ -2159,6 +2309,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Marketing', 'Finance', 'HR'],
         location: 'Paris',
         website: 'https://www.mba-esg.com/',
+        logoSrc: '/universities/mba-esg-fr.png',
         applyOnly: true,
       },
       {
@@ -2168,6 +2319,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hospitality', 'Culinary Arts', 'Restaurant Management', 'Events'],
         location: 'Écully',
         website: 'https://en.institutlyfe.com/',
+        logoSrc: '/universities/lyfe-institute-fr.png',
         applyOnly: true,
       },
       {
@@ -2177,6 +2329,7 @@ export const destinations: DestinationData[] = [
         programs: ['Filmmaking', 'Directing', 'Screenwriting', 'Sound'],
         location: 'Paris',
         website: 'https://international.esra.edu/',
+        logoSrc: '/universities/esra-film-fr.png',
         applyOnly: true,
       },
       {
@@ -2186,6 +2339,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Entrepreneurship', 'Marketing', 'Innovation'],
         location: 'Rennes',
         website: 'https://www.the-land.bzh/en/',
+        logoSrc: '/universities/land-school-fr.png',
         applyOnly: true,
       },
       {
@@ -2195,6 +2349,7 @@ export const destinations: DestinationData[] = [
         programs: ['Tourism', 'Hospitality', 'Events', 'Management'],
         location: 'Toulouse',
         website: 'https://grand-sud.fr/en/welcome/',
+        logoSrc: '/universities/grand-sud-tourism-fr.png',
         applyOnly: true,
       },
       {
@@ -2204,6 +2359,7 @@ export const destinations: DestinationData[] = [
         programs: ['Luxury Marketing', 'Brand Management', 'Retail', 'Communication'],
         location: 'Paris',
         website: 'https://www.supdeluxe.com/fr/',
+        logoSrc: '/universities/sup-de-luxe-fr.png',
         applyOnly: true,
       },
       {
@@ -2213,6 +2369,7 @@ export const destinations: DestinationData[] = [
         programs: ['Sports Management', 'Marketing', 'Events', 'Business'],
         location: 'Paris',
         website: 'https://www.sportsmanagementschool.fr/',
+        logoSrc: '/universities/sports-management-school-fr.png',
         applyOnly: true,
       },
       {
@@ -2222,6 +2379,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'European Business', 'Finance', 'Leadership'],
         location: 'Paris',
         website: 'https://www.cass.edu.eu/',
+        logoSrc: '/universities/cass-european-fr.png',
         applyOnly: true,
       },
       {
@@ -2231,6 +2389,7 @@ export const destinations: DestinationData[] = [
         programs: ['BBA', 'MBA', 'Digital Marketing', 'Luxury Brand Management'],
         location: 'Paris',
         website: 'https://www.american-business-college-paris.com/',
+        logoSrc: '/universities/abs-paris-fr-v2.png',
         applyOnly: true,
       },
       {
@@ -2240,6 +2399,7 @@ export const destinations: DestinationData[] = [
         programs: ['Aerospace Engineering', 'Avionics', 'Space Systems', 'Mechanical Engineering'],
         location: 'Paris, Toulouse and Lyon',
         website: 'https://www.ipsa.fr/en/',
+        logoSrc: '/universities/ipsa-engineering-fr.png',
         applyOnly: true,
       },
       {
@@ -2249,6 +2409,7 @@ export const destinations: DestinationData[] = [
         programs: ['Fashion Design', 'Fashion Communication', 'Styling', 'Pattern Making'],
         location: 'Paris',
         website: 'https://www.atelier-chardon-savard.com/',
+        logoSrc: '/universities/atelier-chardon-savard-fr.png',
         applyOnly: true,
       },
     ],
@@ -2282,15 +2443,15 @@ export const destinations: DestinationData[] = [
       'Netherlands offers excellent career opportunities to international students',
     ],
     universities: [
-      { name: 'Erasmus University Rotterdam, Rotterdam', ranking: 'Research University', description: 'Strong global reputation in business, economics, and social sciences.', programs: ['Business', 'Economics', 'Management', 'Social Sciences'] },
-      { name: 'University of Twente, Enschede', ranking: 'Technical University', description: 'Innovation-driven university known for engineering and technology.', programs: ['Engineering', 'Computer Science', 'Data Science', 'Business'] },
-      { name: 'Radboud University, Nijmegen', ranking: 'Research University', description: 'Comprehensive university with strong research-led teaching.', programs: ['Medicine', 'Science', 'Law', 'Humanities'] },
-      { name: 'Wittenborg University of Applied Sciences, Amsterdam and Apeldoorn Campus', ranking: 'Applied Sciences University', description: 'Internationally oriented business and management pathways.', programs: ['Business Administration', 'Hospitality', 'Finance', 'Entrepreneurship'] },
-      { name: 'Webster University, Leiden Campus', ranking: 'International University', description: 'US-accredited programs delivered in a multicultural Dutch setting.', programs: ['Business', 'International Relations', 'Psychology', 'Media Communications'] },
-      { name: 'Tio Business School, Utrecht', ranking: 'Business School', description: 'Career-focused education in business, hospitality, and events.', programs: ['Business Management', 'Marketing', 'Hospitality', 'Tourism'] },
-      { name: 'The Hague University of Applied Sciences (UG Pathway), Hague', ranking: 'Applied Sciences University', description: 'Practice-oriented programs with pathway options for undergraduates.', programs: ['International Business', 'Public Administration', 'Engineering', 'Design'] },
-      { name: 'University of Applied Sciences Europe, Amsterdam', ranking: 'Applied Sciences University', description: 'Industry-driven education with international learning environment.', programs: ['Business', 'Sports Management', 'Tech', 'Design'] },
-      { name: 'SRH Haarlem University of Applied Sciences, Haarlem Campus', ranking: 'Applied Sciences University', description: 'Modern applied programs with strong employability focus.', programs: ['Business', 'Digital Transformation', 'Management', 'Technology'] },
+      { name: 'Erasmus University Rotterdam, Rotterdam', ranking: 'Research University', description: 'Strong global reputation in business, economics, and social sciences.', programs: ['Business', 'Economics', 'Management', 'Social Sciences'], logoSrc: '/universities/erasmus-university-rotterdam-nl.png' },
+      { name: 'University of Twente, Enschede', ranking: 'Technical University', description: 'Innovation-driven university known for engineering and technology.', programs: ['Engineering', 'Computer Science', 'Data Science', 'Business'], logoSrc: '/universities/university-of-twente-nl.png' },
+      { name: 'Radboud University, Nijmegen', ranking: 'Research University', description: 'Comprehensive university with strong research-led teaching.', programs: ['Medicine', 'Science', 'Law', 'Humanities'], logoSrc: '/universities/radboud-university-nl.png' },
+      { name: 'Wittenborg University of Applied Sciences, Amsterdam and Apeldoorn Campus', ranking: 'Applied Sciences University', description: 'Internationally oriented business and management pathways.', programs: ['Business Administration', 'Hospitality', 'Finance', 'Entrepreneurship'], logoSrc: '/universities/wittenborg-university-of-applied-sciences-nl.png' },
+      { name: 'Webster University, Leiden Campus', ranking: 'International University', description: 'US-accredited programs delivered in a multicultural Dutch setting.', programs: ['Business', 'International Relations', 'Psychology', 'Media Communications'], logoSrc: '/universities/webster-university-nl.png' },
+      { name: 'Tio Business School, Utrecht', ranking: 'Business School', description: 'Career-focused education in business, hospitality, and events.', programs: ['Business Management', 'Marketing', 'Hospitality', 'Tourism'], logoSrc: '/universities/tio-business-school-nl.png' },
+      { name: 'The Hague University of Applied Sciences (UG Pathway), Hague', ranking: 'Applied Sciences University', description: 'Practice-oriented programs with pathway options for undergraduates.', programs: ['International Business', 'Public Administration', 'Engineering', 'Design'], logoSrc: '/universities/the-hague-university-of-applied-sciences-nl.png' },
+      { name: 'University of Applied Sciences Europe, Amsterdam', ranking: 'Applied Sciences University', description: 'Industry-driven education with international learning environment.', programs: ['Business', 'Sports Management', 'Tech', 'Design'], logoSrc: '/universities/university-of-applied-sciences-europe-nl.png' },
+      { name: 'SRH Haarlem University of Applied Sciences, Haarlem Campus', ranking: 'Applied Sciences University', description: 'Modern applied programs with strong employability focus.', programs: ['Business', 'Digital Transformation', 'Management', 'Technology'], logoSrc: '/universities/srh-haarlem-university-of-applied-sciences-nl.png' },
     ],
     quickFacts: [
       { label: 'Language', value: 'Dutch; 2,000+ English-taught programmes' },
@@ -2321,14 +2482,14 @@ export const destinations: DestinationData[] = [
     ],
     universities: [
       { name: 'Linnaeus University, Kalmar and Växjö', ranking: 'Public University', description: 'Multi-campus public university with strong focus on employability and research.', programs: ['Business', 'Computer Science', 'Design', 'Life Sciences'] },
-      { name: 'University of Skövde, Skovde', ranking: 'Public University', description: 'Known for game development, bioscience, and informatics programs.', programs: ['Game Development', 'Data Science', 'Bioscience', 'Business'] },
-      { name: 'Halmstad University, Halmstad', ranking: 'University College', description: 'Industry-linked university recognized for innovation and applied research.', programs: ['Engineering', 'IT', 'Business', 'Health Innovation'] },
+      { name: 'University of Skövde, Skovde', ranking: 'Public University', description: 'Known for game development, bioscience, and informatics programs.', programs: ['Game Development', 'Data Science', 'Bioscience', 'Business'], logoSrc: '/universities/university-of-skovde-se.png' },
+      { name: 'Halmstad University, Halmstad', ranking: 'University College', description: 'Industry-linked university recognized for innovation and applied research.', programs: ['Engineering', 'IT', 'Business', 'Health Innovation'], logoSrc: '/universities/halmstad-university-se.png' },
       { name: 'University West, Trollhättan', ranking: 'Applied University', description: 'Practice-oriented education with strong co-op and work-integrated learning.', programs: ['Engineering', 'Production Technology', 'Nursing', 'Business'] },
-      { name: 'Jönköping University, Jönköping', ranking: 'Private Foundation University', description: 'Internationally connected university with entrepreneurship focus.', programs: ['International Business', 'Engineering', 'Education', 'Health'] },
-      { name: 'Dalarna University, Falun', ranking: 'Public University', description: 'Popular for digital learning, sustainability, and tourism programs.', programs: ['Energy Engineering', 'Data Science', 'Tourism', 'Economics'] },
-      { name: 'Kristianstad University, Kristianstad', ranking: 'Public University', description: 'Career-focused programs in business, health, and teacher education.', programs: ['Business', 'Public Health', 'Food Science', 'Education'] },
-      { name: 'Karlstad University, Karlstad', ranking: 'Public University', description: 'Comprehensive university with strong research in social and technical fields.', programs: ['Law', 'Computer Science', 'Economics', 'Engineering'] },
-      { name: 'Hyper Island University, Stockholm', ranking: 'Creative Business School', description: 'Specialized in digital, leadership, and creative business education.', programs: ['Digital Marketing', 'UX Design', 'Data Strategy', 'Leadership'] },
+      { name: 'Jönköping University, Jönköping', ranking: 'Private Foundation University', description: 'Internationally connected university with entrepreneurship focus.', programs: ['International Business', 'Engineering', 'Education', 'Health'], logoSrc: '/universities/jonkoping-university-se.png' },
+      { name: 'Dalarna University, Falun', ranking: 'Public University', description: 'Popular for digital learning, sustainability, and tourism programs.', programs: ['Energy Engineering', 'Data Science', 'Tourism', 'Economics'], logoSrc: '/universities/dalarna-university-se.png' },
+      { name: 'Kristianstad University, Kristianstad', ranking: 'Public University', description: 'Career-focused programs in business, health, and teacher education.', programs: ['Business', 'Public Health', 'Food Science', 'Education'], logoSrc: '/universities/kristianstad-university-se.png' },
+      { name: 'Karlstad University, Karlstad', ranking: 'Public University', description: 'Comprehensive university with strong research in social and technical fields.', programs: ['Law', 'Computer Science', 'Economics', 'Engineering'], logoSrc: '/universities/karlstad-university-se.png' },
+      { name: 'Hyper Island University, Stockholm', ranking: 'Creative Business School', description: 'Specialized in digital, leadership, and creative business education.', programs: ['Digital Marketing', 'UX Design', 'Data Strategy', 'Leadership'], logoSrc: '/universities/hyper-island-se.png' },
     ],
     quickFacts: [
       { label: 'Language', value: 'Swedish; many English programmes' },
@@ -2374,6 +2535,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business Administration', 'Finance', 'Marketing', 'International Management'],
         location: 'Vienna',
         website: 'https://www.ibs-b.hu/',
+        logoSrc: '/universities/international-business-school-ibs-vienna-logo-v2.png',
       },
       {
         name: 'Webster Vienna Private University, Vienna',
@@ -2383,6 +2545,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'International Relations', 'Psychology', 'Media Communications'],
         location: 'Vienna',
         website: 'https://www.webster.ac.at/',
+        logoSrc: '/universities/webster-vienna-private-university-logo-v2.png',
       },
       {
         name: 'University of Sustainability - Charlotte Fresenius Private University',
@@ -2392,6 +2555,7 @@ export const destinations: DestinationData[] = [
         programs: ['Sustainability Management', 'Environmental Studies', 'Business', 'Innovation'],
         location: 'Vienna',
         website: 'https://www.uni-charlotte-fresenius.at/',
+        logoSrc: '/universities/university-of-sustainability-charlotte-fresenius-private-university-logo-v2.png',
       },
     ],
     quickFacts: [
@@ -2422,9 +2586,10 @@ export const destinations: DestinationData[] = [
       'Reasonable cost of living',
     ],
     universities: [
-      { name: 'University of Southern Denmark, Odense and Sonderborg Campus', ranking: 'Public University', description: 'Multi-campus university known for research, innovation, and industry collaborations.', programs: ['Engineering', 'Business', 'Health Sciences', 'Social Sciences'] },
-      { name: 'International Business Academy, Kolding', ranking: 'Business Academy', description: 'Career-focused academy with applied international business education.', programs: ['International Business', 'Marketing', 'Finance', 'Innovation'] },
-      { name: 'VIA University College, Horsens and Herning Campus', ranking: 'University College', description: 'Applied-learning pathways with strong internship and employability focus.', programs: ['Engineering', 'Design', 'Business', 'Health'] },
+      { name: 'University of Southern Denmark, Odense and Sonderborg Campus', ranking: 'Public University', description: 'Multi-campus university known for research, innovation, and industry collaborations.', programs: ['Engineering', 'Business', 'Health Sciences', 'Social Sciences'], logoSrc: '/universities/sdu.png' },
+      { name: 'International Business Academy, Kolding', ranking: 'Business Academy', description: 'Career-focused academy with applied international business education.', programs: ['International Business', 'Marketing', 'Finance', 'Innovation'], logoSrc: '/universities/iba-denmark.png' },
+      { name: 'VIA University College, Horsens and Herning Campus', ranking: 'University College', description: 'Applied-learning pathways with strong internship and employability focus.', programs: ['Engineering', 'Design', 'Business', 'Health'], logoSrc: '/universities/via.png' },
+      { name: 'Copenhagen Academy of Digital Arts (Online & Blended Learning)', ranking: 'Academy of Digital Arts', description: 'Digital arts academy in Copenhagen specializing in online and blended learning.', programs: ['Digital Arts', 'Design', 'Media', 'Technology'], website: 'https://cada-edu.com/', logoSrc: '/universities/cada.png', applyOnly: true },
     ],
     quickFacts: [
       { label: 'Language', value: 'Danish; many English programmes' },
@@ -2471,6 +2636,7 @@ export const destinations: DestinationData[] = [
         programs: ['Medicine', 'Law', 'Biosciences', 'Business'],
         location: 'Turku',
         website: 'https://www.utu.fi/en',
+        logoSrc: '/universities/turku-fi.png',
       },
       {
         name: 'LUT University, Lappeenranta',
@@ -2479,6 +2645,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Energy Technology', 'Business', 'Software Engineering'],
         location: 'Lappeenranta',
         website: 'https://www.lut.fi',
+        logoSrc: '/universities/lut-fi.png',
       },
       {
         name: 'Tampere University, Tampere',
@@ -2487,6 +2654,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Health Sciences', 'Social Sciences', 'Management'],
         location: 'City centre, Hervanta, Kauppi',
         website: 'https://www.tuni.fi/en',
+        logoSrc: '/universities/tampere-fi.png',
       },
       {
         name: 'University of Jyväskylä, Jyväskylä',
@@ -2495,6 +2663,7 @@ export const destinations: DestinationData[] = [
         programs: ['Education', 'Psychology', 'IT', 'Sports Science'],
         location: 'Seminaarinmäki, Mattilanniemi & other campuses',
         website: 'https://www.jyu.fi/en',
+        logoSrc: '/universities/jyvaskyla-fi.png',
       },
       {
         name: 'Tampere University of Applied Sciences (TAMK), Tampere',
@@ -2511,6 +2680,7 @@ export const destinations: DestinationData[] = [
         programs: ['Esports Business', 'Game Development', 'Tourism', 'Data Center Technology'],
         location: 'Kajaani',
         website: 'https://kamk.fi/en/',
+        logoSrc: '/universities/kamk-fi.png',
         applyOnly: true,
       },
       {
@@ -2520,6 +2690,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Engineering', 'Health Care', 'Arts'],
         location: 'Salo IoT, Kupittaa, Turku',
         website: 'https://www.tuas.fi/en/',
+        logoSrc: '/universities/turku-uas-fi.png',
       },
       {
         name: 'University of Eastern Finland, Kuopio',
@@ -2528,6 +2699,7 @@ export const destinations: DestinationData[] = [
         programs: ['Medicine', 'Public Health', 'Forestry', 'Environmental Science'],
         location: 'Kuopio, Joensuu',
         website: 'https://www.uef.fi/en',
+        logoSrc: '/universities/eastern-finland-fi.png',
       },
       {
         name: 'LAB University of Applied Sciences, Lahti',
@@ -2536,6 +2708,7 @@ export const destinations: DestinationData[] = [
         programs: ['International Business', 'Design', 'Technology', 'Hospitality'],
         location: 'Lahti',
         website: 'https://www.lab.fi/en',
+        logoSrc: '/universities/lab-fi.png',
         applyOnly: true,
       },
       {
@@ -2545,6 +2718,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Technology', 'Public Administration', 'Energy'],
         location: 'Vaasa',
         website: 'https://www.uwasa.fi/en',
+        logoSrc: '/universities/uwasa-fi.png',
         applyOnly: true,
       },
       {
@@ -2554,6 +2728,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Business', 'Health', 'ICT'],
         location: 'Vaasa',
         website: 'https://www.vamk.fi/en',
+        logoSrc: '/universities/vamk-fi.png',
         applyOnly: true,
       },
       {
@@ -2563,6 +2738,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Business', 'Nursing', 'Forestry'],
         location: 'Joensuu',
         website: 'https://www.karelia.fi/',
+        logoSrc: '/universities/karelia-fi.png',
         applyOnly: true,
       },
       {
@@ -2572,15 +2748,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Maritime', 'Business', 'Health'],
         location: 'Pori',
         website: 'https://www.samk.fi/en/',
-        applyOnly: true,
-      },
-      {
-        name: 'Arcada University of Applied Sciences, Helsinki',
-        ranking: 'Applied Sciences University',
-        description: 'Multicultural UAS in Helsinki with media, health and business tracks.',
-        programs: ['Media', 'Culture', 'Health', 'Business'],
-        location: 'Helsinki',
-        website: 'https://www.arcada.fi/en',
+        logoSrc: '/universities/samk-fi.png',
         applyOnly: true,
       },
       {
@@ -2590,6 +2758,7 @@ export const destinations: DestinationData[] = [
         programs: ['Economics', 'Finance', 'Management', 'Marketing'],
         location: 'Helsinki',
         website: 'https://www.hanken.fi/en',
+        logoSrc: '/universities/hanken-fi.png',
         applyOnly: true,
       },
     ],
@@ -2627,6 +2796,7 @@ export const destinations: DestinationData[] = [
         programs: ['Sciences', 'Engineering', 'Medicine', 'Humanities'],
         location: 'Padua',
         website: 'https://www.unipd.it/en',
+        logoSrc: '/universities/university-of-padua.png',
         applyOnly: true,
       },
       {
@@ -2636,6 +2806,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Communication', 'Political Science', 'Digital'],
         location: 'Rome',
         website: 'https://www.unilink.it/',
+        logoSrc: '/universities/link-campus-university.png',
         applyOnly: true,
       },
       {
@@ -2645,6 +2816,7 @@ export const destinations: DestinationData[] = [
         programs: ['Design', 'Fashion', 'Visual Arts', 'Communication'],
         location: 'Milan',
         website: 'https://www.ied.edu',
+        logoSrc: '/universities/istituto-europeo-di-design-ied.png',
         applyOnly: true,
       },
       {
@@ -2654,6 +2826,7 @@ export const destinations: DestinationData[] = [
         programs: ['Fashion Design', 'Fashion Business', 'Interior Design', 'Styling'],
         location: 'Milan',
         website: 'https://www.istitutomarangoni.com/en/',
+        logoSrc: '/universities/istituto-marangoni.png',
         applyOnly: true,
       },
       {
@@ -2663,6 +2836,7 @@ export const destinations: DestinationData[] = [
         programs: ['Design', 'Fine Arts', 'Media', 'Fashion'],
         location: 'Milan',
         website: 'https://www.naba.it/en',
+        logoSrc: '/universities/nuova-accademia-di-belle-arti-naba.png',
         applyOnly: true,
       },
       {
@@ -2672,6 +2846,7 @@ export const destinations: DestinationData[] = [
         programs: ['Design', 'Fashion', 'Interior', 'Business Design'],
         location: 'Milan',
         website: 'https://www.domusacademy.com',
+        logoSrc: '/universities/domus-academy-milan.png',
         applyOnly: true,
       },
       {
@@ -2681,6 +2856,7 @@ export const destinations: DestinationData[] = [
         programs: ['Fashion', 'Design', 'Visual Arts', 'Luxury'],
         location: 'Milan',
         website: 'https://rafflesmilano.it/',
+        logoSrc: '/universities/raffles-milano-istituto-moda-e-design.png',
         applyOnly: true,
       },
       {
@@ -2690,6 +2866,7 @@ export const destinations: DestinationData[] = [
         programs: ['Economics', 'Law', 'Business', 'Political Science'],
         location: 'Rome',
         website: 'https://www.luiss.edu/',
+        logoSrc: '/universities/luiss-guido-carli-rome.png',
         applyOnly: true,
       },
       {
@@ -2699,6 +2876,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Finance', 'Innovation'],
         location: 'Milan',
         website: 'https://www.gsom.polimi.it/en/',
+        logoSrc: '/universities/polimi-graduate-school-of-management.png',
         applyOnly: true,
       },
       {
@@ -2708,6 +2886,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Education', 'Law', 'Engineering'],
         location: 'Rome',
         website: 'https://www.unimarconi.com/',
+        logoSrc: '/universities/guglielmo-marconi-university-rome.png',
         applyOnly: true,
       },
       {
@@ -2717,6 +2896,7 @@ export const destinations: DestinationData[] = [
         programs: ['Liberal Arts', 'Business', 'Fashion', 'Studio Art'],
         location: 'Florence',
         website: 'https://www.marist.edu/italy/',
+        logoSrc: '/universities/marist-university-florence.png',
         applyOnly: true,
       },
       {
@@ -2726,6 +2906,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Marketing', 'Finance'],
         location: 'Rome',
         website: 'https://romebusinessschool.com/',
+        logoSrc: '/universities/rome-business-school.png',
         applyOnly: true,
       },
       {
@@ -2735,6 +2916,7 @@ export const destinations: DestinationData[] = [
         programs: ['Culinary Arts', 'Pastry', 'Hospitality', 'Food Management'],
         location: 'Brescia',
         website: 'https://castuni.com/en/',
+        logoSrc: '/universities/cast-culinary-arts.png',
         applyOnly: true,
       },
       {
@@ -2744,6 +2926,7 @@ export const destinations: DestinationData[] = [
         programs: ['Fashion Design', 'Styling', 'Fashion Business', 'Photography'],
         location: 'Milan',
         website: 'https://www.ferrarifashionschool.it/en/',
+        logoSrc: '/universities/ferrari-fashion-school.png',
         applyOnly: true,
       },
       {
@@ -2753,6 +2936,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Business', 'Management', 'Executive Education'],
         location: 'San Marino',
         website: 'https://regenteuropeanuniversity.com/',
+        logoSrc: '/universities/regent-european-university.png',
         applyOnly: true,
       },
       {
@@ -2762,6 +2946,7 @@ export const destinations: DestinationData[] = [
         programs: ['Fine Arts', 'Design', 'Multimedia', 'Set Design'],
         location: 'Rome and Milan',
         website: 'https://www.unirufa.it/en/',
+        logoSrc: '/universities/rome-university-fine-arts.png',
         applyOnly: true,
       },
       {
@@ -2771,6 +2956,7 @@ export const destinations: DestinationData[] = [
         programs: ['Music Performance', 'Composition', 'Jazz', 'Electronic Music'],
         location: 'Rome and Milan',
         website: 'https://saintlouis.eu/',
+        logoSrc: '/universities/saint-louis-college-music.png',
         applyOnly: true,
       },
       {
@@ -2780,6 +2966,7 @@ export const destinations: DestinationData[] = [
         programs: ['Sustainable Design', 'Architecture', 'Environmental Design', 'Research'],
         location: 'Bologna',
         website: 'https://www.schoolofsustainability.it/',
+        logoSrc: '/universities/sos-school-sustainability.png',
         applyOnly: true,
       },
     ],
@@ -2817,6 +3004,7 @@ export const destinations: DestinationData[] = [
         programs: ['Medicine', 'Engineering', 'Agriculture', 'Sciences'],
         location: 'Debrecen',
         website: 'https://www.edu.unideb.hu',
+        logoSrc: '/universities/university-of-debrecen.png',
         applyOnly: true,
       },
       {
@@ -2826,6 +3014,7 @@ export const destinations: DestinationData[] = [
         programs: ['Economics', 'Business', 'Finance', 'International Relations'],
         location: 'Budapest',
         website: 'https://uni-bge.hu/',
+        logoSrc: '/universities/budapest-university-of-economics-and-business.png',
         applyOnly: true,
       },
       {
@@ -2835,6 +3024,7 @@ export const destinations: DestinationData[] = [
         programs: ['Medicine', 'Health Sciences', 'Engineering', 'Humanities'],
         location: 'Pécs',
         website: 'https://international.pte.hu',
+        logoSrc: '/universities/university-of-pecs.png',
         applyOnly: true,
       },
       {
@@ -2844,6 +3034,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'IT', 'Automotive', 'Business'],
         location: 'Győr',
         website: 'https://www.uni.sze.hu/',
+        logoSrc: '/universities/szechenyi-istvan-university.png',
         applyOnly: true,
       },
       {
@@ -2853,6 +3044,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Materials Science', 'Economics', 'Earth Sciences'],
         location: 'Miskolc',
         website: 'https://www.uni-miskolc.hu/en/',
+        logoSrc: '/universities/university-of-miskolc.png',
         applyOnly: true,
       },
       {
@@ -2862,6 +3054,7 @@ export const destinations: DestinationData[] = [
         programs: ['Economics', 'Business', 'Social Sciences', 'Public Policy'],
         location: 'Budapest',
         website: 'https://www.uni-corvinus.hu/',
+        logoSrc: '/universities/corvinus-university.png',
         applyOnly: true,
       },
       {
@@ -2871,6 +3064,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business Administration', 'Finance', 'Marketing', 'Management'],
         location: 'Budapest',
         website: 'https://www.ibs-b.hu/',
+        logoSrc: '/universities/ibs-budapest.png',
         applyOnly: true,
       },
       {
@@ -2880,6 +3074,7 @@ export const destinations: DestinationData[] = [
         programs: ['Media', 'Business', 'IT', 'Art & Design'],
         location: 'Budapest',
         website: 'https://www.metropolitan.hu/en/',
+        logoSrc: '/universities/budapest-metropolitan.png',
         applyOnly: true,
       },
       {
@@ -2889,6 +3084,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Law', 'Tourism', 'Management'],
         location: 'Budapest',
         website: 'https://wsuf.hu/en/',
+        logoSrc: '/universities/wekerle-business-school.png',
         applyOnly: true,
       },
       {
@@ -2898,6 +3094,7 @@ export const destinations: DestinationData[] = [
         programs: ['Sports Science', 'Coaching', 'Physical Education', 'Health'],
         location: 'Budapest',
         website: 'https://tf.hu/en/',
+        logoSrc: '/universities/hungarian-sports-science.png',
         applyOnly: true,
       },
       {
@@ -2907,6 +3104,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Agriculture', 'Teacher Training', 'Economics'],
         location: 'Kecskemét',
         website: 'https://nje.hu/en',
+        logoSrc: '/universities/john-von-neumann.png',
         applyOnly: true,
       },
       {
@@ -2948,20 +3146,13 @@ export const destinations: DestinationData[] = [
     ],
     universities: [
       {
-        name: 'University of Zurich, Zürich (Only PG)',
-        ranking: 'Switzerland',
-        description: 'University of Zurich master and doctoral pathways for internationally qualified postgraduate applicants.',
-        programs: ['MBA', 'MSc programmes', 'PhD pathways', 'Research'],
-        location: 'Zürich',
-        website: 'https://www.uzh.ch/en/',
-      },
-      {
         name: 'GLION Institute of Higher Education, Montreux',
         ranking: 'Montreux',
         description: 'Global hospitality business and luxury-brand management curricula with immersive Swiss internships.',
         programs: ['International Hospitality Business', 'Luxury Brand Management', 'Finance', 'Entrepreneurship'],
         location: 'Montreux',
         website: 'https://www.glion.edu/',
+        logoSrc: '/universities/glion.png',
       },
       {
         name: 'EU Business School, Montreux and Geneva',
@@ -2985,6 +3176,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hospitality', 'Events', 'Hotel Operations', 'Culinary'],
         location: 'Caux · Leysin',
         website: 'https://www.shms.com/en/',
+        logoSrc: '/universities/swiss-hotel-management-school.png',
       },
       {
         name: 'Geneva Business School, Geneva',
@@ -2993,6 +3185,7 @@ export const destinations: DestinationData[] = [
         programs: ['BBA', 'MBA', 'International Management', 'Finance'],
         location: 'Geneva',
         website: 'https://www.gbsge.com/',
+        logoSrc: '/universities/geneva-business-school.png',
       },
       {
         name: 'Webster University Geneva, Geneva',
@@ -3001,6 +3194,7 @@ export const destinations: DestinationData[] = [
         programs: ['International Relations', 'Business', 'Psychology', 'Communications'],
         location: 'Geneva',
         website: 'https://geneva.webster.edu/',
+        logoSrc: '/universities/webster-university-geneva.png',
       },
       {
         name: 'Swiss School of Business and Management (SSBM), Geneva',
@@ -3009,6 +3203,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'DBA', 'Leadership', 'Business Analytics'],
         location: 'Geneva',
         website: 'https://www.ssbm.ch/',
+        logoSrc: '/universities/swiss-school-of-business-and-management.png',
       },
       {
         name: 'International Management Institute (IMI), Kastanienbaum, Luzern',
@@ -3017,6 +3212,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hospitality', 'International Culinary Arts', 'Events', 'MBA'],
         location: 'Kastanienbaum',
         website: 'https://www.imi-luzern.com/',
+        logoSrc: '/universities/imi-luzern.png',
       },
       {
         name: 'Cesar Ritz, Montreux',
@@ -3025,6 +3221,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hospitality Leadership', 'Culinary', 'MBA', 'Entrepreneurship'],
         location: 'Le Bouveret · Brig',
         website: 'https://www.cesarritzcolleges.edu/en/',
+        logoSrc: '/universities/cesar-ritz.png',
       },
       {
         name: 'Hotel & Tourism Management Institute Switzerland (HTMi)',
@@ -3033,6 +3230,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hotel & Hospitality Management', 'Events', 'Culinary', 'MBA'],
         location: 'Lucerne',
         website: 'https://www.htmi.ch/',
+        logoSrc: '/universities/htmi.png',
       },
       {
         name: 'Les Roches, Montana',
@@ -3049,6 +3247,7 @@ export const destinations: DestinationData[] = [
         programs: ['Culinary Arts', 'Pastry', 'Hospitality Management', 'Events'],
         location: 'Le Bouveret · Lucerne',
         website: 'https://www.culinaryartsswitzerland.com/',
+        logoSrc: '/universities/culinary-arts-academy.png',
       },
       {
         name: 'Hotel Institute Montreux (HIM), Montreux',
@@ -3057,6 +3256,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hospitality Management', 'Events', 'Digital Business', 'MBA'],
         location: 'Montreux',
         website: 'https://www.hotelinstitutemontreux.com/en/',
+        logoSrc: '/universities/hotel-institute-montreux-logo.png',
       },
       {
         name: 'American Institute of Applied Sciences in Switzerland (AUS)',
@@ -3065,6 +3265,7 @@ export const destinations: DestinationData[] = [
           'AUS Swiss–American dual-degree business school cohorts beside Lake Geneva, with Finnish University of Vaasa partnership options on select tracks.',
         programs: ['MBA', 'BBA pathways', 'Data & AI minors', 'Dual Swiss/US awards'],
         website: 'https://aus.swiss/',
+        logoSrc: '/universities/american-institute-of-applied-sciences-in-switzerland-logo.png',
       },
       {
         name: 'EHL Swiss School of Tourism and Hospitality, Passugg',
@@ -3073,6 +3274,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hospitality Operations', 'Culinary', 'Restaurant Management'],
         location: 'Passugg',
         website: 'https://ssth.ehl.edu/en/campus',
+        logoSrc: '/universities/ehl-swiss-school-of-tourism-and-hospitality-logo.png',
       },
       {
         name: 'EHL Hospitality Business School, Lausanne',
@@ -3081,6 +3283,7 @@ export const destinations: DestinationData[] = [
         programs: ['BSc Hospitality', 'MSc programmes', 'Executive education'],
         location: 'Lausanne',
         website: 'https://www.ehl.edu/',
+        logoSrc: '/universities/ehl-hospitality-business-school-lausanne-logo.png',
       },
       {
         name: 'Swiss Education Academy, Montreux',
@@ -3089,6 +3292,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business & Hospitality Camp', 'Language Camps', 'Culinary youth tracks'],
         location: 'Montreux',
         website: 'https://swisseducationacademy.com/en/',
+        logoSrc: '/universities/swiss-education-academy-logo.png',
       },
       {
         name: 'Helvetic Business School, Vevey',
@@ -3097,6 +3301,7 @@ export const destinations: DestinationData[] = [
         programs: ['BBA', 'MBA', 'Finance', 'International Business'],
         location: 'Vevey',
         website: 'https://hbs.swiss/',
+        logoSrc: '/universities/helvetic-business-school-logo.png',
       },
       {
         name: 'Swiss Educational College, Weggis',
@@ -3105,6 +3310,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hospitality BBA', 'Culinary', 'MBA', 'Professional development'],
         location: 'Weggis',
         website: 'https://www.swisseducationalcollege.ch/',
+        logoSrc: '/universities/swiss-educational-college-logo.png',
       },
       {
         name: 'Bella Vista Institute of Higher Education',
@@ -3113,6 +3319,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hospitality Management', 'Culinary Arts', 'Events', 'Tourism'],
         location: 'Central Switzerland',
         website: 'https://www.bvis.ch/',
+        logoSrc: '/universities/bella-vista-institute-of-higher-education-logo.png',
       },
       {
         name: 'S P Jain School of Global Management, India Campus',
@@ -3120,6 +3327,7 @@ export const destinations: DestinationData[] = [
         description: 'Triple-accredited global business school; India campus intakes with optional mobility—verify current campus with admissions.',
         programs: ['Global MBA', 'Master of Global Business', 'Data Science', 'Finance'],
         website: 'https://www.spjain.org/',
+        logoSrc: '/universities/s-p-jain-school-of-global-management-india-campus-logo.png',
       },
       {
         name: 'École Crea Genève, Geneva',
@@ -3128,6 +3336,7 @@ export const destinations: DestinationData[] = [
         programs: ['Design', 'Digital Media', 'Visual Communication', 'UX'],
         location: 'Geneva',
         website: 'https://www.creageneve.com/en/',
+        logoSrc: '/universities/ecole-crea-geneve-logo.png',
       },
     ],
     quickFacts: [
@@ -3141,6 +3350,234 @@ export const destinations: DestinationData[] = [
     visaInfo:
       'Non-EU students need a D visa and residence permit; proof of admission, finances, and housing is required by cantonal authorities.',
     costRange: 'CHF 22,000 - 35,000',
+  },
+  {
+    slug: 'ireland',
+    name: 'Ireland',
+    flag: '🇮🇪',
+    heroTagline: 'Silicon Valley of Europe',
+    description:
+      'Home to 9 of 10 global ICT companies, 8 of the 10 global pharmaceutical companies, a global financial services powerhouse and a centre of international banking excellence, Ireland is the European hub to over 1,000 leading multinational corporations across multiple sectors. Potential career opportunities in a host of global giants including Microsoft, Google, PayPal, Apple, Twitter, LinkedIn, Pfizer, GSK and Genzyme make studying in Ireland a very lucrative opportunity. High academic standards of Irish universities are enabling their graduates to make an impact on academia, research and the global business world.',
+    whyStudy: [
+      "Europe's fastest growing economy",
+      'Ranked #10 Globally for High-Quality Scientific Research',
+      'Post Study Work Visa up to 2 Years',
+      'All Universities Globally Ranked among top 5%',
+      'Ranked as the 13th most peaceful place on Earth',
+      'Qualifications quality assured by Quality & Qualifications Ireland, an Irish State Agency',
+      'Among the top 20 education systems worldwide',
+      'Ireland is ranked 11th in the 2018 Global Innovation Index',
+    ],
+    universities: [
+      {
+        name: 'Trinity College Dublin, Dublin',
+        ranking: '#81 World',
+        description: 'Historic and prestigious top-ranked university located in the heart of Dublin, offering outstanding education.',
+        programs: ['Arts', 'Business', 'Engineering', 'Science'],
+        location: 'Dublin',
+        website: 'www.tcd.ie',
+        logoSrc: '/universities/trinity-college-dublin.png',
+      },
+      {
+        name: 'University College Dublin, Dublin',
+        ranking: '#126 World',
+        description: 'Ireland\'s global university, known for UCD Belfield Campus, vibrant student culture and research excellence.',
+        programs: ['Business', 'Science', 'Engineering', 'Humanities'],
+        location: 'UCD Belfield Campus',
+        website: 'www.ucd.ie',
+        logoSrc: '/universities/university-college-dublin.png',
+      },
+      {
+        name: 'University of Galway, Galway',
+        ranking: '#273 World',
+        description: 'A leading research-led university located on the scenic west coast of Ireland, famous for culture and information technology.',
+        programs: ['IT', 'Medicine', 'Law', 'Engineering'],
+        location: 'University Road, Galway, IE Campus',
+        website: 'www.nuigalway.ie',
+        logoSrc: '/universities/university-of-galway.png',
+      },
+      {
+        name: 'University College Cork, Ireland',
+        ranking: '#292 World',
+        description: 'An award-winning green campus university with outstanding student support, academic tradition and research leadership.',
+        programs: ['Medicine', 'Food Science', 'Law', 'Arts'],
+        location: 'Western Road, Cork, IE Campus',
+        website: 'www.ucc.ie',
+        logoSrc: '/universities/university-college-cork.png',
+      },
+      {
+        name: 'University of Limerick, Limerick',
+        ranking: '#426 World',
+        description: 'A pioneering university famous for co-op work placements, student satisfaction, and strong industry links.',
+        programs: ['Engineering', 'Aeronautical Science', 'Business', 'Sports'],
+        location: 'Castletroy, County Limerick',
+        website: 'www.ul.ie',
+        logoSrc: '/universities/university-of-limerick.png',
+      },
+      {
+        name: 'Dublin City University, Dublin',
+        ranking: '#390 World',
+        description: 'A young, dynamic university with a strong focus on enterprise, innovation, and high graduate employability.',
+        programs: ['Computing', 'Communications', 'Business', 'Science'],
+        location: 'Dublin',
+        website: 'www.dcu.ie',
+        logoSrc: '/universities/dublin-city-university.png',
+      },
+      {
+        name: 'Maynooth University, Maynooth',
+        ranking: '#801-1000 World',
+        description: 'An outstanding, fast-growing university combining a rich heritage with a modern, student-centric academic approach.',
+        programs: ['Computer Science', 'Business', 'Humanities', 'Finance'],
+        location: 'Maynooth',
+        website: 'www.maynoothuniversity.ie',
+        logoSrc: '/universities/maynooth-university.png',
+      },
+      {
+        name: 'Technological University Dublin, Dublin',
+        ranking: '#851-900 World',
+        description: 'Ireland\'s first technological university, providing practice-based, industry-aligned career pathways.',
+        programs: ['Engineering', 'Architecture', 'Computing', 'Business'],
+        location: 'Dublin',
+        website: 'www.tudublin.ie',
+        logoSrc: '/universities/technological-university-dublin.png',
+      },
+      {
+        name: 'Munster Technological University, Cork and Kerry Campuses',
+        ranking: 'Top 1000 World',
+        description: 'A multi-campus university focused on academic excellence, hands-on learning, and regional economic impact.',
+        programs: ['Engineering', 'Science', 'Music', 'Business'],
+        location: 'Cork and Kerry Campus',
+        website: 'https://www.mtu.ie/',
+        logoSrc: '/universities/munster-technological-university.png',
+      },
+      {
+        name: 'RCSI University of Medicine and Health Sciences',
+        ranking: '#201-250 World',
+        description: 'A world-leading, dedicated health sciences university offering world-class training in medicine and surgery.',
+        programs: ['Medicine', 'Pharmacy', 'Physiotherapy', 'Nursing'],
+        location: 'Dublin',
+        website: 'https://www.rcsi.com/',
+        logoSrc: '/universities/rcsi-university-of-medicine.png',
+      },
+      {
+        name: 'South East Technological University (Waterford and Carlow)',
+        ranking: 'Top 1200 World',
+        description: 'Serving the South East of Ireland, this technological university delivers high-impact education and applied research.',
+        programs: ['Computing', 'Business', 'Engineering', 'Design'],
+        location: 'Waterford Campus, Carlow Campus, etc.',
+        website: 'https://www.tuse.ie/',
+        logoSrc: '/universities/south-east-technological-university.png',
+      },
+      {
+        name: 'Atlantic Technological University (Galway and Donegal)',
+        ranking: 'Top 1200 World',
+        description: 'A leading multi-campus university in the West and North-West of Ireland, preparing students for global careers.',
+        programs: ['Science', 'Business', 'Tourism', 'Engineering'],
+        location: 'Letterkenny Campus and Sligo',
+        website: 'https://www.atu.ie/',
+        logoSrc: '/universities/atlantic-technological-university.png',
+      },
+      {
+        name: 'Technological University of the Shannon: Midlands Midwest',
+        ranking: 'Top 1200 World',
+        description: 'A vibrant technological university offering diverse practical degrees across multiple campuses in the Midlands and Midwest.',
+        programs: ['Engineering', 'Science', 'Business', 'Design'],
+        location: 'Limerick and Athlone Campus',
+        website: 'https://tus.ie/',
+        logoSrc: '/universities/technological-university-of-the-shannon.png',
+      },
+      {
+        name: 'National College of Ireland, Dublin',
+        ranking: 'Top 1000 World',
+        description: 'Located in the heart of Dublin\'s financial district, offering highly respected business, finance and computing courses.',
+        programs: ['Finance', 'Data Analytics', 'HRM', 'Cloud Computing'],
+        location: 'Dublin Mayor Square and Spencer Dock',
+        website: 'www.ncirl.ie',
+        logoSrc: '/universities/national-college-of-ireland.png',
+      },
+      {
+        name: 'Galway Business School, Galway',
+        ranking: 'Premium Business School',
+        description: 'A specialized institution providing high-quality business, management, and professional courses on the west coast.',
+        programs: ['Business Administration', 'Marketing', 'Entrepreneurship'],
+        location: 'University Road, Galway, IE Campus',
+        website: 'https://www.galwaybusinessschool.ie/',
+        logoSrc: '/universities/galway-business-school.png',
+      },
+      {
+        name: 'Dublin Business School, Dublin',
+        ranking: 'Largest Private College',
+        description: 'One of Ireland\'s largest independent third-level institutions, offering highly accredited undergraduate and postgraduate degrees.',
+        programs: ['Business', 'Psychology', 'Computing', 'Media'],
+        location: 'Dublin',
+        website: 'www.dbs.ie',
+        logoSrc: '/universities/dublin-business-school.png',
+      },
+      {
+        name: 'Griffith College, Dublin, Cork and Limerick (Campus in 3 Cities)',
+        ranking: 'Premier Private College',
+        description: 'Offering beautiful campuses in Ireland\'s three main cities, known for excellent law, business, and journalism faculties.',
+        programs: ['Law', 'Business', 'Journalism', 'Computing'],
+        location: 'Dublin, Cork, Limerick',
+        website: 'www.griffith.ie',
+        logoSrc: '/universities/griffith-college.png',
+      },
+      {
+        name: 'Shannon College of Hotel Management, A college of University of Galway',
+        ranking: 'Top Hospitality School',
+        description: 'A world-famous hotel management college, ensuring 100% graduate employment in international luxury hotels.',
+        programs: ['International Hotel Management', 'Business Administration'],
+        location: 'Shannon',
+        website: 'www.shannoncollege.com',
+        logoSrc: '/universities/shannon-college.png',
+      },
+      {
+        name: 'Dublin International Foundation College, Dublin',
+        ranking: 'Top Foundation Pathway',
+        description: 'Ireland\'s leading foundation college preparing international students for undergraduate and postgraduate entries.',
+        programs: ['Health Science Foundation', 'Business Foundation', 'Engineering Foundation'],
+        location: 'Dublin',
+        website: 'https://www.difc.ie/',
+        logoSrc: '/universities/dublin-international-foundation-college.png',
+      },
+      {
+        name: '(On Campus) UniHaven College, Maynooth',
+        ranking: 'Premier Pathway Centre',
+        description: 'Located in the historic town of Maynooth, offering high-quality preparation and university transition programs.',
+        programs: ['International Foundation Program', 'English Language', 'Academic Prep'],
+        location: 'Maynooth',
+        website: 'https://www.oncampus.global/ireland',
+        logoSrc: '/universities/unihaven-college.png',
+      },
+      {
+        name: 'IBAT College Dublin, Dublin',
+        ranking: 'Top Professional College',
+        description: 'Providing flexible and industry-focused higher education and professional training in the heart of Temple Bar.',
+        programs: ['Business', 'Computing', 'English Language', 'Project Management'],
+        location: 'Wellington Quay Campus & Frederick Street Campus',
+        website: 'https://www.ibat.ie/',
+        logoSrc: '/universities/ibat-college-dublin.png',
+      },
+      {
+        name: 'Independent College, Dublin',
+        ranking: 'Highly Accredited College',
+        description: 'A modern, student-centered private college offering boutique higher education in business and law.',
+        programs: ['Business Studies', 'Law', 'Marketing', 'Psychology'],
+        location: 'Dublin',
+        website: 'https://independentcollege.ie/',
+        logoSrc: '/universities/independent-college-dublin.png',
+      },
+    ],
+    quickFacts: [
+      { label: 'Language', value: 'English (primary)' },
+      { label: 'Avg. Tuition', value: '€10,000 - €25,000/year' },
+      { label: 'Living Cost', value: '€12,000 - €18,000/year' },
+      { label: 'Intakes', value: 'September, January' },
+      { label: 'Work While Study', value: 'Up to 20 hrs/week (40 hrs/week holidays)' },
+      { label: 'Post-Study Work', value: 'Third Level Graduate Scheme (1-2 years)' },
+    ],
+    visaInfo: 'Non-EU students require a Study Visa (C or D depending on stay). You must show an official letter of acceptance, proof of tuition payment, medical insurance, and evidence of sufficient funds (at least €10,000) for self-support.',
+    costRange: '€20,000 - €40,000',
   },
   {
     slug: 'spain',
@@ -3164,6 +3601,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'BBA', 'Marketing', 'Finance'],
         location: 'Barcelona',
         website: 'https://www.euruni.edu',
+        logoSrc: '/universities/eu-business-school.png',
         applyOnly: true,
       },
       {
@@ -3182,6 +3620,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Finance', 'Marketing'],
         location: 'Barcelona',
         website: 'https://www.gbsge.com/barcelona',
+        logoSrc: '/universities/geneva-business-school.png',
         applyOnly: true,
       },
       {
@@ -3191,6 +3630,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Health Sciences', 'Sports', 'Tourism'],
         location: 'Murcia',
         website: 'https://international.ucam.edu',
+        logoSrc: '/universities/ucam.png',
         applyOnly: true,
       },
       {
@@ -3200,6 +3640,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Business', 'Digital Marketing', 'Finance'],
         location: 'Barcelona, Madrid',
         website: 'https://www.berlinsbi.com/',
+        logoSrc: '/universities/berlin-school-of-business-and-innovation.png',
         applyOnly: true,
       },
       {
@@ -3218,6 +3659,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Finance', 'Healthcare Management'],
         location: 'Barcelona',
         website: 'https://sbs.barcelona/',
+        logoSrc: '/universities/swiss-business-school.png',
         applyOnly: true,
       },
       {
@@ -3227,6 +3669,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Hospitality', 'Business', 'Marketing'],
         location: 'Barcelona',
         website: 'https://www.c3ss.es/',
+        logoSrc: '/universities/c3s-business-school.png',
         applyOnly: true,
       },
       {
@@ -3236,6 +3679,7 @@ export const destinations: DestinationData[] = [
         programs: ['Tourism', 'Hospitality', 'Events', 'Languages'],
         location: 'Valencia',
         website: 'https://ecoturvalencia.com/',
+        logoSrc: '/universities/ecotur.png',
         applyOnly: true,
       },
       {
@@ -3245,6 +3689,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Executive Education', 'Finance', 'Marketing'],
         location: 'Murcia',
         website: 'https://www.enae.es/',
+        logoSrc: '/universities/enae.png',
         applyOnly: true,
       },
       {
@@ -3272,6 +3717,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hotel Management', 'Gastronomy', 'Culinary Arts', 'Events'],
         location: 'Spain',
         website: 'https://www.ihmgs.net/',
+        logoSrc: '/universities/ihmgs.png',
         applyOnly: true,
       },
       {
@@ -3281,6 +3727,7 @@ export const destinations: DestinationData[] = [
         programs: ['UX/UI', 'Digital Product', 'Data', 'Tech Leadership'],
         location: 'Barcelona',
         website: 'https://barcelonatechnologyschool.com/',
+        logoSrc: '/universities/barcelona-technology-school.png',
         applyOnly: true,
       },
       {
@@ -3290,6 +3737,7 @@ export const destinations: DestinationData[] = [
         programs: ['Fashion', 'Graphic Design', 'Interior Design', 'Animation'],
         location: 'Barcelona',
         website: 'https://barcelona.lcieducation.com/en/',
+        logoSrc: '/universities/lci-barcelona.png',
         applyOnly: true,
       },
       {
@@ -3299,6 +3747,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'Business', 'Languages', 'Pathway'],
         location: 'Madrid',
         website: 'https://www.campuspain.es/',
+        logoSrc: '/universities/campus-spain.png',
         applyOnly: true,
       },
       {
@@ -3308,6 +3757,7 @@ export const destinations: DestinationData[] = [
         programs: ['Medicine', 'Business', 'Sports Science', 'Architecture'],
         location: 'Madrid, Valencia, Canary Islands',
         website: 'https://www.universidadeuropea.com/',
+        logoSrc: '/universities/universidad-europea.png',
         applyOnly: true,
       },
       {
@@ -3317,6 +3767,7 @@ export const destinations: DestinationData[] = [
         programs: ['Sports Management', 'MBA Sports', 'Marketing', 'Health'],
         location: 'Madrid',
         website: 'https://www.realmadrid.universidadeuropea.com/',
+        logoSrc: '/universities/real-madrid-graduate-school.png',
         applyOnly: true,
       },
       {
@@ -3326,6 +3777,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Finance', 'Marketing', 'Analytics'],
         location: 'Barcelona',
         website: 'https://www.barcelona.tbs-education.com/en/',
+        logoSrc: '/universities/toulouse-business-school.png',
         applyOnly: true,
       },
       {
@@ -3335,6 +3787,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Tourism', 'Law', 'Health'],
         location: 'Mallorca',
         website: 'https://www.ademaschool.com/',
+        logoSrc: '/universities/adema-university-school.png',
         applyOnly: true,
       },
       {
@@ -3344,6 +3797,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Marketing', 'Finance', 'Management'],
         location: 'Barcelona',
         website: 'https://www.euncet.com',
+        logoSrc: '/universities/euncet-business-school.png',
         applyOnly: true,
       },
       {
@@ -3353,6 +3807,7 @@ export const destinations: DestinationData[] = [
         programs: ['Spanish', 'DELE Preparation', 'Culture', 'Intensive Courses'],
         location: 'Malaga',
         website: 'https://www.hablandis.com/',
+        logoSrc: '/universities/hablandis.png',
         applyOnly: true,
       },
       {
@@ -3362,6 +3817,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Finance', 'Marketing', 'International Business'],
         location: 'Malaga',
         website: 'https://www.essca.eu/en/campus/malaga',
+        logoSrc: '/universities/essca.png',
         applyOnly: true,
       },
       {
@@ -3371,6 +3827,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Marketing', 'Finance', 'International Management'],
         location: 'Barcelona, Madrid',
         website: 'https://www.eae.es/en/',
+        logoSrc: '/universities/eae-business-school.png',
         applyOnly: true,
       },
       {
@@ -3380,6 +3837,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Technology', 'Design', 'Digital'],
         location: 'Madrid',
         website: 'https://www.universidadunie.com/en/',
+        logoSrc: '/universities/unie-university.png',
         applyOnly: true,
       },
       {
@@ -3389,6 +3847,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Executive Education', 'Leadership', 'Innovation'],
         location: 'Barcelona',
         website: 'https://neunbs.com/',
+        logoSrc: '/universities/neuro-business-school.png',
         applyOnly: true,
       },
       {
@@ -3398,6 +3857,7 @@ export const destinations: DestinationData[] = [
         programs: ['Spanish', 'Culture', 'DELE', 'Intensive Spanish'],
         location: 'Malaga, Madrid',
         website: 'https://maestromio.org/',
+        logoSrc: '/universities/maestromio.png',
         applyOnly: true,
       },
       {
@@ -3407,6 +3867,7 @@ export const destinations: DestinationData[] = [
         programs: ['Design', 'Innovation', 'Digital Media', 'Architecture'],
         location: 'Madrid',
         website: 'https://www.udit.es/en/',
+        logoSrc: '/universities/udit.png',
         applyOnly: true,
       },
     ],
@@ -3443,6 +3904,7 @@ export const destinations: DestinationData[] = [
         description: 'Historic comprehensive research university with broad English-medium programmes across sciences, medicine, law and social fields.',
         programs: ['Medicine', 'Law', 'IT', 'Economics', 'Natural Sciences'],
         website: 'https://www.vu.lt/en',
+        logoSrc: '/universities/vilnius-university-logo.png',
       },
       {
         name: 'ISM University of Management and Economics',
@@ -3450,6 +3912,7 @@ export const destinations: DestinationData[] = [
         description: 'Private AACSB-aligned business school offering economics, finance and management degrees with strong corporate links.',
         programs: ['Business', 'Economics', 'Finance', 'Marketing'],
         website: 'https://www.ism.lt/en/',
+        logoSrc: '/universities/ism-university-of-management-and-economics-logo.png',
       },
       {
         name: 'Kazimieras Simonavicius University, Vilnius',
@@ -3457,6 +3920,7 @@ export const destinations: DestinationData[] = [
         description: 'Private university with professionally oriented bachelor and master tracks in management, technology and social sciences.',
         programs: ['Business', 'Law', 'Public Security', 'IT'],
         website: 'https://www.ksu.lt/en/',
+        logoSrc: '/universities/kazimieras-simonavicius-university-logo.png',
       },
       {
         name: 'SMK College of Applied Sciences (Only UG)',
@@ -3464,6 +3928,7 @@ export const destinations: DestinationData[] = [
         description: 'University of applied sciences with undergraduate vocational programmes taught from Vilnius and Klaipėda campuses.',
         programs: ['Business', 'Tourism', 'IT', 'Design', 'Healthcare'],
         website: 'https://smk.lt/en/',
+        logoSrc: '/universities/smk-college-of-applied-sciences-logo.png',
       },
     ],
     quickFacts: [
@@ -3494,12 +3959,13 @@ export const destinations: DestinationData[] = [
     ],
     universities: [
       {
-        name: 'WSB University, Dąbrowa Górnicza',
+        name: 'Akademia WSB (WSB University)',
         ranking: '',
         description: 'Private WSB Merito University campus with career-oriented bachelor and master programmes.',
         programs: ['Business', 'Management', 'Finance', 'IT'],
         location: 'Dąbrowa Górnicza',
         website: 'https://wsb.edu.pl/',
+        logoSrc: '/universities/akademia-wsb-pl.png',
         applyOnly: true,
       },
       {
@@ -3509,15 +3975,17 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Arts', 'Design', 'Business'],
         location: 'Poznań',
         website: 'https://wseliz.pl/en/',
+        logoSrc: '/universities/poznan-tech-arts-pl.png',
         applyOnly: true,
       },
       {
-        name: 'Warsaw University of Economics',
+        name: 'Warsaw University of Business and Psychology (Moderna)',
         ranking: '',
         description: 'Economics and management-focused pathway programmes delivered through the Moderna institute partnership.',
         programs: ['Economics', 'Finance', 'Management', 'International Business'],
         location: 'Warsaw',
         website: 'https://moderna.edu.pl/',
+        logoSrc: '/universities/warsaw-business-pl.png',
         applyOnly: true,
       },
       {
@@ -3527,6 +3995,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Computing', 'Engineering', 'Foundation'],
         location: 'Wrocław',
         website: 'https://www.coventry.ac.uk/wroclaw/',
+        logoSrc: '/universities/coventry-wroclaw-pl.png',
         applyOnly: true,
       },
       {
@@ -3536,15 +4005,17 @@ export const destinations: DestinationData[] = [
         programs: ['Information Technology', 'Management', 'Aviation', 'Engineering'],
         location: 'Rzeszów',
         website: 'https://wsiz.edu.pl/',
+        logoSrc: '/universities/uitm-rzeszow-pl.png',
         applyOnly: true,
       },
       {
-        name: 'International University of Logistics and Transport',
+        name: 'The International University of Logistics and Transport in Wrocław',
         ranking: '',
         description: 'Specialist logistics, transport and engineering programmes in Wrocław.',
         programs: ['Logistics', 'Transport', 'Engineering', 'Management'],
         location: 'Wrocław',
         website: 'https://www.mwslit.com/',
+        logoSrc: '/universities/iult-wroclaw-pl.png',
         applyOnly: true,
       },
     ],
@@ -3578,9 +4049,9 @@ export const destinations: DestinationData[] = [
     ],
     universities: [
       { name: 'University of Nicosia, Nicosia', ranking: 'Private University', description: 'One of Cyprus\'s leading private universities with strong international student base.', programs: ['Medicine', 'Business', 'Law', 'Computer Science'] },
-      { name: 'University of Limassol, Nicosia', ranking: 'Private University', description: 'Career-focused programs with modern academic delivery.', programs: ['Business Administration', 'Finance', 'Psychology', 'Technology'] },
-      { name: 'University of Central Lancashire (UCLAN), Pyla', ranking: 'International Branch Campus', description: 'UK quality education delivered in Cyprus with globally oriented programs.', programs: ['Law', 'Business', 'Computing', 'Engineering'] },
-      { name: 'Frederick University, Nicosia', ranking: 'Private University', description: 'Known for practical, industry-linked teaching and research.', programs: ['Engineering', 'Arts', 'Education', 'Business'] },
+      { name: 'University of Limassol, Nicosia', ranking: 'Private University', description: 'Career-focused programs with modern academic delivery.', programs: ['Business Administration', 'Finance', 'Psychology', 'Technology'], logoSrc: '/universities/university-of-limassol-logo.png' },
+      { name: 'University of Central Lancashire (UCLAN), Pyla', ranking: 'International Branch Campus', description: 'UK quality education delivered in Cyprus with globally oriented programs.', programs: ['Law', 'Business', 'Computing', 'Engineering'], logoSrc: '/universities/uclan-cyprus-logo.png' },
+      { name: 'Frederick University, Nicosia', ranking: 'Private University', description: 'Known for practical, industry-linked teaching and research.', programs: ['Engineering', 'Arts', 'Education', 'Business'], logoSrc: '/universities/frederick-university-logo.png' },
       { name: 'Neapolis University Pafos, Pafos', ranking: 'Private University', description: 'Comprehensive higher education institution with strong employability focus.', programs: ['Architecture', 'Law', 'Health Sciences', 'Economics'] },
     ],
     quickFacts: [
@@ -3619,14 +4090,16 @@ export const destinations: DestinationData[] = [
         programs: ['Medicine', 'Health Sciences', 'Research', 'Clinical Pathways'],
         location: 'Malta',
         website: 'https://www.qmul.ac.uk/malta/',
+        logoSrc: '/universities/queen-mary-malta.png',
       },
       {
-        name: 'Idea Academy, Malta (Except Students from Punjab, Haryana & Kerala)',
+        name: 'Idea College, Malta (Except Students from Punjab)',
         ranking: 'Private Institute',
         description: 'Career-oriented programmes; eligibility restrictions apply for select regions.',
         programs: ['Business', 'Hospitality', 'Management', 'Finance'],
         location: 'Malta',
         website: 'https://mt.ideaeducation.com/',
+        logoSrc: '/universities/idea-academy-malta-logo.png',
         applyOnly: true,
       },
       {
@@ -3636,6 +4109,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business Administration', 'MBA', 'Computer Science', 'Marketing'],
         location: 'Floriana, Malta',
         website: 'https://www.ascencia-business-school.mt/',
+        logoSrc: '/universities/ascencia-business-school-malta-logo.png',
       },
       {
         name: 'London School of Commerce, Malta Campus',
@@ -3644,6 +4118,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Business Management', 'Accounting', 'IT'],
         location: 'Malta',
         website: 'https://www.lscmalta.edu.mt/',
+        logoSrc: '/universities/london-school-of-commerce-malta-campus-logo.png',
       },
       {
         name: 'Global College Malta (Except students from Punjab)',
@@ -3652,6 +4127,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Computing', 'Hospitality', 'Finance'],
         location: 'Malta',
         website: 'https://gcm.edu.mt/',
+        logoSrc: '/universities/gbs-malta.png',
         applyOnly: true,
       },
       {
@@ -3661,6 +4137,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Computing', 'Software Development', 'Finance'],
         location: 'Malta',
         website: 'https://www.stmartins.edu/',
+        logoSrc: '/universities/st-martins-malta.png',
         applyOnly: true,
       },
       {
@@ -3670,6 +4147,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business Management', 'Marketing', 'Accounting', 'Entrepreneurship'],
         location: 'Malta',
         website: 'https://gbs.edu.mt/',
+        logoSrc: '/universities/global-business-school-gbs-malta-campus-logo.png',
         applyOnly: true,
       },
       {
@@ -3679,6 +4157,7 @@ export const destinations: DestinationData[] = [
         programs: ['IT', 'Business', 'Project Management', 'Digital Skills'],
         location: 'Malta',
         website: 'https://www.learnkey.com.mt/',
+        logoSrc: '/universities/learnkey-training-institute-logo.png',
         applyOnly: true,
       },
       {
@@ -3688,6 +4167,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Management', 'Hospitality', 'Entrepreneurship'],
         location: 'Malta',
         website: 'https://yhank.com/',
+        logoSrc: '/universities/yhank-institute-malta.png',
         applyOnly: true,
       },
       {
@@ -3697,6 +4177,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business Administration', 'Finance', 'Management', 'Marketing'],
         location: 'Malta',
         website: 'https://eieinstitute.com/',
+        logoSrc: '/universities/european-business-school-malta.png',
         applyOnly: true,
       },
       {
@@ -3706,6 +4187,7 @@ export const destinations: DestinationData[] = [
         programs: ['Technology', 'Innovation', 'Business', 'Digital'],
         location: 'Malta',
         website: 'https://www.euglobal.edu.eu/',
+        logoSrc: '/universities/european-global-institute-malta.png',
         applyOnly: true,
       },
       {
@@ -3715,6 +4197,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Management', 'Professional Training', 'Skills'],
         location: 'Ta\' Xbiex',
         website: 'https://lavallette.mt/',
+        logoSrc: '/universities/la-vallette-institute-malta.png',
         applyOnly: true,
       },
     ],
@@ -3753,6 +4236,7 @@ export const destinations: DestinationData[] = [
         programs: ['Nuclear Physics', 'Engineering', 'Computer Science', 'Applied Mathematics'],
         location: 'Moscow',
         website: 'https://mephi.ru/',
+        logoSrc: '/universities/national-research-nuclear-university-mephi-logo-v2.png',
       },
       {
         name: 'Synergy University',
@@ -3762,6 +4246,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Economics', 'Law', 'Information Technology'],
         location: 'Moscow',
         website: 'https://synergyuniversity.com/',
+        logoSrc: '/universities/synergy-university-moscow-logo-v2.png',
       },
     ],
     quickFacts: [
@@ -3799,6 +4284,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Law', 'Medicine & Health', 'Design Sciences'],
         location: 'Antwerp',
         website: 'https://www.uantwerpen.be/en/',
+        logoSrc: '/universities/university-of-antwerp-logo-v2.png',
       },
       {
         name: 'Thomas More, University of Applied Science',
@@ -3808,6 +4294,7 @@ export const destinations: DestinationData[] = [
         programs: ['ICT', 'Healthcare', 'Teacher Education', 'Digital Media'],
         location: 'Antwerp',
         website: 'https://www.thomasmore.be/en/',
+        logoSrc: '/universities/thomas-more-university-of-applied-science-logo-v2.png',
       },
       {
         name: 'UCLL University of Applied Sciences',
@@ -3817,6 +4304,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business Management', 'Engineering Technology', 'Nursing', 'Education'],
         location: 'Leuven',
         website: 'https://www.ucll.be/en',
+        logoSrc: '/universities/ucll-university-of-applied-sciences-logo-v2.png',
       },
       {
         name: 'UBI Business School',
@@ -3826,6 +4314,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Finance', 'Marketing', 'Business Analytics'],
         location: 'Brussels',
         website: 'https://ubi.edu/',
+        logoSrc: '/universities/ubi-business-school-logo-v2.png',
       },
       {
         name: 'Brussels College',
@@ -3835,6 +4324,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hospitality', 'Business Administration', 'Aviation Services', 'Events'],
         location: 'Zaventem, Belgium',
         website: 'https://brucol.be/',
+        logoSrc: '/universities/brussels-college-logo-v2.png',
       },
     ],
     quickFacts: [
@@ -3872,6 +4362,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBBS', 'Medicine', 'Clinical Practice', 'Biomedical Sciences'],
         location: 'Rustavi',
         website: 'https://www.dtmu.ge/',
+        logoSrc: '/universities/david-tvildiani-medical-university-logo.png',
       },
       {
         name: 'Caucasus University (Except students from Kerala)',
@@ -3881,6 +4372,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Medicine', 'Law', 'Technology'],
         location: 'Tbilisi',
         website: 'https://cu.edu.ge/',
+        logoSrc: '/universities/caucasus-university-logo.png',
       },
       {
         name: 'Tbilisi Medical Academy',
@@ -3899,6 +4391,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Computer Science', 'Education', 'Law'],
         location: 'Tbilisi',
         website: 'https://ibsu.edu.ge/en/',
+        logoSrc: '/universities/international-black-sea-university-logo.png',
       },
       {
         name: 'Batumi Medical University',
@@ -3908,6 +4401,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBBS', 'Medicine', 'Clinical Sciences', 'Healthcare'],
         location: 'Batumi',
         website: 'https://abmu.edu.ge/',
+        logoSrc: '/universities/batumi-medical-university-avicenna-logo-v2.png',
       },
       {
         name: 'Grigol Robakidze University',
@@ -3917,6 +4411,7 @@ export const destinations: DestinationData[] = [
         programs: ['Medicine', 'Dentistry', 'Business', 'Law'],
         location: 'Tbilisi',
         website: 'https://gruni.edu.ge/',
+        logoSrc: '/universities/grigol-robakidze-university-logo.png',
       },
       {
         name: 'Georgian National University',
@@ -3926,6 +4421,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'IT', 'Social Sciences', 'Healthcare'],
         location: 'Tbilisi',
         website: 'https://seu.edu.ge/en/',
+        logoSrc: '/universities/georgian-national-university-seu-logo-v5.png',
       },
       {
         name: 'Alte University',
@@ -3935,6 +4431,7 @@ export const destinations: DestinationData[] = [
         programs: ['Medicine', 'Business Administration', 'Law', 'Technology'],
         location: 'Tbilisi',
         website: 'https://alte.edu.ge/en/',
+        logoSrc: '/universities/alte-university-logo.png',
       },
       {
         name: 'Webster University',
@@ -3981,6 +4478,7 @@ export const destinations: DestinationData[] = [
         programs: ['Finance', 'Luxury Management', 'Marketing', 'International Management', 'MBA'],
         location: 'Monaco',
         website: 'https://www.monaco.edu/',
+        logoSrc: '/universities/international-university-of-monaco-logo-v2.png',
       },
     ],
     quickFacts: [
@@ -4018,6 +4516,7 @@ export const destinations: DestinationData[] = [
         programs: ['Marine Engineering', 'Tourism & Hospitality', 'Business Economics', 'Computer Science'],
         location: 'Dubrovnik',
         website: 'https://www.unidu.hr/',
+        logoSrc: '/universities/university-of-dubrovnik-logo.png',
       },
     ],
     quickFacts: [
@@ -4092,8 +4591,7 @@ export const destinations: DestinationData[] = [
       'High graduate salaries in finance and tech',
       'Easy travel to France, Germany, and Belgium',
     ],
-    universities: [
-      { name: 'University of Luxembourg', ranking: 'National Research', description: 'Multilingual research university.', programs: ['Law', 'Finance', 'Computer Science', 'European Studies'] },
+      universities: [
       { name: 'Luxembourg School of Business', ranking: 'MBA', description: 'Graduate business programmes.', programs: ['MBA', 'Management', 'Finance', 'Leadership'] },
     ],
     quickFacts: [
@@ -4192,7 +4690,7 @@ export const destinations: DestinationData[] = [
       { name: 'University of Malaya (Malaysia)', ranking: '#65 World', description: 'Malaysia\'s premier university with broad academic offerings and research strengths.', programs: ['Medicine', 'Engineering', 'Economics', 'Social Sciences'] },
       { name: 'University of Tokyo (Japan)', ranking: '#28 World', description: 'One of Asia\'s top institutions known for advanced research and innovation.', programs: ['Engineering', 'Natural Sciences', 'Public Policy', 'Economics'] },
       { name: 'Khalifa University (UAE)', ranking: '#181 World', description: 'A top UAE institution with focus on science, technology, and innovation.', programs: ['Aerospace Engineering', 'Computer Science', 'Biomedical Engineering', 'Energy Studies'] },
-      { name: 'Monash University Malaysia (Malaysia)', ranking: 'Top 50 Parent University', description: 'International branch campus delivering globally recognized Australian education.', programs: ['Business', 'Medicine', 'Pharmacy', 'IT'] },
+      { name: 'Monash University Malaysia (Malaysia)', ranking: 'Top 50 Parent University', description: 'International branch campus delivering globally recognized Australian education.', programs: ['Business', 'Medicine', 'Pharmacy', 'IT'], logoSrc: '/universities/monash-university-malaysia-logo.png' },
     ],
     quickFacts: [
       { label: 'Language', value: 'English widely used (varies by country)' },
@@ -4235,6 +4733,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Engineering', 'IT', 'Media'],
         location: 'Dubai',
         website: 'https://curtindubai.ac.ae/',
+        logoSrc: '/universities/curtin-dubai-uae.png',
       },
       {
         name: 'University of Wollongong, Dubai Campus',
@@ -4243,6 +4742,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Engineering', 'IT', 'Communications'],
         location: 'Dubai Knowledge Park',
         website: 'https://www.uowdubai.ac.ae',
+        logoSrc: '/universities/uowd-uae.png',
       },
       {
         name: 'Heriot Watt University, Dubai Campus',
@@ -4251,6 +4751,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Business', 'Fashion', 'Psychology'],
         location: 'Dubai',
         website: 'https://www.hw.ac.uk/dubai',
+        logoSrc: '/universities/heriot-watt-uae.png',
       },
       {
         name: 'Murdoch University, Dubai Campus',
@@ -4259,6 +4760,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'IT', 'Media', 'Psychology'],
         location: 'Dubai',
         website: 'https://www.murdochdubai.ac.ae',
+        logoSrc: '/universities/murdoch-uae.png',
       },
       {
         name: 'University of Bradford, Dubai Campus',
@@ -4267,6 +4769,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Engineering', 'Health', 'Computing'],
         location: 'Dubai',
         website: 'https://www.bradford.ac.uk/dubai/',
+        logoSrc: '/universities/bradford-uae.png',
       },
       {
         name: 'American University in the Emirates, Dubai',
@@ -4275,6 +4778,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Engineering', 'Law', 'Media'],
         location: 'Dubai',
         website: 'https://aue.ae/',
+        logoSrc: '/universities/aue-uae.png',
       },
       {
         name: 'Canadian University Dubai',
@@ -4283,6 +4787,7 @@ export const destinations: DestinationData[] = [
         programs: ['Architecture', 'Business', 'Engineering', 'Interior Design'],
         location: 'Dubai Knowledge Park',
         website: 'https://www.cud.ac.ae',
+        logoSrc: '/universities/cud-uae.png',
       },
       {
         name: 'Birla Institute of Technology and Science (BITS Pilani), Dubai Campus',
@@ -4291,6 +4796,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Sciences', 'Management', 'Technology'],
         location: 'Dubai',
         website: 'https://www.bits-pilani.ac.in/dubai/DubaiCampus',
+        logoSrc: '/universities/bits-pilani-uae.png',
       },
       {
         name: 'American University in Dubai, Dubai',
@@ -4299,6 +4805,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Architecture', 'Engineering', 'Communication'],
         location: 'Dubai',
         website: 'https://www.aud.edu/',
+        logoSrc: '/universities/aud-uae.png',
       },
       {
         name: 'Symbiosis International University, Dubai Campus',
@@ -4307,6 +4814,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Data Science', 'International Business'],
         location: 'Dubai Knowledge Park',
         website: 'https://siu-dubai.ac.ae/',
+        logoSrc: '/universities/symbiosis-uae.png',
       },
       {
         name: 'Middlesex University, Dubai Campus',
@@ -4315,6 +4823,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Law', 'Art & Design', 'IT'],
         location: 'Dubai Knowledge Park',
         website: 'https://www.mdx.ac.ae',
+        logoSrc: '/universities/middlesex-uae.png',
       },
       {
         name: 'De Montfort University, Dubai Campus',
@@ -4323,6 +4832,7 @@ export const destinations: DestinationData[] = [
         programs: ['Fashion', 'Business', 'Engineering', 'Design'],
         location: 'Dubai',
         website: 'https://www.dmu.ac.uk/international/dubai.aspx',
+        logoSrc: '/universities/dmu-uae.png',
       },
       {
         name: 'Manipal Academy of Higher Education (MAHE), Dubai Campus',
@@ -4331,6 +4841,7 @@ export const destinations: DestinationData[] = [
         programs: ['Medicine', 'Engineering', 'Business', 'Health Sciences'],
         location: 'Dubai',
         website: 'https://www.manipal.edu/dubai.html',
+        logoSrc: '/universities/manipal-uae.png',
       },
       {
         name: 'Rochester Institute of Technology Dubai (RIT Dubai)',
@@ -4339,6 +4850,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Computing', 'Business', 'Design'],
         location: 'Dubai',
         website: 'https://www.rit.edu/dubai',
+        logoSrc: '/universities/rit-dubai-uae.png',
       },
       {
         name: 'Dubai Institute of Design and Innovation, Dubai',
@@ -4347,6 +4859,7 @@ export const destinations: DestinationData[] = [
         programs: ['Product Design', 'Fashion Design', 'Strategic Design', 'Luxury'],
         location: 'Dubai',
         website: 'https://didi.ac.ae/',
+        logoSrc: '/universities/didi-uae.png',
       },
       {
         name: 'Hult International Business School, Dubai Campus',
@@ -4355,6 +4868,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Masters in Business', 'Undergraduate Business', 'Finance'],
         location: 'Dubai',
         website: 'https://www.hult.edu/locations/dubai',
+        logoSrc: '/universities/hult-dubai-uae.png',
       },
       {
         name: 'S P Jain School of Global Management, Dubai Campus',
@@ -4363,6 +4877,7 @@ export const destinations: DestinationData[] = [
         programs: ['BBA', 'MBA', 'Global Business', 'Analytics'],
         location: 'Dubai',
         website: 'https://www.spjain.org/',
+        logoSrc: '/universities/spjain-uae.png',
       },
       {
         name: 'EM Normandie, Dubai Campus',
@@ -4371,6 +4886,7 @@ export const destinations: DestinationData[] = [
         programs: ['Management', 'Finance', 'Marketing', 'MBA'],
         location: 'Dubai',
         website: 'https://www.em-normandie.com/en/campus/dubai',
+        logoSrc: '/universities/em-normandie-uae.png',
       },
       {
         name: 'Synergy University, Dubai Campus',
@@ -4379,6 +4895,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'IT', 'Tourism', 'Management'],
         location: 'Dubai',
         website: 'https://synergydubai.ae/',
+        logoSrc: '/universities/synergy-uae.png',
         applyOnly: true,
       },
       {
@@ -4388,6 +4905,7 @@ export const destinations: DestinationData[] = [
         programs: ['Aviation', 'Aerospace Engineering', 'Airport Management', 'MBA'],
         location: 'Dubai',
         website: 'https://www.eau.ac.ae',
+        logoSrc: '/universities/emirates-aviation-uae.png',
       },
       {
         name: 'University of Europe for Applied Sciences, Dubai',
@@ -4396,6 +4914,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Design', 'Digital Media', 'Psychology'],
         location: 'Dubai',
         website: 'https://www.ue-germany.com/en/campus/dubai/',
+        logoSrc: '/universities/ue-dubai-uae.png',
       },
       {
         name: 'Istituto Marangoni Fashion and Design School, Dubai',
@@ -4404,6 +4923,7 @@ export const destinations: DestinationData[] = [
         programs: ['Fashion Design', 'Fashion Business', 'Interior Design', 'Styling'],
         location: 'Dubai',
         website: 'https://www.istitutomarangoni.com/en/dubai/',
+        logoSrc: '/universities/istituto-marangoni-uae.png',
       },
       {
         name: 'SAE University College, Dubai (Only UG)',
@@ -4412,6 +4932,7 @@ export const destinations: DestinationData[] = [
         programs: ['Film', 'Audio', 'Animation', 'Games'],
         location: 'Dubai',
         website: 'https://dubai.sae.edu/',
+        logoSrc: '/universities/sae-uae.png',
       },
       {
         name: 'Institute of Management Technology (IMT), Dubai',
@@ -4420,6 +4941,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Marketing', 'Executive Education'],
         location: 'Dubai',
         website: 'https://www.imt.edu/imt-dubai/',
+        logoSrc: '/universities/imt-dubai-uae.png',
         applyOnly: true,
       },
       {
@@ -4429,6 +4951,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Finance', 'HR', 'Marketing'],
         location: 'Dubai',
         website: 'https://gbs.ac.ae/',
+        logoSrc: '/universities/gbs-dubai-uae.png',
       },
       {
         name: 'Idea Academy, Dubai (Except Students from Punjab, Haryana & Kerala)',
@@ -4437,6 +4960,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'IT', 'Health', 'Professional Training'],
         location: 'Dubai',
         website: 'https://uae.ideaeducation.com/',
+        logoSrc: '/universities/idea-academy-uae.png',
       },
       {
         name: 'Istituto Marangoni, Mumbai, India and Dubai, UAE',
@@ -4445,17 +4969,10 @@ export const destinations: DestinationData[] = [
         programs: ['Fashion Design', 'Fashion Business', 'Visual Design', 'Luxury'],
         location: 'Dubai',
         website: 'https://www.istitutomarangoni.com/',
+        logoSrc: '/universities/istituto-marangoni-multi-uae.png',
         applyOnly: true,
       },
-      {
-        name: 'UK College of Business and Computing, Dubai Campus',
-        ranking: 'College',
-        description: 'UK-aligned business, computing and professional pathways in Dubai.',
-        programs: ['Business', 'Computing', 'IT', 'Professional Diplomas'],
-        location: 'Dubai Campus',
-        website: 'https://ukcbc.ac.ae/',
-        applyOnly: true,
-      },
+
       {
         name: 'Regent Middle East, Dubai',
         ranking: 'International College',
@@ -4463,6 +4980,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'International Year One', 'Business', 'Computing'],
         location: 'Dubai',
         website: 'https://regenteducation.ae/',
+        logoSrc: '/universities/regent-me-uae.png',
       },
       {
         name: 'INTO University Study Centre',
@@ -4471,6 +4989,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'International Foundation', 'Business', 'Science & Engineering'],
         location: 'Dubai Knowledge Park',
         website: 'https://www.intostudy.com/universities/usc-dubai',
+        logoSrc: '/universities/into-dubai-uae.png',
         applyOnly: true,
       },
       {
@@ -4480,6 +4999,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Engineering', 'Technology', 'Management'],
         location: 'Dubai',
         website: 'https://www.ibte.me/dubai',
+        logoSrc: '/universities/ibte-dubai-uae.png',
         applyOnly: true,
       },
       {
@@ -4489,6 +5009,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Marketing', 'Finance'],
         location: 'Dubai',
         website: 'https://namedubai.ac.ae/',
+        logoSrc: '/universities/nest-academy-uae.png',
       },
       {
         name: 'The Woolwich Institute, Dubai',
@@ -4497,6 +5018,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'IT', 'Health', 'Professional Studies'],
         location: 'Dubai',
         website: 'https://www.woolwich.ac.ae/',
+        logoSrc: '/universities/woolwich-dubai-uae.png',
       },
       {
         name: 'Batterjee Medical College, Dubai Campus',
@@ -4514,6 +5036,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Finance', 'Marketing'],
         location: 'Dubai',
         website: 'https://www.skema.edu/en/campuses/dubai',
+        logoSrc: '/universities/skema-dubai-uae.png',
         applyOnly: true,
       },
       {
@@ -4523,6 +5046,7 @@ export const destinations: DestinationData[] = [
         programs: ['Technology', 'Business', 'Design', 'Professional Training'],
         location: 'Dubai',
         website: 'https://www.northlandinstitute.com',
+        logoSrc: '/universities/george-brown-uae.png',
         applyOnly: true,
       },
       {
@@ -4532,6 +5056,7 @@ export const destinations: DestinationData[] = [
         programs: ['Tourism', 'Hospitality', 'Events', 'Management'],
         location: 'Dubai',
         website: 'https://grand-sud.ae/',
+        logoSrc: '/universities/grand-sud-uae.png',
         applyOnly: true,
       },
       {
@@ -4541,6 +5066,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'International Relations', 'Management', 'Foundation'],
         location: 'Dubai',
         website: 'https://www.brookstone.ae/',
+        logoSrc: '/universities/brookstone-uae.png',
         applyOnly: true,
       },
       {
@@ -4550,6 +5076,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Entrepreneurship', 'Executive Education'],
         location: 'Dubai',
         website: 'https://mountinstitute.com/',
+        logoSrc: '/universities/mibd-uae.png',
         applyOnly: true,
       },
     ],
@@ -4797,6 +5324,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hospitality Management', 'Event Management', 'Culinary & Pastry', 'Sports Management'],
         location: 'Abu Dhabi',
         website: 'https://lesroches.edu/campuses/abu-dhabi/',
+          logoSrc: '/universities/abu-dhabi-hospitality-academy-les-roches-logo.png',
       },
     ],
     quickFacts: [
@@ -4837,6 +5365,7 @@ export const destinations: DestinationData[] = [
         location: 'Malaysia',
         website: 'https://www.monash.edu.my/',
         applyOnly: false,
+        logoSrc: '/universities/monash-university-malaysia-logo.png',
       },
       {
         name: 'University of Southampton, Malaysia Campus',
@@ -4846,6 +5375,7 @@ export const destinations: DestinationData[] = [
         location: 'Malaysia',
         website: 'https://www.southampton.ac.uk/',
         applyOnly: false,
+        logoSrc: '/universities/university-of-southampton-malaysia-logo.png',
       },
       {
         name: 'University of Nottingham, Malaysia Campus',
@@ -4855,6 +5385,7 @@ export const destinations: DestinationData[] = [
         location: 'Selangor, Malaysia',
         website: 'https://www.nottingham.edu.my/',
         applyOnly: false,
+        logoSrc: '/universities/university-of-nottingham-malaysia-logo.png',
       },
       {
         name: 'Universiti Sains Malaysia',
@@ -4864,6 +5395,7 @@ export const destinations: DestinationData[] = [
         location: 'George Town',
         website: 'https://www.usm.my/en/',
         applyOnly: true,
+        logoSrc: '/universities/universiti-sains-malaysia-logo.png',
       },
       {
         name: 'University of Wollongong, Malaysia Campus',
@@ -4873,6 +5405,7 @@ export const destinations: DestinationData[] = [
         location: 'Glenmarie, Selangor',
         website: 'https://www.uow.edu.my/',
         applyOnly: false,
+        logoSrc: '/universities/university-of-wollongong-malaysia-logo.png',
       },
       {
         name: "Taylor's University, Malaysia",
@@ -4881,6 +5414,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Hospitality', 'Design', 'Medicine'],
         location: 'Malaysia',
         website: 'https://university.taylors.edu.my/',
+        logoSrc: '/universities/taylors-university-malaysia-logo.png',
         applyOnly: false,
       },
       {
@@ -4890,6 +5424,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Pharmacy', 'Music', 'Hospitality'],
         location: 'Kuala Lumpur, Kuching, Springhill and other campuses',
         website: 'https://www.ucsiuniversity.edu.my/',
+        logoSrc: '/universities/ucsi-university-kuala-lumpur-logo.png',
         applyOnly: false,
       },
       {
@@ -4899,6 +5434,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Actuarial', 'Business', 'Psychology'],
         location: 'Malaysia',
         website: 'https://www.hw.ac.uk/uk/study/malaysia.htm',
+        logoSrc: '/universities/heriot-watt-university-malaysia-campus-logo.png',
         applyOnly: false,
       },
       {
@@ -4908,6 +5444,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Business', 'Design', 'Computing'],
         location: 'Kuching, Sarawak, Malaysia',
         website: 'https://www.swinburne.edu.my/',
+        logoSrc: '/universities/swinburne-university-of-technology-sarawak-campus-logo.png',
         applyOnly: false,
       },
       {
@@ -4917,6 +5454,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Technology', 'Business', 'Health Sciences'],
         location: 'Kuala Lumpur',
         website: 'https://www.unikl.edu.my/',
+        logoSrc: '/universities/university-of-kuala-lumpur-logo.png',
         applyOnly: true,
       },
       {
@@ -4926,6 +5464,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Arts', 'Sciences', 'Hospitality'],
         location: 'Petaling Jaya',
         website: 'https://sunwayuniversity.edu.my/',
+        logoSrc: '/universities/sunway-university-petaling-jaya-logo.png',
         applyOnly: true,
       },
       {
@@ -4935,6 +5474,7 @@ export const destinations: DestinationData[] = [
         programs: ['Computer Science', 'Engineering', 'Data Science', 'Design'],
         location: 'Kuala Lumpur',
         website: 'https://www.apu.edu.my/',
+        logoSrc: '/universities/asia-pacific-university-logo.png',
         applyOnly: false,
       },
       {
@@ -4944,6 +5484,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Technology', 'Sciences', 'Management'],
         location: 'Pekan',
         website: 'https://www.ump.edu.my/en',
+        logoSrc: '/universities/universiti-malaysia-pahang-al-sultan-abdullah-logo.png',
         applyOnly: true,
       },
       {
@@ -4953,6 +5494,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Education', 'Technology', 'Law'],
         location: 'Kuala Lumpur',
         website: 'https://unirazak.edu.my/',
+        logoSrc: '/universities/universiti-tun-abdul-razak-logo.png',
         applyOnly: true,
       },
       {
@@ -4962,6 +5504,7 @@ export const destinations: DestinationData[] = [
         programs: ['Accounting', 'Business', 'Engineering', 'Creative Arts'],
         location: 'Kuala Lumpur',
         website: 'https://www.tarc.edu.my/',
+        logoSrc: '/universities/tunku-abdul-rahman-university-logo.png',
         applyOnly: true,
       },
       {
@@ -4971,6 +5514,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Health Sciences', 'Technology', 'Education'],
         location: 'Nilai',
         website: 'https://mila.edu.my/',
+        logoSrc: '/universities/mila-university-logo.png',
         applyOnly: true,
       },
       {
@@ -4980,6 +5524,7 @@ export const destinations: DestinationData[] = [
         programs: ['Culinary Arts', 'Pastry', 'Hospitality', 'Restaurant Management'],
         location: 'Malaysia',
         website: 'https://www.cordonbleu.edu/malaysia/home/en',
+        logoSrc: '/universities/sunway-le-cordon-bleu-logo.png',
         applyOnly: false,
       },
       {
@@ -4989,7 +5534,18 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Engineering', 'Computing', 'Health Sciences'],
         location: 'Nilai, Malaysia',
         website: 'https://newinti.edu.my/',
+        logoSrc: '/universities/inti-international-university-logo.png',
         applyOnly: true,
+      },
+      {
+        name: 'City University Malaysia',
+        ranking: 'Private University',
+        description: 'Highly rated private university in Petaling Jaya with a focus on modern industries.',
+        programs: ['Business', 'Engineering', 'IT', 'Design'],
+        location: 'Petaling Jaya, Selangor, Malaysia',
+        website: 'https://www.city.edu.my/',
+        logoSrc: '/universities/city-university-malaysia-logo.png',
+        applyOnly: false,
       },
       {
         name: 'Raffles University, Malaysia Campus',
@@ -4998,6 +5554,7 @@ export const destinations: DestinationData[] = [
         programs: ['Design', 'Business', 'Psychology', 'Education'],
         location: 'Iskandar',
         website: 'https://raffles-university.edu.my/',
+        logoSrc: '/universities/raffles-university-logo.png',
         applyOnly: false,
       },
       {
@@ -5007,6 +5564,7 @@ export const destinations: DestinationData[] = [
         programs: ['Design', 'Fashion', 'Multimedia', 'Business'],
         location: 'Malaysia',
         website: 'https://raffles.edu.my/',
+        logoSrc: '/universities/raffles-university-logo.png',
         applyOnly: true,
       },
       {
@@ -5016,6 +5574,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Media', 'Languages', 'Professional Diplomas'],
         location: 'Gelang Patah, Malaysia',
         website: 'https://www.mdis.edu.my/',
+        logoSrc: '/universities/mdis-malaysia-logo.png',
         applyOnly: false,
       },
       {
@@ -5025,6 +5584,7 @@ export const destinations: DestinationData[] = [
         programs: ['Medicine', 'Dentistry', 'Business', 'Allied Health'],
         location: 'Kota Bharu',
         website: 'https://www.lincoln.edu.my/',
+        logoSrc: '/universities/lincoln-university-college-logo.png',
         applyOnly: false,
       },
       {
@@ -5034,6 +5594,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Education', 'Management', 'IT'],
         location: 'Subang Jaya, Malaysia',
         website: 'https://aeu.edu.my/',
+        logoSrc: '/universities/asia-e-university-logo.png',
         applyOnly: true,
       },
       {
@@ -5043,7 +5604,18 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Communication', 'Education', 'Hospitality'],
         location: 'Subang Jaya',
         website: 'https://alfa.edu.my/',
+        logoSrc: '/universities/alfa-university-college-logo.png',
         applyOnly: true,
+      },
+      {
+        name: 'Synergy University Malaysia',
+        ranking: 'Private Branch Campus',
+        description: 'International branch offering leading business, entrepreneurship, and digital design degrees.',
+        programs: ['Business', 'Entrepreneurship', 'Digital Design', 'IT'],
+        location: 'Kuala Lumpur, Malaysia',
+        website: 'https://synergy.edu.my/',
+        logoSrc: '/universities/synergy-university-malaysia-logo.png',
+        applyOnly: false,
       },
       {
         name: 'XCL World Academy',
@@ -5053,6 +5625,26 @@ export const destinations: DestinationData[] = [
         location: 'Malaysia',
         website: 'https://www.xcledu.com/',
         applyOnly: true,
+      },
+      {
+        name: 'University of Reading Malaysia, (Only UG)',
+        ranking: 'UK Branch Campus',
+        description: 'University of Reading branch campus in Johor offering business, finance, and science degrees.',
+        programs: ['Business', 'Finance', 'Psychology', 'Pharmacy'],
+        location: 'Johor, Malaysia',
+        website: 'https://www.reading.edu.my/',
+        logoSrc: '/universities/university-of-reading-malaysia-logo.png',
+        applyOnly: false,
+      },
+      {
+        name: 'Universiti Utara Malaysia',
+        ranking: 'Public University',
+        description: 'Management-focused public university known for its extensive campus and academic excellence.',
+        programs: ['Management', 'Business', 'Finance', 'IT'],
+        location: 'Sintok, Kedah, Malaysia',
+        website: 'https://www.uum.edu.my/',
+        logoSrc: '/universities/universiti-utara-malaysia-logo.png',
+        applyOnly: false,
       },
     ],
     quickFacts: [
@@ -5091,6 +5683,7 @@ export const destinations: DestinationData[] = [
         programs: ['Economics', 'International Relations', 'Data Science', 'Political Science', 'Japanese Studies'],
         location: 'Kofu',
         website: 'https://www.icla.ygu.ac.jp/en/',
+        logoSrc: '/universities/international-college-of-liberal-arts-kofu-logo-v2.png',
       },
       {
         name: 'Tokyo International University, Kawagoe',
@@ -5118,6 +5711,7 @@ export const destinations: DestinationData[] = [
         programs: ['Japanese Language', 'Japanese Culture', 'University preparation'],
         location: 'Tokyo',
         website: 'https://www.kudan-japanese-school.com/',
+        logoSrc: '/universities/kudan-institute-tokyo-logo-v2.png',
       },
     ],
     quickFacts: [
@@ -5155,6 +5749,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Information Technology', 'Foundation', 'Postgraduate coursework'],
         location: 'Moka',
         website: 'https://curtinmauritius.ac.mu/',
+        logoSrc: '/universities/curtin-mauritius-logo-v2.png',
       },
       {
         name: 'Middlesex University, Mauritius Campus',
@@ -5164,6 +5759,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'IT', 'Law', 'Psychology'],
         location: 'Mauritius',
         website: 'https://www.middlesex.mu/',
+        logoSrc: '/universities/middlesex-university-mauritius-campus-logo-v2.png',
       },
       {
         name: 'Escoffier Luxury Institute',
@@ -5173,6 +5769,7 @@ export const destinations: DestinationData[] = [
         programs: ['Hospitality', 'Culinary Arts', 'Pastry', 'Wine & Events'],
         location: 'Moka, Mauritius',
         website: 'https://www.escoffierluxuryinstitute.com/en/',
+        logoSrc: '/universities/escoffier-luxury-institute-mauritius-logo-v2.png',
       },
       {
         name: 'Paris School of Technology & Business',
@@ -5182,6 +5779,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering Technology', 'Business Analytics', 'Digital Innovation', 'Project Management'],
         location: 'Moka, Mauritius',
         website: 'https://pstb.mu/',
+        logoSrc: '/universities/paris-school-of-technology-business-mauritius-logo-v2.png',
       },
     ],
     quickFacts: [
@@ -5195,62 +5793,6 @@ export const destinations: DestinationData[] = [
     visaInfo:
       'International students normally obtain a student visa through their institution after receiving an offer. Documents typically include proof of funds, accommodation, and medical cover.',
     costRange: 'USD 7,500 - 19,000',
-  },
-  {
-    slug: 'vietnam',
-    name: 'Vietnam',
-    flag: '🇻🇳',
-    heroTagline: 'Australian, British and US-outlook campuses in Vietnam',
-    description:
-      'Our Vietnam portfolio centres on three established international hubs: RMIT Vietnam’s triple-city footprint across Saigon (HCMC), South Hanoi and Da Nang, British University Vietnam’s Hung Yen campus with UK-aligned awards, and Keiser University Vietnam in Hanoi linking American career-focused credentials with Vietnam’s bilingual workforce pipelines.',
-    whyStudy: [
-      'Australian-, UK- and US-aligned curricula (RMIT, BUV, Keiser) without relocating to those home countries',
-      'Tuition stacks below comparable Western-city fees while ASEAN internship demand keeps climbing',
-      'English-first classrooms with Mandarin/Japanese elective ecosystems in Hanoi and HCMC corridors',
-      'Safe student cities UNESCO-rich for culture resets between trimesters',
-      'Graduate recruiters across manufacturing, logistics, fintech and hospitality actively scout these three brands',
-      'Regional travel from Da Nang, Hung Yen or Hanoi keeps Singapore, Bangkok or Bali weekend-viable',
-    ],
-    universities: [
-      {
-        name: 'RMIT University, Vietnam Campus',
-        ranking: 'Multi-campus',
-        description:
-          'RMIT Vietnam mirrors Melbourne pedagogy across Saigon, South Hanoi City and Da Nang—design studios, engineering labs and business analytics suites stay aligned with TEQSA-reviewed standards.',
-        programs: ['Business', 'Communication', 'Design', 'Fashion', 'Computing', 'Engineering'],
-        location: 'Saigon (HCMC), South Hanoi City, Da Nang',
-        website: 'https://www.rmit.edu.vn/',
-      },
-      {
-        name: 'British University Vietnam, Hung Yen',
-        ranking: 'Hung Yen',
-        description:
-          'BUV’s EcoPark campus combines British QA mechanisms with employer-led projects bridging finance centres in Hanoi and Hai Phong logistics belts.',
-        programs: ['Business', 'Computer Science', 'Design Communications', 'Hospitality Management'],
-        location: 'Hung Yen',
-        website: 'https://www.buv.edu.vn/en/',
-      },
-      {
-        name: 'Keiser University Vietnam, Hanoi',
-        ranking: 'Hanoi',
-        description:
-          'Keiser Vietnam extends US emphasis on internships and stackable credentials onto Hanoi tech parks and bilingual hospital-clinic partnerships.',
-        programs: ['Business', 'Information Technology', 'Health Sciences', 'Hospitality'],
-        location: 'Hanoi',
-        website: 'https://kuv.edu.vn/',
-      },
-    ],
-    quickFacts: [
-      { label: 'Language', value: 'Vietnamese; English in international programs' },
-      { label: 'Avg. Tuition', value: 'USD 2,000 - 8,000/year' },
-      { label: 'Living Cost', value: 'USD 3,000 - 6,000/year' },
-      { label: 'Intakes', value: 'September; some programs February' },
-      { label: 'Work While Study', value: 'Limited; check visa and university policy' },
-      { label: 'Post-Study Work', value: 'Work permit rules vary by employer sector' },
-    ],
-    visaInfo:
-      'Student visa requirements depend on program length and nationality. Institutions usually guide students through the application with admission and financial documentation.',
-    costRange: 'USD 5,000 - 14,000',
   },
   {
     slug: 'china',
@@ -5273,6 +5815,7 @@ export const destinations: DestinationData[] = [
         description: 'English-medium programs with UK academic standards and global pathways.',
         programs: ['Business', 'Engineering', 'International Studies', 'Computer Science'],
         website: 'https://www.nottingham.edu.cn/en/',
+        logoSrc: '/universities/nottingham-ningbo.png',
       },
       {
         name: 'Skema Business School',
@@ -5280,6 +5823,7 @@ export const destinations: DestinationData[] = [
         description: 'Global business education with cross-campus mobility and practical exposure.',
         programs: ['Management', 'Finance', 'Marketing', 'Business Analytics'],
         website: 'https://www.skema.edu/en/',
+        logoSrc: '/universities/skema-business-school.png',
       },
       {
         name: 'City University of Macau',
@@ -5287,6 +5831,7 @@ export const destinations: DestinationData[] = [
         description: 'Industry-aligned curricula with multilingual learning opportunities.',
         programs: ['Business', 'Hospitality', 'Data Science', 'Design'],
         website: 'https://www.cityu.edu.mo/en/',
+        logoSrc: '/universities/city-university-of-macau.png',
       },
       {
         name: 'United International College, Zhuhai (Only UG)',
@@ -5294,6 +5839,7 @@ export const destinations: DestinationData[] = [
         description: 'Undergraduate-focused, English-medium programs emphasizing interdisciplinary learning.',
         programs: ['Economics', 'Computer Science', 'Media', 'Environmental Science'],
         website: 'https://www.uic.edu.cn/en/',
+        logoSrc: '/universities/united-international-college-zhuhai-only-ug.png',
       },
     ],
     quickFacts: [
@@ -5332,6 +5878,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Culinary Arts', 'IT', 'Hospitality'],
         location: 'Daejeon',
         website: 'https://english.wsu.ac.kr/',
+        logoSrc: '/universities/woosong-university-daejeon-logo-v2.png',
       },
       {
         name: 'Kyungdong University, Goseong',
@@ -5341,6 +5888,7 @@ export const destinations: DestinationData[] = [
         programs: ['Nursing', 'Business', 'Engineering', 'Hospitality'],
         location: 'Goseong',
         website: 'https://global.kduniv.ac.kr/',
+        logoSrc: '/universities/kyungdong-university-logo.png',
       },
       {
         name: 'Catholic Kwandong University',
@@ -5350,6 +5898,7 @@ export const destinations: DestinationData[] = [
         programs: ['Health Sciences', 'Business', 'Engineering', 'Social Sciences'],
         location: 'Gangneung',
         website: 'https://www.cku.ac.kr/oia/5520/subview.do',
+        logoSrc: '/universities/catholic-kwandong-university-logo.png',
       },
       {
         name: 'Korean Bible University',
@@ -5359,6 +5908,7 @@ export const destinations: DestinationData[] = [
         programs: ['Theology', 'Counseling', 'Social Welfare', 'Education'],
         location: 'Seoul',
         website: 'https://www.bible.ac.kr/',
+        logoSrc: '/universities/korean-bible-university-logo.png',
       },
       {
         name: 'Kangwon National University',
@@ -5368,6 +5918,7 @@ export const destinations: DestinationData[] = [
         programs: ['Agriculture', 'Engineering', 'Sciences', 'Business'],
         location: 'Gangneung',
         website: 'https://admission.kangwon.ac.kr/english/index.do',
+        logoSrc: '/universities/kangwon-national-university-logo.png',
       },
       {
         name: 'Hanil University, Wanju',
@@ -5377,6 +5928,7 @@ export const destinations: DestinationData[] = [
         programs: ['Education', 'Music', 'Social Welfare', 'Business'],
         location: 'Wanju County',
         website: 'https://www.hanil.ac.kr/',
+        logoSrc: '/universities/hanil-university-logo.png',
       },
       {
         name: 'aSSIST University, Seoul',
@@ -5386,6 +5938,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Management', 'Leadership', 'Business Analytics'],
         location: 'Seoul (Central)',
         website: 'https://en.assist.ac.kr/',
+        logoSrc: '/universities/assist-university-seoul-logo-v2.png',
       },
       {
         name: 'Kimpo University, Gimpo',
@@ -5413,6 +5966,47 @@ export const destinations: DestinationData[] = [
         programs: ['Culinary Arts', 'Patisserie', 'Hospitality', 'Food Entrepreneurship'],
         location: 'Seoul',
         website: 'https://www.cordonbleu.edu/seoul/home/en',
+        logoSrc: '/universities/le-cordon-bleu-sookmyung-academy-seoul-logo-v2.png',
+      },
+      {
+        name: 'Namseoul University',
+        ranking: 'Cheonan',
+        description:
+          'Namseoul is a premier private university in Cheonan offering state-of-the-art engineering, business, and health sciences degrees.',
+        programs: ['Engineering', 'Business', 'Health Sciences', 'Information Technology'],
+        location: 'Cheonan',
+        website: 'https://www.nsu.ac.kr/',
+        logoSrc: '/universities/namseoul-university-logo.png',
+      },
+      {
+        name: 'Daeshin University',
+        ranking: 'Gyeongsan',
+        description:
+          'Daeshin is a renowned private university in Gyeongsan, specializing in liberal arts, theology, and social welfare programs.',
+        programs: ['Theology', 'Social Welfare', 'Music', 'Liberal Arts'],
+        location: 'Gyeongsan',
+        website: 'https://www.daeshin.ac.kr/html/',
+        logoSrc: '/universities/daeshin-university-logo.png',
+      },
+      {
+        name: 'Daegu University',
+        ranking: 'Gyeongsan',
+        description:
+          'Daegu anchors Gyeongsan with highly regarded academic programs in rehabilitation, social sciences, engineering, and business.',
+        programs: ['Rehabilitation', 'Engineering', 'Business', 'Social Sciences'],
+        location: 'Gyeongsan',
+        website: 'https://www.daegu.ac.kr/main',
+        logoSrc: '/universities/daegu-university-logo.png',
+      },
+      {
+        name: 'Kyongbuk Science University',
+        ranking: 'Chilgokgun',
+        description:
+          'Kyongbuk Science University is a dynamic, career-focused institution in Chilgok County, known for its strong programs in applied sciences, engineering, and nursing.',
+        programs: ['Applied Sciences', 'Engineering', 'Nursing', 'Information Technology'],
+        location: 'Chilgokgun',
+        website: 'https://www.kbsu.ac.kr/english/',
+        logoSrc: '/universities/kyongbuk-science-university-logo.png',
       },
     ],
     quickFacts: [
@@ -5450,6 +6044,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Computing', 'Engineering', 'International Hospitality'],
         location: 'Indonesia',
         website: 'https://www.dli.ac.id/',
+        logoSrc: '/universities/deakin-university-lancaster-university-indonesia-logo.png',
       },
     ],
     quickFacts: [
@@ -5486,6 +6081,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Computing', 'Engineering', 'Design'],
         location: 'Colombo',
         website: 'https://www.curtincolombo.lk/',
+        logoSrc: '/universities/curtin-university-colombo-logo.png',
       },
       {
         name: 'Edith Cowan University',
@@ -5495,6 +6091,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'IT', 'Nursing', 'Applied Sciences'],
         location: 'Colombo Campus',
         website: 'https://www.ecu.edu.lk/',
+        logoSrc: '/universities/edith-cowan-university-logo.png',
       },
       {
         name: 'Sri Lanka Institute of Information Technology',
@@ -5504,6 +6101,7 @@ export const destinations: DestinationData[] = [
         programs: ['Computer Science', 'Software Engineering', 'Business IT', 'Data Science'],
         location: 'Malabe',
         website: 'https://www.sliit.lk/',
+        logoSrc: '/universities/sri-lanka-institute-of-information-technology-logo.png',
       },
     ],
     quickFacts: [
@@ -5633,6 +6231,16 @@ export const destinations: DestinationData[] = [
         location: 'Bangkok',
         website: 'https://www.cordonbleu.edu/thailand/home/en',
       },
+      {
+        name: 'Dhurakij Pundit University',
+        ranking: 'Private University',
+        description: 'One of Thailand’s leading private universities in Bangkok, renowned for business, media, and innovative technology programs.',
+        programs: ['Business Administration', 'Innovative Technology', 'Tourism & Hospitality', 'Communication Arts'],
+        location: 'Bangkok, Thailand',
+        website: 'https://www.dpu.ac.th/en',
+        logoSrc: '/universities/dhurakij-pundit-university-logo.png',
+        applyOnly: false,
+      },
     ],
     quickFacts: [
       { label: 'Language', value: 'Thai; English in international programs' },
@@ -5671,6 +6279,7 @@ export const destinations: DestinationData[] = [
         programs: ['Executive Education', 'Professional Certificates', 'Stackable Masters', 'Skills Pathways'],
         location: 'Singapore',
         website: 'https://www.nus.edu.sg/',
+        logoSrc: '/universities/nus-singapore.png',
       },
       {
         name: 'Technical University of Munich Asia (Only PG)',
@@ -5679,6 +6288,7 @@ export const destinations: DestinationData[] = [
         programs: ['Engineering', 'Transport', 'Aerospace', 'Research Masters'],
         location: 'Singapore',
         website: 'https://www.tum-asia.edu.sg/',
+        logoSrc: '/universities/tum-asia-singapore.png',
       },
       {
         name: 'Singapore University of Technology and Design (SUTD)',
@@ -5687,6 +6297,7 @@ export const destinations: DestinationData[] = [
         programs: ['Architecture', 'Engineering', 'Design', 'Information Systems'],
         location: 'Singapore',
         website: 'https://www.sutd.edu.sg/',
+        logoSrc: '/universities/sutd-singapore.png',
       },
       {
         name: 'Curtin Singapore',
@@ -5695,6 +6306,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Communication', 'IT', 'Marketing'],
         location: 'Singapore',
         website: 'https://www.curtin.edu.sg',
+        logoSrc: '/universities/curtin-singapore.png',
       },
       {
         name: 'James Cook University (JCU)',
@@ -5711,6 +6323,7 @@ export const destinations: DestinationData[] = [
         programs: ['Aeronautics', 'Aviation Business', 'Engineering', 'Safety'],
         location: 'Singapore',
         website: 'https://asia.erau.edu/',
+        logoSrc: '/universities/embry-riddle-asia.png',
       },
       {
         name: 'SIM Global Education',
@@ -5727,6 +6340,7 @@ export const destinations: DestinationData[] = [
         programs: ['BBA', 'MBA', 'Global Business', 'Analytics'],
         location: 'Singapore',
         website: 'https://www.spjain.org',
+        logoSrc: '/universities/sp-jain-singapore.png',
       },
       {
         name: 'Management Development Institute of Singapore (MDIS)',
@@ -5744,6 +6358,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Engineering', 'IT', 'Media'],
         location: 'Singapore',
         website: 'https://www.psb-academy.edu.sg',
+        logoSrc: '/universities/psb-academy-singapore.png',
       },
       {
         name: 'Raffles College of Higher Education',
@@ -5752,6 +6367,7 @@ export const destinations: DestinationData[] = [
         programs: ['Design', 'Business', 'Psychology', 'Marketing'],
         location: 'Singapore',
         website: 'https://www.studyatraffles.com/singapore',
+        logoSrc: '/universities/raffles-singapore.png',
       },
       {
         name: 'American Center for Education',
@@ -5760,6 +6376,7 @@ export const destinations: DestinationData[] = [
         programs: ['Foundation', 'English', 'Pathway', 'Business'],
         location: 'Singapore',
         website: 'https://ace.edu.sg/',
+        logoSrc: '/universities/ace-singapore.png',
         applyOnly: true,
       },
       {
@@ -5769,6 +6386,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Accounting', 'Communication', 'IT'],
         location: 'Singapore',
         website: 'https://www.kaplan.com.sg',
+        logoSrc: '/universities/kaplan-singapore.png',
       },
       {
         name: 'Raffles Design International, Mumbai (Summer Programs)',
@@ -5777,6 +6395,7 @@ export const destinations: DestinationData[] = [
         programs: ['Fashion Design', 'Visual Communication', 'Interior Design', 'Summer Intensive'],
         location: 'Mumbai',
         website: 'https://rafflesmumbai.com/',
+        logoSrc: '/universities/raffles-mumbai.png',
         applyOnly: true,
       },
       {
@@ -5786,6 +6405,7 @@ export const destinations: DestinationData[] = [
         programs: ['ACCA', 'CFA', 'Finance', 'Accounting'],
         location: 'Singapore',
         website: 'https://www.kaplan.com.sg',
+        logoSrc: '/universities/kaplan-financial-singapore.png',
         applyOnly: true,
       },
       {
@@ -5795,6 +6415,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Hospitality', 'Logistics', 'Language'],
         location: 'Singapore',
         website: 'https://www.nanyang.edu.sg',
+        logoSrc: '/universities/nanyang-management-singapore.png',
       },
       {
         name: 'London School of Business and Finance',
@@ -5803,6 +6424,7 @@ export const destinations: DestinationData[] = [
         programs: ['MBA', 'Finance', 'Marketing', 'Management'],
         location: 'Singapore',
         website: 'https://www.lsbf.edu.sg',
+        logoSrc: '/universities/lsbf-singapore.png',
         applyOnly: true,
       },
       {
@@ -5812,6 +6434,7 @@ export const destinations: DestinationData[] = [
         programs: ['Nursing', 'Business', 'Hospitality', 'Logistics'],
         location: 'Singapore',
         website: 'https://www.eaim.edu.sg/en/',
+        logoSrc: '/universities/eaim-singapore.png',
       },
       {
         name: 'Academies Australasia College',
@@ -5820,6 +6443,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Early Childhood', 'Tourism', 'English'],
         location: 'Singapore',
         website: 'https://academies.edu.au/',
+        logoSrc: '/universities/academies-australasia-singapore.png',
       },
       {
         name: '3dsense Media School',
@@ -5828,6 +6452,7 @@ export const destinations: DestinationData[] = [
         programs: ['Animation', 'Games', 'Visual Effects', 'Digital Film'],
         location: 'Singapore',
         website: 'https://3dsense.net/',
+        logoSrc: '/universities/3dsense-singapore.png',
         applyOnly: true,
       },
       {
@@ -5837,6 +6462,7 @@ export const destinations: DestinationData[] = [
         programs: ['IB PYP', 'IB MYP', 'IB DP', 'Boarding'],
         location: 'Singapore',
         website: 'https://xwa.edu.sg/',
+        logoSrc: '/universities/xcl-world-academy-singapore.png',
       },
       {
         name: 'North London Collegiate School',
@@ -5845,6 +6471,7 @@ export const destinations: DestinationData[] = [
         programs: ['IGCSE', 'A-Levels', 'IB', 'Co-curricular'],
         location: 'Singapore',
         website: 'https://nlcssingapore.sg/',
+        logoSrc: '/universities/nlcs-singapore.png',
         applyOnly: true,
       },
       {
@@ -5854,6 +6481,7 @@ export const destinations: DestinationData[] = [
         programs: ['IB PYP', 'IGCSE', 'IB DP', 'STEM'],
         location: 'Singapore',
         website: 'https://owis.org/sg/',
+        logoSrc: '/universities/owis-singapore.png',
       },
       {
         name: 'ERC Institute, Singapore',
@@ -5862,6 +6490,7 @@ export const destinations: DestinationData[] = [
         programs: ['Business', 'Hospitality', 'Tourism', 'Media'],
         location: 'Singapore',
         website: 'https://erci.edu.sg/',
+        logoSrc: '/universities/erci-singapore.png',
       },
       {
         name: 'International Management and Sports College',
@@ -5870,7 +6499,18 @@ export const destinations: DestinationData[] = [
         programs: ['Sports Management', 'Coaching', 'Exercise Science', 'Business'],
         location: 'Singapore',
         website: 'https://imsc.edu.sg/',
+        logoSrc: '/universities/imsc-singapore.png',
         applyOnly: true,
+      },
+      {
+        name: 'National University of Singapore (Summer Discovery)',
+        ranking: 'Summer Discovery',
+        description: 'Elite pre-college summer programs and experiential academic courses at the prestigious National University of Singapore.',
+        programs: ['Pre-College Courses', 'Academic Enrichment', 'Cultural Activities'],
+        location: 'Singapore',
+        website: 'https://oxfordsummercourses.com/',
+        logoSrc: '/universities/nus-summer-discovery-logo.png',
+        applyOnly: false,
       },
     ],
     quickFacts: [
@@ -5883,5 +6523,70 @@ export const destinations: DestinationData[] = [
     ],
     visaInfo: 'Student\'s Pass is required. Students need an acceptance letter from an approved institution, submit an application through the Student\'s Pass Online Application & Registration (SOLAR), and provide necessary documents.',
     costRange: 'SGD 25,000 - 70,000',
+  },
+  {
+    slug: 'vietnam',
+    name: 'Vietnam',
+    flag: '🇻🇳',
+    heroTagline: 'Rapidly Growing Hub for International Higher Education',
+    description: 'Study in Vietnam, a vibrant, fast-growing economy in Southeast Asia offering highly affordable and world-class international education. With state-of-the-art branch campuses from prestigious UK and Australian universities, Vietnam is an excellent choice for students looking for global qualifications in a dynamic, culturally rich environment.',
+    whyStudy: [
+      'Prestige foreign branch campuses (Australian and British degree options)',
+      'Highly affordable tuition fees and extremely low cost of living',
+      'Rapidly developing economy with numerous corporate internships and job opportunities',
+      'Dynamic, safe, and culturally welcoming student environment',
+    ],
+    universities: [
+      {
+        name: 'RMIT University, Vietnam Campus',
+        ranking: 'Australian Branch Campus',
+        description: 'Iconic Australian RMIT degree pathways in Ho Chi Minh City and Hanoi.',
+        programs: ['Business', 'Technology', 'Communication', 'Design'],
+        location: 'Ho Chi Minh City / Hanoi, Vietnam',
+        website: 'https://www.rmit.edu.vn/',
+        logoSrc: '/universities/rmit-university-vietnam-logo.png',
+        applyOnly: false,
+      },
+      {
+        name: 'British University Vietnam, Hung Yen',
+        ranking: 'British Branch Campus',
+        description: 'First British branch campus in Vietnam offering degrees from University of London and Staffordshire.',
+        programs: ['Business', 'Computing', 'Tourism', 'Creative Industries'],
+        location: 'Hung Yen, Vietnam',
+        website: 'https://www.buv.edu.vn/',
+        logoSrc: '/universities/british-university-vietnam-logo.png',
+        applyOnly: false,
+      },
+      {
+        name: 'HCMC University of Economics and Finance (UEF)',
+        ranking: 'Private University',
+        description: 'Elite bilingual and international partner programs in Ho Chi Minh City.',
+        programs: ['Economics', 'Finance', 'Business Administration', 'IT'],
+        location: 'Ho Chi Minh City, Vietnam',
+        website: 'https://www.uef.edu.vn/',
+        logoSrc: '/universities/uef-vietnam-logo.png',
+        applyOnly: true,
+      },
+      {
+        name: 'Keiser University Vietnam, Hanoi',
+        ranking: 'US Branch Campus',
+        description: 'Prestigious American degrees and pathways in the historic capital of Hanoi.',
+        programs: ['Business Administration', 'IT', 'English', 'Management'],
+        location: 'Hanoi, Vietnam',
+        website: 'https://keiseruniversity.edu/',
+        logoSrc: '/universities/keiser-university-vietnam-logo.png',
+        applyOnly: false,
+      },
+    ],
+    quickFacts: [
+      { label: 'Language', value: 'English & Vietnamese' },
+      { label: 'Avg. Tuition', value: 'USD 5,000 - 15,000/year' },
+      { label: 'Living Cost', value: 'USD 3,000 - 6,000/year' },
+      { label: 'Intakes', value: 'October, February, June' },
+      { label: 'Work While Study', value: 'Part-time available' },
+      { label: 'Post-Study Work', value: 'Work Permit available' },
+    ],
+    visaInfo: 'A student visa is required. You must secure admission to a licensed Vietnamese institution, which will then sponsor your pre-approval letter for visa collection at the embassy.',
+    costRange: 'USD 8,000 - 20,000',
   },
 ];

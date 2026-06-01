@@ -1,3 +1,14 @@
+import nusScaleIssLogo from '@/assets/universities/nus-scale-iss-logo.png';
+import technicalUniversityOfMunichAsiaLogo from '@/assets/universities/technical-university-of-munich-asia-logo.png';
+import sutdLogo from '@/assets/universities/sutd-logo.png';
+import curtinSingaporeLogo from '@/assets/universities/curtin-singapore-logo.png';
+import jamesCookUniversityJcuLogo from '@/assets/universities/james-cook-university-jcu-logo.png';
+import embryRiddleAeronauticalUniversityAsiaLogo from '@/assets/universities/embry-riddle-aeronautical-university-asia-logo.png';
+import simGlobalEducationLogo from '@/assets/universities/sim-global-education-logo.png';
+import spJainSchoolOfGlobalManagementLogo from '@/assets/universities/sp-jain-school-of-global-management-logo.png';
+import managementDevelopmentInstituteOfSingaporeMdisLogo from '@/assets/universities/management-development-institute-of-singapore-mdis-logo.png';
+import psbAcademyLogo from '@/assets/universities/psb-academy-logo.png';
+
 type SingaporeUniversity = {
   name: string;
   logo?: string;
@@ -7,52 +18,52 @@ type SingaporeUniversity = {
 const universities: SingaporeUniversity[] = [
   {
     name: 'National University of Singapore (SCALE and ISS)',
-    logo: '/universities/nus-scale-iss-logo.png',
+    logo: nusScaleIssLogo,
     shortLabel: 'NUS',
   },
   {
     name: 'Technical University of Munich Asia (Only PG)',
-    logo: '/universities/technical-university-of-munich-asia-logo.png',
+    logo: technicalUniversityOfMunichAsiaLogo,
     shortLabel: 'TUM',
   },
   {
     name: 'Singapore University of Technology and Design (SUTD)',
-    logo: '/universities/sutd-logo.png',
+    logo: sutdLogo,
     shortLabel: 'SUTD',
   },
   {
     name: 'Curtin Singapore',
-    logo: '/universities/curtin-singapore-logo.png',
+    logo: curtinSingaporeLogo,
     shortLabel: 'CURTIN',
   },
   {
     name: 'James Cook University (JCU)',
-    logo: '/universities/james-cook-university-jcu-logo.png',
+    logo: jamesCookUniversityJcuLogo,
     shortLabel: 'JCU',
   },
   {
     name: 'Embry-Riddle Aeronautical University Asia',
-    logo: '/universities/embry-riddle-aeronautical-university-asia-logo.png',
+    logo: embryRiddleAeronauticalUniversityAsiaLogo,
     shortLabel: 'ERAU',
   },
   {
     name: 'SIM Global Education',
-    logo: '/universities/sim-global-education-logo.png',
+    logo: simGlobalEducationLogo,
     shortLabel: 'SIM',
   },
   {
     name: 'S P Jain School of Global Management',
-    logo: '/universities/sp-jain-school-of-global-management-logo.png',
+    logo: spJainSchoolOfGlobalManagementLogo,
     shortLabel: 'SPJ',
   },
   {
     name: 'Management Development Institute of Singapore (MDIS)',
-    logo: '/universities/management-development-institute-of-singapore-mdis-logo.png',
+    logo: managementDevelopmentInstituteOfSingaporeMdisLogo,
     shortLabel: 'MDIS',
   },
   {
     name: 'PSB Academy',
-    logo: '/universities/psb-academy-logo.png',
+    logo: psbAcademyLogo,
     shortLabel: 'PSB',
   },
 ];

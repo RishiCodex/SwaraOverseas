@@ -1,11 +1,10 @@
 import ukImg from '@/assets/countries/uk.jpg';
-
-const ukCollageSecondImg = '/universities/uk-collage-secondary.png';
+import ukRightImg from '@/assets/destination/uk-right-bridge.png';
 
 const costRows = [
   { type: 'Tuition Fees for one-year (Indicative)*', expense: '15000' },
   { type: 'Living and Accommodation', expense: '10539' },
-  { type: 'Visa Fees', expense: '524' },
+  { type: 'Visa Fees', expense: '558' },
   { type: 'Immigration Health Surcharge/National Health Surcharge', expense: '1164' },
   { type: 'Airfare from India to United Kingdom', expense: '500' },
 ];
@@ -38,7 +37,7 @@ export default function UKCostInsights() {
                 ))}
                 <tr className="bg-primary/15 font-semibold text-foreground">
                   <td className="py-2.5 px-4">Total Expenses</td>
-                  <td className="py-2.5 px-4 text-center">27727</td>
+                  <td className="py-2.5 px-4 text-center">27761</td>
                 </tr>
               </tbody>
             </table>
@@ -53,7 +52,7 @@ export default function UKCostInsights() {
                 loading="lazy"
               />
               <img
-                src={ukCollageSecondImg}
+                src={ukRightImg}
                 alt="Student in UK"
                 className="absolute right-0 top-12 h-[250px] w-[58%] rounded-2xl object-cover shadow-md"
                 loading="lazy"

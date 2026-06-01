@@ -1,24 +1,21 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import MbbsOurServicesSidebar from '@/components/mbbs/MbbsOurServicesSidebar';
-import dubaiImg from '@/assets/countries/dubai.jpg';
+import asianMedicalInstituteImg from '@/assets/countries/asian-medical-institute.png';
+import oshStateUniversityImg from '@/assets/countries/osh-state-medical-university.png';
 
-function KyrgyzstanMbbsHero() {
-  return (
-    <div className="relative min-h-[220px] overflow-hidden rounded-2xl border border-border/80 bg-muted/30 shadow-sm sm:min-h-[280px] md:min-h-[320px] lg:min-h-[360px]">
-      <img
-        src={dubaiImg}
-        alt="University campus building"
-        className="h-full min-h-[220px] w-full object-cover sm:min-h-[280px] md:min-h-[320px]"
-        loading="eager"
-        decoding="async"
-      />
-      <p className="absolute bottom-2 right-3 font-sans text-xl font-bold uppercase tracking-wide text-gold drop-shadow-md sm:bottom-3 sm:right-4 sm:text-2xl md:text-3xl lg:text-4xl">
-        KYRGYZSTAN
-      </p>
-    </div>
-  );
-}
+const kyrgyzstanUniversities = [
+  {
+    name: 'Osh State Medical University',
+    image: oshStateUniversityImg,
+    alt: 'Osh State Medical University campus',
+  },
+  {
+    name: 'Asian Medical Institute',
+    image: asianMedicalInstituteImg,
+    alt: 'Asian Medical Institute campus',
+  },
+] as const;
 
 const kyrgyzstanMbbsAdvantages = [
   'Top Government universities in Kyrgyzstan with vast infrastructures and state-of-the-art facilities',
@@ -69,6 +66,32 @@ function KyrgyzstanMbbsContentSection() {
   );
 }
 
+function KyrgyzstanMbbsUniversitiesSection() {
+  return (
+    <div className="min-w-0 w-full bg-background">
+      <h1 className="mb-8 text-center font-serif text-3xl font-bold uppercase tracking-[0.2em] text-black dark:text-white md:mb-10 md:text-4xl lg:text-5xl">
+        KYRGYZSTAN
+      </h1>
+      <div className="grid gap-8 sm:grid-cols-2 sm:gap-6 lg:gap-8">
+        {kyrgyzstanUniversities.map((uni) => (
+          <article key={uni.name} className="flex flex-col">
+            <h2 className="mb-3 text-center font-serif text-lg font-bold leading-snug text-foreground md:text-xl">{uni.name}</h2>
+            <div className="overflow-hidden rounded-2xl border border-border/80 bg-muted/30 shadow-sm">
+              <img
+                src={uni.image}
+                alt={uni.alt}
+                className="aspect-[4/3] h-auto w-full object-cover object-center"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function MbbsKyrgyzstan() {
   return (
     <div className="min-h-screen bg-background">
@@ -76,12 +99,7 @@ export default function MbbsKyrgyzstan() {
       <main className="pb-16 pt-8 md:pb-24 md:pt-12">
         <div className="container-custom">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-10">
-            <div className="min-w-0 w-full bg-background">
-              <h1 className="mb-8 text-center font-serif text-3xl font-bold uppercase tracking-[0.2em] text-black dark:text-white md:mb-10 md:text-4xl lg:text-5xl">
-                KYRGYZSTAN
-              </h1>
-              <KyrgyzstanMbbsHero />
-            </div>
+            <KyrgyzstanMbbsUniversitiesSection />
             <MbbsOurServicesSidebar activePath="/mbbs/kyrgyzstan" />
           </div>
           <KyrgyzstanMbbsContentSection />

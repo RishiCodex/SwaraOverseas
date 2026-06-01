@@ -11,9 +11,7 @@ import {
   MessageCircle,
   Send,
   Facebook,
-  Instagram,
-  Twitter,
-  Linkedin
+  Instagram
 } from 'lucide-react';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
@@ -152,9 +150,14 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground">Phone</h3>
-                      <a href="tel:+919099073700" className="text-muted-foreground hover:text-primary transition-colors">
-                        +91 90990 73700
-                      </a>
+                      <div className="flex flex-col">
+                        <a href="tel:+919099073700" className="text-muted-foreground hover:text-primary transition-colors">
+                          +91 90990 73700
+                        </a>
+                        <a href="tel:+919227027995" className="text-muted-foreground hover:text-primary transition-colors">
+                          +91 92270 27995
+                        </a>
+                      </div>
                     </div>
                   </div>
                   <div className="flex gap-4">
@@ -219,17 +222,21 @@ export default function Contact() {
                 <div className="mt-8">
                   <h3 className="font-semibold text-foreground mb-4">Follow Us</h3>
                   <div className="flex gap-3">
-                    <a href="#" className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                    <a 
+                      href="https://www.facebook.com/swaraoverseas" 
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    >
                       <Facebook className="h-5 w-5" />
                     </a>
-                    <a href="#" className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                    <a 
+                      href="https://www.instagram.com/swaraoverseas?igsh=MWZ2Y2dmNzJtcG81aw==" 
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    >
                       <Instagram className="h-5 w-5" />
-                    </a>
-                    <a href="#" className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
-                      <Twitter className="h-5 w-5" />
-                    </a>
-                    <a href="#" className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
-                      <Linkedin className="h-5 w-5" />
                     </a>
                   </div>
                 </div>

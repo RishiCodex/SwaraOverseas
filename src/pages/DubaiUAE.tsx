@@ -6,15 +6,6 @@ import { Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import DubaiCostInsights from '@/components/destination/DubaiCostInsights';
 import dubaiImg from '@/assets/countries/dubai.jpg';
-import universityOfBirminghamDubaiLogo from '@/assets/universities/university-of-birmingham-dubai.png';
-import curtinUniversityDubaiLogo from '@/assets/universities/curtin-university-dubai.png';
-import universityOfWollongongDubaiLogo from '@/assets/universities/university-of-wollongong-dubai.png';
-import heriotWattUniversityDubaiLogo from '@/assets/universities/heriot-watt-university-dubai.png';
-import murdochUniversityDubaiLogo from '@/assets/universities/murdoch-university-dubai.png';
-import universityOfBradfordDubaiLogo from '@/assets/universities/university-of-bradford-dubai.png';
-import canadianUniversityDubaiLogo from '@/assets/universities/canadian-university-dubai.png';
-import bitsPilaniDubaiLogo from '@/assets/universities/bits-pilani-dubai.png';
-import americanUniversityInDubaiLogo from '@/assets/universities/american-university-in-dubai.png';
 
 const dubaiDescription =
   'Studying in Dubai comes with a dual benefit of accessing global campuses of universities of world repute and job opportunities of a booming economy at the same time. Institutions in Dubai have affiliations with international universities, offer a wide range of programs suiting your academic pursuits and have world class learning facilities. Dubai is among the fastest growing world economies and has an entrepreneurial ecosystem that creates hundreds of thousands of new jobs in diverse areas. Presence of renowned global universities and a robust economy makes studying in Dubai a very lucrative choice.';
@@ -41,36 +32,6 @@ const dubaiUniversities = [
   'Canadian University Dubai',
   'Birla Institute of Technology and Science (BITS Pilani), Dubai Campus',
   'American University in Dubai, Dubai',
-  'Symbiosis International University, Dubai Campus',
-  'Middlesex University, Dubai Campus',
-  'De Montfort University, Dubai Campus',
-  'Manipal Academy of Higher Education (MAHE), Dubai Campus',
-  'Rochester Institute of Technology Dubai (RIT Dubai)',
-  'Dubai Institute of Design and Innovation, Dubai',
-  'Hult International Business School, Dubai Campus',
-  'S P Jain School of Global Management, Dubai Campus',
-  'EM Normandie, Dubai Campus',
-  'Synergy University, Dubai Campus',
-  'Emirates Aviation University, Dubai',
-  'University of Europe for Applied Sciences, Dubai',
-  'Istituto Marangoni Fashion and Design School, Dubai',
-  'SAE University College, Dubai (Only UG)',
-  'Institute of Management Technology (IMT), Dubai',
-  'Global Business Studies - GBS Dubai',
-  'Idea Academy, Dubai (Except Students from Punjab, Haryana & Kerala)',
-  'Istituto Marangoni, Mumbai, India and Dubai, UAE',
-  'UK College of Business and Computing, Dubai Campus',
-  'Regent Middle East, Dubai',
-  'INTO University Study Centre',
-  'Institute of Business, Technology and Engineering, Dubai',
-  'Nest Academy of Management Education, Dubai',
-  'The Woolwich Institute, Dubai',
-  'Batterjee Medical College, Dubai Campus',
-  'SKEMA Business School, Dubai Campus',
-  'George Brown Polytechnic',
-  'Grand Sud Tourism School',
-  'Brookstone Institute of Global Studies (BIGS)',
-  'Mount Institute of Business Development',
 ];
 
 const dubaiPopularCourses = [
@@ -101,44 +62,67 @@ const dubaiPopularCourses = [
   },
 ];
 
-const getUniversityLogoLabel = (name: string) =>
-  name
-    .split(' ')
-    .filter((part) => !['of', 'in', 'the', 'and'].includes(part.toLowerCase()))
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
+// Dynamically import all university logos from the assets folder
+const universityLogos = import.meta.glob('@/assets/universities/*.{png,jpg,jpeg,svg,webp}', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
+const getUniversityLogoLabel = (name: string) => {
+  const labels: Record<string, string> = {
+    'University of Birmingham, Dubai Campus': 'BIRMINGHAM',
+    'Curtin University, Dubai Campus': 'CURTIN',
+    'University of Wollongong, Dubai Campus': 'WOLLONGONG',
+    'Heriot Watt University, Dubai Campus': 'HERIOT WATT',
+    'Murdoch University, Dubai Campus': 'MURDOCH',
+    'University of Bradford, Dubai Campus': 'BRADFORD',
+    'Canadian University Dubai': 'CUD',
+    'American University in Dubai, Dubai': 'AUD',
+    'Batterjee Medical College, Dubai Campus': 'BMC',
+  };
+
+  return labels[name] || name.split(' ').filter((part) => !['of', 'in', 'the', 'and'].includes(part.toLowerCase())).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+};
 
 const getUniversityLogoImage = (name: string) => {
-  if (name === 'University of Birmingham, Dubai Campus') {
-    return universityOfBirminghamDubaiLogo;
-  }
-  if (name === 'Curtin University, Dubai Campus') {
-    return curtinUniversityDubaiLogo;
-  }
-  if (name === 'University of Wollongong, Dubai Campus') {
-    return universityOfWollongongDubaiLogo;
-  }
-  if (name === 'Heriot Watt University, Dubai Campus') {
-    return heriotWattUniversityDubaiLogo;
-  }
-  if (name === 'Murdoch University, Dubai Campus') {
-    return murdochUniversityDubaiLogo;
-  }
-  if (name === 'University of Bradford, Dubai Campus') {
-    return universityOfBradfordDubaiLogo;
-  }
-  if (name === 'Canadian University Dubai' || name === 'Canadian University, Dubai') {
-    return canadianUniversityDubaiLogo;
-  }
-  if (name === 'Birla Institute of Technology and Science (BITS Pilani), Dubai Campus') {
-    return bitsPilaniDubaiLogo;
-  }
-  if (name === 'American University in Dubai, Dubai') {
-    return americanUniversityInDubaiLogo;
-  }
-  return null;
+  const manualMapping: Record<string, string> = {
+    'University of Birmingham, Dubai Campus': 'university-of-birmingham-dubai.png',
+    'Curtin University, Dubai Campus': 'curtin-university-dubai.png',
+    'University of Wollongong, Dubai Campus': 'university-of-wollongong-dubai.png',
+    'Heriot Watt University, Dubai Campus': 'heriot-watt-university-dubai.png',
+    'Murdoch University, Dubai Campus': 'murdoch-university-dubai.png',
+    'University of Bradford, Dubai Campus': 'university-of-bradford-dubai.png',
+    'Canadian University Dubai': 'canadian-university-dubai.png',
+    'American University in Dubai, Dubai': 'american-university-in-dubai.png',
+    'Batterjee Medical College, Dubai Campus': 'batterjee-medical-college-logo.png',
+    'University of Stirling, RAK Campus': 'university-of-stirling-rak-logo.png',
+    'American University of Ras Al Khaimah': 'american-university-of-ras-al-khaimah-logo.png',
+    'Bath Spa University, Ras Al-Khaimah': 'bath-spa-university-rak-logo.png',
+    'University of Greater Manchester, Ras Al Khaimah': 'university-of-greater-manchester-rak-logo.png',
+    'Northwood University, RAK Campus': 'northwood-university-rak-logo.png',
+    'Jaipur National University (Only UG)': 'jaipur-national-university-rak-logo.png',
+    'International American University, RAK Campus': 'international-american-university-rak-logo.png',
+    'Whitecliffe College, RAK Campus': 'whitecliffe-college-rak-logo.png',
+    'Royal Roads University': 'royal-roads-university-rak-logo.png',
+    'Ajman University': 'ajman-university-logo.png',
+    'Global University College, Ajman': 'global-university-college-ajman-logo.png',
+    'Success Point College (SPC), Sharjah': 'success-point-college-sharjah-logo.png',
+    'Britts Imperial University College, Sharjah': 'britts-imperial-university-college-logo.png',
+  };
+
+  const filename = manualMapping[name] || `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-logo.png`;
+  
+  const assetKey = Object.keys(universityLogos).find(key => {
+    const lowerKey = key.toLowerCase();
+    // Special case for Marangoni campuses to use the same logo
+    if (name.toLowerCase().includes('istituto marangoni') && lowerKey.endsWith('istituto-marangoni-logo.png')) {
+      return true;
+    }
+    return lowerKey.endsWith(filename.toLowerCase()) || 
+           (manualMapping[name] && key.endsWith(manualMapping[name]));
+  });
+
+  return assetKey ? universityLogos[assetKey] : undefined;
 };
 
 export default function DubaiUAE() {
@@ -218,12 +202,12 @@ export default function DubaiUAE() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {dubaiUniversities.map((university) => (
                 <div key={university} className="bg-card border border-border rounded-2xl px-5 py-4 card-hover group min-h-[88px] flex items-center gap-4">
-                  <div className="h-12 w-14 rounded-md border border-border bg-white flex items-center justify-center shadow-sm flex-shrink-0">
+                  <div className="h-14 w-16 rounded-md border border-border bg-white flex items-center justify-center shadow-sm flex-shrink-0">
                     {getUniversityLogoImage(university) ? (
                       <img
                         src={getUniversityLogoImage(university)!}
                         alt={`${university} logo`}
-                        className="h-9 w-12 object-contain rounded-md"
+                        className="h-11 w-14 object-contain rounded-md"
                         loading="lazy"
                       />
                     ) : (
@@ -239,6 +223,16 @@ export default function DubaiUAE() {
                   </div>
                 </div>
               ))}
+            </div>
+            
+            <div className="mt-8 flex justify-center">
+              <Button
+                type="button"
+                asChild
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-white h-11 px-6 py-2 font-semibold"
+              >
+                <Link to="/universities?country=dubai">View More &gt;</Link>
+              </Button>
             </div>
           </div>
         </section>

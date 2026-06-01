@@ -1,5 +1,5 @@
 import australiaImg from '@/assets/countries/australia.jpg';
-import heroStudentsImg from '@/assets/hero-students.jpg';
+import australiaRightImg from '@/assets/destination/australia-right-bridge.png';
 
 const costRows = [
   { type: 'Tuition Fees for one-year (Indicative)', expense: '35000' },
@@ -51,7 +51,7 @@ export default function AustraliaCostInsights() {
                 loading="lazy"
               />
               <img
-                src={heroStudentsImg}
+                src={australiaRightImg}
                 alt="Students in Australia"
                 className="absolute right-0 top-12 h-[250px] w-[58%] rounded-2xl object-cover shadow-md"
                 loading="lazy"

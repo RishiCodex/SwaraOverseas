@@ -1,6 +1,5 @@
-import canadaImg from '@/assets/countries/canada.jpg';
-
-const canadaCollageSecondImg = '/universities/canada-collage-secondary.png';
+import canadaCollagePrimaryImg from '@/assets/destination/canada-toronto-left.png';
+import canadaRightImg from '@/assets/destination/canada-right-flag.png';
 
 const costRows = [
   { type: 'Tuition Fees for one-year (Indicative)*', diploma: '17000', degree: '20000' },
@@ -53,13 +52,13 @@ export default function CanadaCostInsights() {
           <div className="grid md:grid-cols-[420px,1fr] gap-8 items-start mt-8 md:mt-12">
             <div className="relative h-[310px] w-full">
               <img
-                src={canadaImg}
-                alt="Canada city"
+                src={canadaCollagePrimaryImg}
+                alt="Toronto cityscape at dusk with the Gooderham Flatiron building and downtown skyline"
                 className="absolute left-0 top-0 h-[250px] w-[58%] rounded-2xl object-cover shadow-md"
                 loading="lazy"
               />
               <img
-                src={canadaCollageSecondImg}
+                src={canadaRightImg}
                 alt="Students in Canada"
                 className="absolute right-0 top-12 h-[250px] w-[58%] rounded-2xl object-cover shadow-md"
                 loading="lazy"

@@ -5,9 +5,6 @@ import {
   MapPin, 
   Facebook, 
   Instagram, 
-  Twitter, 
-  Linkedin,
-  Youtube,
   ArrowRight
 } from 'lucide-react';
 import swaraLogo from '@/assets/swara-logo-new.webp';
@@ -15,8 +12,8 @@ import swaraLogo from '@/assets/swara-logo-new.webp';
 const quickLinks = [
   { name: 'About Us', path: '/about' },
   { name: 'Our Services', path: '/services' },
-  { name: 'Apply Online', path: '/apply' },
-  { name: 'Book Counseling', path: '/book-counseling' },
+  { name: 'Apply Now', path: '/apply' },
+  { name: 'Book Free Counselling', path: '/book-counseling' },
   { name: 'Contact Us', path: '/contact' },
 ];
 
@@ -32,8 +29,7 @@ const destinations = [
 const services = [
   { name: 'Study Abroad Counseling', path: '/services#counseling' },
   { name: 'Visa Guidance', path: '/services#visa' },
-  { name: 'IELTS/TOEFL Coaching', path: '/services#coaching' },
-  { name: 'Immigration Services', path: '/services#immigration' },
+  { name: 'Online Coaching', path: '/services#coaching' },
   { name: 'Scholarship Guidance', path: '/services#scholarship' },
 ];
 
@@ -125,7 +121,12 @@ export default function Footer() {
             © {new Date().getFullYear()} Swara Overseas. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors">
+            <a
+              href="https://www.facebook.com/swaraoverseas"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors"
+            >
               <Facebook className="h-5 w-5" />
             </a>
             <a
@@ -135,15 +136,6 @@ export default function Footer() {
               className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors"
             >
               <Instagram className="h-5 w-5" />
-            </a>
-            <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors">
-              <Twitter className="h-5 w-5" />
-            </a>
-            <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors">
-              <Linkedin className="h-5 w-5" />
-            </a>
-            <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors">
-              <Youtube className="h-5 w-5" />
             </a>
           </div>
         </div>
